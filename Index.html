@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All in One - Home</title>
+    <style>
+        /* --- अट्रैक्टिव बैकग्राउंड (Pastel Gradient) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* बहुत ही सुंदर और अट्रैक्टिव बैकग्राउंड कलर */
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            background-attachment: fixed; /* स्क्रॉल करने पर बैकग्राउंड स्थिर रहेगा */
+            color: #2c3e50; 
+            padding-bottom: 70px;
+        }
+
+        /* मेन कंटेनर */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto; 
+            padding: 15px;
+        }
+
+        /* --- 1. Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+        }
+        .app-logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a252f;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+        .user-location {
+            font-size: 14px;
+            color: #34495e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+        .location-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* --- 2. Search Bar (Glass Effect) --- */
+        .search-container {
+            margin-bottom: 25px;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            /* ट्रांसपेरेंट ग्लास इफ़ेक्ट */
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            outline: none;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- 3. Hero Banner (Vibrant Gradient) --- */
+        .hero-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 18px;
+            padding: 25px 20px;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-banner h3 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        .hero-banner p {
+            margin: 0 0 15px 0;
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        .hero-btn {
+            background-color: white;
+            color: #764ba2;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+        }
+        .hero-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* --- 4. Quick Categories (Glass Cards) --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1a252f;
+            margin: 0;
+        }
+        .see-all {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .quick-categories {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .quick-item {
+            /* ट्रांसपेरेंट कार्ड्स */
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 15px 10px;
+            border-radius: 16px;
+            text-align: center;
+            width: 21%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .quick-item:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .category-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .quick-item .name { font-size: 13px; font-weight: 700; color: #2c3e50; }
+
+        /* --- 5. Trending Section --- */
+        .trending-container {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            scrollbar-width: none; 
+        }
+        .trending-container::-webkit-scrollbar {
+            display: none; 
+        }
+        .trending-card {
+            min-width: 220px;
+            /* ट्रांसपेरेंट इफ़ेक्ट */
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+        }
+        .trending-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .trending-card h4 { margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: #1a252f; }
+        .trending-card p { margin: 0; font-size: 13px; color: #576574; font-weight: 500; }
+
+        /* --- 6. Bottom Navigation Bar --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            /* नेविगेशन बार में भी ग्लास इफ़ेक्ट */
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            z-index: 1000;
+        }
+        .nav-item {
+            text-align: center;
+            text-decoration: none;
+            color: #7f8c8d;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-item.active {
+            color: #667eea;
+        }
+        .nav-icon {
+            width: 26px;
+            height: 26px;
+            margin-bottom: 5px;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .nav-item.active .nav-icon {
+            opacity: 1;
+            /* एक्टिव आइकन को कलर करने के लिए CSS फ़िल्टर (Optional) */
+            filter: invert(47%) sepia(85%) saturate(1637%) hue-rotate(213deg) brightness(96%) contrast(88%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="header">
+            <div class="app-logo">All in One</div>
+            <div class="user-location">
+                <img src="https://img.icons8.com/ios-filled/50/34495e/marker.png" alt="Pin" class="location-icon">
+                New Delhi, India
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="Search for vegetables, land, or hotels...">
+        </div>
+
+        <div class="hero-banner">
+            <h3>Buy Your Dream Land!</h3>
+            <p>Plots and farms available at prime locations. Talk directly to the owner today.</p>
+            <a href="land.html" class="hero-btn">Explore Now</a>
+        </div>
+
+        <div class="section-header">
+            <h3 class="section-title">Popular Services</h3>
+            <a href="service.html" class="see-all">See All ➔</a>
+        </div>
+        
+        <!-- Quick Categories with Image URLs -->
+        <div class="quick-categories">
+            <a href="vegetable.html" class="quick-item">
+                <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=150&q=80" alt="Sabzi" class="category-img">
+                <div class="name">Sabzi</div>
+            </a>
+            <a href="land.html" class="quick-item">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=150&q=80" alt="Land" class="category-img">
+                <div class="name">Land</div>
+            </a>
+            <a href="vehicle.html" class="quick-item">
+                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=150&q=80" alt="Vehicle" class="category-img">
+                <div class="name">Vehicle</div>
+            </a>
+            <a href="hotel.html" class="quick-item">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=150&q=80" alt="Hotel" class="category-img">
+                <div class="name">Hotel</div>
+            </a>
+        </div>
+
+        <div class="section-header">
+            <h3 class="section-title">Trending Deals</h3>
+        </div>
+        
+        <!-- Trending Cards with Image URLs -->
+        <div class="trending-container">
+            <div class="trending-card">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=300&q=80" alt="Plot" class="trending-img">
+                <h4>500 Sqft Plot</h4>
+                <p>Near Highway • ₹15 Lakhs</p>
+            </div>
+            <div class="trending-card">
+                <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300&q=80" alt="Tomatoes" class="trending-img">
+                <h4>Fresh Tomatoes</h4>
+                <p>Organic • ₹40/kg</p>
+            </div>
+            <div class="trending-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=300&q=80" alt="Resort" class="trending-img">
+                <h4>Luxury Resort</h4>
+                <p>Goa • 20% Off Today</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav with Icon URLs -->
+    <div class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <img src="https://img.icons8.com/ios-filled/50/2c3e50/home.png" alt="Home" class="nav-icon">
+            Home
+        </a>
+        <a href="service.html" class="nav-item">
+            <img src="https://img.icons8.com/ios-filled/50/2c3e50/list.png" alt="Services" class="nav-icon">
+            Services
+        </a>
+        <a href="cart.html" class="nav-item">
+            <img src="https://img.icons8.com/ios-filled/50/2c3e50/shopping-cart.png" alt="Cart" class="nav-icon">
+            Cart
+        </a>
+        <a href="profile.html" class="nav-item">
+            <img src="https://img.icons8.com/ios-filled/50/2c3e50/user.png" alt="Profile" class="nav-icon">
+            Profile
+        </a>
+    </div>
+
+</body>
+</html>
