@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All in One - Services</title>
+    <style>
+        /* --- अट्रैक्टिव बैकग्राउंड (Pastel Gradient) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            background-attachment: fixed;
+            color: #2c3e50;
+            padding-bottom: 80px; /* Bottom Nav के लिए जगह */
+        }
+
+        /* मेन कंटेनर */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto; 
+            padding: 15px;
+        }
+
+        /* --- 1. Top Header (Glass Effect) --- */
+        .top-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .back-btn {
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.05);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a252f;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        /* --- 2. Search Bar & Clear Button --- */
+        .search-container {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 15px 40px 15px 15px; /* Right padding 'X' button के लिए */
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            outline: none;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #7f8c8d;
+            cursor: pointer;
+            display: none; /* डिफ़ॉल्ट रूप से छिपा रहेगा */
+            background: none;
+            border: none;
+            outline: none;
+            padding: 0;
+            font-weight: bold;
+        }
+
+        .clear-btn:hover {
+            color: #e74c3c;
+        }
+
+        /* --- 3. Services Grid --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
+            gap: 15px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 15px 10px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .service-card:active {
+            transform: scale(0.95);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .service-img { 
+            width: 60px; 
+            height: 60px; 
+            margin-bottom: 12px; 
+            object-fit: cover; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+        }
+        
+        .service-card .name { 
+            font-size: 13px; 
+            font-weight: 700; 
+            color: #2c3e50;
+        }
+        
+        .category-title {
+            grid-column: 1 / -1;
+            font-size: 18px;
+            font-weight: 800;
+            color: #1a252f;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+            padding-bottom: 8px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        /* --- 4. Bottom Navigation Bar --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            z-index: 1000;
+        }
+        .nav-item {
+            text-align: center;
+            text-decoration: none;
+            color: #7f8c8d;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-item.active {
+            color: #667eea;
+        }
+        .nav-icon {
+            width: 26px;
+            height: 26px;
+            margin-bottom: 5px;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .nav-item.active .nav-icon {
+            opacity: 1;
+            filter: invert(47%) sepia(85%) saturate(1637%) hue-rotate(213deg) brightness(96%) contrast(88%);
+        }
+
+        /* No Result Message */
+        .no-results {
+            display: none;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            color: #576574;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="top-header">
+            <a href="index.html" class="back-btn">
+                <img src="https://img.icons8.com/ios-filled/50/2c3e50/left.png" alt="Back" style="width: 20px;">
+            </a>
+            <h2 class="page-title">All in One Hub</h2>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search for any app or service...">
+            <!-- क्लियर 'X' बटन -->
+            <button id="clearBtn" class="clear-btn">✖</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+            
+            <div class="no-results" id="noResultsMsg">No services found for your search.</div>
+
+            <!-- Social Media & Chat -->
+            <div class="category-title">Social & Communication</div>
+            <a href="https://www.youtube.com" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=150&q=80" alt="YouTube" class="service-img">
+                <div class="name">YouTube</div>
+            </a>
+            <a href="https://www.facebook.com" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1662070479020-73f77887c87c?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8ZmFjZWJvb2slMjBhcHB8ZW58MHx8MHx8fDA%3D/photo-1611162616305-c69b3fa7fbe0?w=150&q=80" alt="Facebook" class="service-img">
+                <div class="name">Facebook</div>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=150&q=80" alt="Instagram" class="service-img">
+                <div class="name">Instagram</div>
+            </a>
+            <a href="https://web.whatsapp.com" target="_blank" class="service-card">
+                <img src="https://media.wired.com/photos/65c256bc5acbfbe155ad319e/3:4/w_960,c_limit/WhatsApp-Interoperabiltiy-Security.jpg/photo-1577563908411-5077b6dc7624?w=150&q=80" alt="WhatsApp" class="service-img">
+                <div class="name">WhatsApp</div>
+            </a>
+            <a href="https://twitter.com" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?w=150&q=80" alt="X (Twitter)" class="service-img">
+                <div class="name">X (Twitter)</div>
+            </a>
+
+            <!-- Shopping & E-Commerce -->
+            <div class="category-title">Shopping</div>
+            <a href="https://www.amazon.in" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=150&q=80" alt="Amazon" class="service-img">
+                <div class="name">Amazon</div>
+            </a>
+            <a href="https://www.flipkart.com" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=150&q=80" alt="Flipkart" class="service-img">
+                <div class="name">Flipkart</div>
+            </a>
+            <a href="#" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=150&q=80" alt="Myntra" class="service-img">
+                <div class="name">Myntra</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=150&q=80" alt="Grocery" class="service-img">
+                <div class="name">Grocery</div>
+            </a>
+            <a href="vegetable.html" class="service-card">
+                <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=150&q=80" alt="Sabzi" class="service-img">
+                <div class="name">Sabzi</div>
+            </a>
+
+            <!-- Entertainment & Food -->
+            <div class="category-title">Entertainment & Food</div>
+            <a href="https://www.netflix.com" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=150&q=80" alt="Netflix" class="service-img">
+                <div class="name">Netflix</div>
+            </a>
+            <a href="https://www.spotify.com" target="_blank" class="service-card">
+                <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=150&q=80" alt="Spotify" class="service-img">
+                <div class="name">Spotify</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=150&q=80" alt="Zomato" class="service-img">
+                <div class="name">Zomato</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150&q=80" alt="Swiggy" class="service-img">
+                <div class="name">Swiggy</div>
+            </a>
+
+            <!-- Travel & Booking -->
+            <div class="category-title">Travel & Booking</div>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=150&q=80" alt="Flights" class="service-img">
+                <div class="name">Flights</div>
+            </a>
+            <a href="hotel.html" class="service-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=150&q=80" alt="Hotel" class="service-img">
+                <div class="name">Hotel</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=150&q=80" alt="Cab" class="service-img">
+                <div class="name">Cab (Uber/Ola)</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=150&q=80" alt="Trains" class="service-img">
+                <div class="name">Trains</div>
+            </a>
+
+            <!-- Daily Needs & Utilities -->
+            <div class="category-title">Daily Services & Assets</div>
+            <a href="land.html" class="service-card">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=150&q=80" alt="Land" class="service-img">
+                <div class="name">Land</div>
+            </a>
+            <a href="vehicle.html" class="service-card">
+                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=150&q=80" alt="Vehicle" class="service-img">
+                <div class="name">Baharagora Travells</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5e4a77e90?w=150&q=80" alt="Medical" class="service-img">
+                <div class="name">Medical</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=150&q=80" alt="Plumber" class="service-img">
+                <div class="name">Plumber</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=150&q=80" alt="Electrician" class="service-img">
+                <div class="name">Electrician</div>
+            </a>
+            <a href="#" class="service-card">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=150&q=80" alt="Cleaning" class="service-img">
+                <div class="name">Cleaning</div>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Bottom Nav (Services Active है) -->
+    <div class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <img src="https://img.icons8.com/ios-filled/50/2c3e50/home.png" alt="Home" class="nav-icon">
+            Home
+        </a>
+        <a href="service.html" class="nav-item active">
+            <img src="https://img.icons8.com/ios-filled/50/2c3e50/list.png" alt="Services" class="nav-icon">
+            Services
+        </a>
+        <a href="cart.html" class="nav-item">
+            <img src="https://img.icons8.com/ios-filled/50/2c3e50/shopping-cart.png" alt="Cart" class="nav-icon">
+            Cart
+        </a>
+        <a href="profile.html" class="nav-item">
+            <img src="https://img.icons8.com/ios-filled/50/2c3e50/user.png" alt="Profile" class="nav-icon">
+            Profile
+        </a>
+    </div>
+
+    <!-- Search JavaScript Functionality -->
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('clearBtn');
+        const serviceCards = document.querySelectorAll('.service-card');
+        const categoryTitles = document.querySelectorAll('.category-title');
+        const noResultsMsg = document.getElementById('noResultsMsg');
+
+        // जब कोई सर्च बॉक्स में टाइप करता है
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            // X बटन दिखाएं या छुपाएं
+            if (query.length > 0) {
+                clearBtn.style.display = 'block';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+
+            // Cards को फ़िल्टर करें
+            serviceCards.forEach(card => {
+                const name = card.querySelector('.name').innerText.toLowerCase();
+                if (name.includes(query)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // खाली कैटेगरी टाइटल्स को छुपाएं
+            categoryTitles.forEach(title => {
+                let nextSibling = title.nextElementSibling;
+                let hasVisibleCard = false;
+                
+                while (nextSibling && !nextSibling.classList.contains('category-title')) {
+                    if (nextSibling.classList.contains('service-card') && nextSibling.style.display !== 'none') {
+                        hasVisibleCard = true;
+                        break;
+                    }
+                    nextSibling = nextSibling.nextElementSibling;
+                }
+                
+                title.style.display = hasVisibleCard ? 'block' : 'none';
+            });
+
+            // अगर कोई रिजल्ट नहीं मिला
+            noResultsMsg.style.display = (visibleCount === 0 && query.length > 0) ? 'block' : 'none';
+        });
+
+        // X बटन पर क्लिक करने पर सर्च क्लियर करें
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = ''; // टेक्स्ट हटाएं
+            searchInput.dispatchEvent(new Event('input')); // फ़िल्टर रीसेट करें
+            searchInput.focus(); // वापस सर्च बार पर कर्सर लाएं
+        });
+    </script>
+</body>
+</html>
