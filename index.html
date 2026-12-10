@@ -1,338 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All in One - Home</title>
-    <style>
-        /* --- अट्रैक्टिव बैकग्राउंड (Pastel Gradient) --- */
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            /* बहुत ही सुंदर और अट्रैक्टिव बैकग्राउंड कलर */
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-            background-attachment: fixed; /* स्क्रॉल करने पर बैकग्राउंड स्थिर रहेगा */
-            color: #2c3e50; 
-            padding-bottom: 70px;
-        }
-
-        /* मेन कंटेनर */
-        .app-container {
-            max-width: 1200px;
-            margin: 0 auto; 
-            padding: 15px;
-        }
-
-        /* --- 1. Header --- */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 15px;
-        }
-        .app-logo {
-            font-size: 26px;
-            font-weight: 800;
-            color: #1a252f;
-            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
-        }
-        .user-location {
-            font-size: 14px;
-            color: #34495e;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-weight: 600;
-        }
-        .location-icon {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* --- 2. Search Bar (Glass Effect) --- */
-        .search-container {
-            margin-bottom: 25px;
-        }
-        .search-bar {
-            width: 100%;
-            padding: 15px;
-            border-radius: 15px;
-            /* ट्रांसपेरेंट ग्लास इफ़ेक्ट */
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            font-size: 16px;
-            box-sizing: border-box;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            outline: none;
-            color: #2c3e50;
-            transition: all 0.3s ease;
-        }
-        .search-bar:focus {
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-
-        /* --- 3. Hero Banner (Vibrant Gradient) --- */
-        .hero-banner {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 18px;
-            padding: 25px 20px;
-            color: white;
-            margin-bottom: 25px;
-            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-banner h3 {
-            margin: 0 0 10px 0;
-            font-size: 24px;
-            font-weight: 800;
-        }
-        .hero-banner p {
-            margin: 0 0 15px 0;
-            font-size: 14px;
-            opacity: 0.9;
-            line-height: 1.5;
-        }
-        .hero-btn {
-            background-color: white;
-            color: #764ba2;
-            padding: 10px 20px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            display: inline-block;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            transition: transform 0.2s;
-        }
-        .hero-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        /* --- 4. Quick Categories (Glass Cards) --- */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .section-title {
-            font-size: 20px;
-            font-weight: 800;
-            color: #1a252f;
-            margin: 0;
-        }
-        .see-all {
-            color: #667eea;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .quick-categories {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 30px;
-        }
-        .quick-item {
-            /* ट्रांसपेरेंट कार्ड्स */
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            padding: 15px 10px;
-            border-radius: 16px;
-            text-align: center;
-            width: 21%;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: transform 0.2s;
-        }
-        .quick-item:hover {
-            transform: translateY(-3px);
-            background: rgba(255, 255, 255, 0.85);
-        }
-        .category-img {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            object-fit: cover;
-            margin-bottom: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .quick-item .name { font-size: 13px; font-weight: 700; color: #2c3e50; }
-
-        /* --- 5. Trending Section --- */
-        .trending-container {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            padding-bottom: 15px;
-            scrollbar-width: none; 
-        }
-        .trending-container::-webkit-scrollbar {
-            display: none; 
-        }
-        .trending-card {
-            min-width: 220px;
-            /* ट्रांसपेरेंट इफ़ेक्ट */
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 16px;
-            padding: 12px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
-        }
-        .trending-img {
-            width: 100%;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-bottom: 12px;
-        }
-        .trending-card h4 { margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: #1a252f; }
-        .trending-card p { margin: 0; font-size: 13px; color: #576574; font-weight: 500; }
-
-        /* --- 6. Bottom Navigation Bar --- */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            /* नेविगेशन बार में भी ग्लास इफ़ेक्ट */
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(15px);
-            border-top: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
-            display: flex;
-            justify-content: space-around;
-            padding: 12px 0;
-            z-index: 1000;
-        }
-        .nav-item {
-            text-align: center;
-            text-decoration: none;
-            color: #7f8c8d;
-            font-size: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-        .nav-item.active {
-            color: #667eea;
-        }
-        .nav-icon {
-            width: 26px;
-            height: 26px;
-            margin-bottom: 5px;
-            opacity: 0.6;
-            transition: opacity 0.3s;
-        }
-        .nav-item.active .nav-icon {
-            opacity: 1;
-            /* एक्टिव आइकन को कलर करने के लिए CSS फ़िल्टर (Optional) */
-            filter: invert(47%) sepia(85%) saturate(1637%) hue-rotate(213deg) brightness(96%) contrast(88%);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BahaQuick — Baharagora’s Hyperlocal Quick-Commerce Network</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body data-page="home">
 
+  <!-- STICKY HYPERLOCAL HEADER -->
+  <header class="top-header">
     <div class="app-container">
-        
-        <div class="header">
-            <div class="app-logo">All in One</div>
-            <div class="user-location">
-                <img src="https://img.icons8.com/ios-filled/50/34495e/marker.png" alt="Pin" class="location-icon">
-                New Delhi, India
+      <div class="header-top-row">
+        <div class="brand-location-wrap">
+          <a href="index.html" class="brand-mark">
+            <span>BAHA<span class="brand-mark-accent">QUICK</span></span>
+          </a>
+          <div class="location-selector-box">
+            <span class="eta-eyebrow">
+              <span class="icon icon-sm">
+                <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              Delivering in 12–18 Mins
+            </span>
+            <div class="location-select-row">
+              <select id="localitySelect" class="locality-select" aria-label="Select Baharagora locality">
+                <option value="Patpur, Baharagora">Patpur, Baharagora</option>
+                <option value="Main Market, Baharagora">Main Market, Baharagora</option>
+                <option value="Station Road, Baharagora">Station Road, Baharagora</option>
+                <option value="College More, Baharagora">College More, Baharagora</option>
+                <option value="Block Colony, Baharagora">Block Colony, Baharagora</option>
+                <option value="NH-18 Bypass, Baharagora">NH-18 Bypass, Baharagora</option>
+              </select>
+              <span class="icon icon-sm" style="color:#94A3B8;margin-left:-12px;pointer-events:none;">
+                <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
             </div>
+          </div>
         </div>
 
-        <div class="search-container">
-            <input type="text" class="search-bar" placeholder="Search for vegetables, land, or hotels...">
-        </div>
+        <nav class="desktop-nav-links" aria-label="Primary Navigation">
+          <a href="index.html" class="desktop-nav-link active">Home</a>
+          <a href="shops.html" class="desktop-nav-link">All Stores</a>
+          <a href="categories.html" class="desktop-nav-link">Categories</a>
+          <a href="orders.html" class="desktop-nav-link">Orders</a>
+          <a href="cart.html" class="desktop-nav-link">Checkout</a>
+        </nav>
 
-        <div class="hero-banner">
-            <h3>Buy Your Dream Land!</h3>
-            <p>Plots and farms available at prime locations. Talk directly to the owner today.</p>
-            <a href="land.html" class="hero-btn">Explore Now</a>
+        <div class="header-actions">
+          <button type="button" class="night-mode-pill" data-night-toggle title="Toggle Day / Late-Night Surge Rate (10 PM - 6 AM)">
+            <span>Day Rate</span>
+          </button>
+          <a href="profile.html" class="header-icon-btn" aria-label="Account and Saved Addresses">
+            <span class="icon">
+              <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+          </a>
         </div>
+      </div>
 
-        <div class="section-header">
-            <h3 class="section-title">Popular Services</h3>
-            <a href="service.html" class="see-all">See All ➔</a>
-        </div>
-        
-        <!-- Quick Categories with Image URLs -->
-        <div class="quick-categories">
-            <a href="vegetable.html" class="quick-item">
-                <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=150&q=80" alt="Sabzi" class="category-img">
-                <div class="name">Sabzi</div>
-            </a>
-            <a href="land.html" class="quick-item">
-                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=150&q=80" alt="Land" class="category-img">
-                <div class="name">Land</div>
-            </a>
-            <a href="vehicle.html" class="quick-item">
-                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=150&q=80" alt="Vehicle" class="category-img">
-                <div class="name">Vehicle</div>
-            </a>
-            <a href="hotel.html" class="quick-item">
-                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=150&q=80" alt="Hotel" class="category-img">
-                <div class="name">Hotel</div>
-            </a>
-        </div>
-
-        <div class="section-header">
-            <h3 class="section-title">Trending Deals</h3>
-        </div>
-        
-        <!-- Trending Cards with Image URLs -->
-        <div class="trending-container">
-            <div class="trending-card">
-                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=300&q=80" alt="Plot" class="trending-img">
-                <h4>500 Sqft Plot</h4>
-                <p>Near Highway • ₹15 Lakhs</p>
-            </div>
-            <div class="trending-card">
-                <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300&q=80" alt="Tomatoes" class="trending-img">
-                <h4>Fresh Tomatoes</h4>
-                <p>Organic • ₹40/kg</p>
-            </div>
-            <div class="trending-card">
-                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=300&q=80" alt="Resort" class="trending-img">
-                <h4>Luxury Resort</h4>
-                <p>Goa • 20% Off Today</p>
-            </div>
-        </div>
-
+      <!-- DYNAMIC SEARCH BAR -->
+      <div class="search-bar-shell">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input
+          type="search"
+          id="globalSearchInput"
+          class="search-input"
+          placeholder="Search 'Shaw General Store', 'Atta', or 'Pharmacy'..."
+          autocomplete="off"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear-btn">Clear</button>
+      </div>
     </div>
+  </header>
 
-    <!-- Bottom Nav with Icon URLs -->
-    <div class="bottom-nav">
-        <a href="index.html" class="nav-item active">
-            <img src="https://img.icons8.com/ios-filled/50/2c3e50/home.png" alt="Home" class="nav-icon">
-            Home
+  <main class="app-container">
+    <!-- SPONSORED LOCAL HERO BANNER CAROUSEL (MONETIZATION STREAM #3) -->
+    <section class="hero-section" aria-label="Featured Local Promotions">
+      <div id="heroCarousel" class="hero-carousel"></div>
+    </section>
+
+    <!-- PRODUCT-TO-STORE MATCH PANEL (SHOWS ONLY WHEN SEARCHING A PRODUCT) -->
+    <section id="searchMatchPanel" class="search-match-panel" aria-live="polite">
+      <div class="search-match-header">
+        <span class="search-match-title">Available at these Baharagora Stores</span>
+        <span style="font-size:11px;font-weight:700;color:var(--brand-emerald);">Tap a store to order</span>
+      </div>
+      <div id="searchMatchList" class="match-list"></div>
+    </section>
+
+    <!-- CATEGORY FILTER PILLS -->
+    <section class="filter-strip-wrap" aria-label="Filter Stores by Category">
+      <div id="categoryPills" class="filter-pills"></div>
+    </section>
+
+    <!-- STORE-FIRST DIRECTORY ("AAPKE SHEHAR KI DUKANEIN") -->
+    <section aria-labelledby="localStoresHeading">
+      <div class="section-header">
+        <div>
+          <h1 id="localStoresHeading" class="section-title">Aapke Shehar Ki Dukanein</h1>
+          <p class="section-subtitle">Order directly from Baharagora’s trusted neighborhood shops at Bazaar Rates</p>
+        </div>
+        <a href="shops.html" class="section-link">
+          <span>All 8 Stores</span>
+          <span class="icon icon-sm">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
         </a>
-        <a href="service.html" class="nav-item">
-            <img src="https://img.icons8.com/ios-filled/50/2c3e50/list.png" alt="Services" class="nav-icon">
-            Services
-        </a>
-        <a href="cart.html" class="nav-item">
-            <img src="https://img.icons8.com/ios-filled/50/2c3e50/shopping-cart.png" alt="Cart" class="nav-icon">
-            Cart
-        </a>
-        <a href="profile.html" class="nav-item">
-            <img src="https://img.icons8.com/ios-filled/50/2c3e50/user.png" alt="Profile" class="nav-icon">
-            Profile
-        </a>
+      </div>
+
+      <div id="storesGrid" class="stores-grid"></div>
+    </section>
+  </main>
+
+  <!-- FLOATING GLASSMORPHIC CART BAR -->
+  <div class="floating-cart-wrap">
+    <div id="floatingCartBar" class="floating-cart-bar">
+      <div class="cart-bar-left">
+        <div class="cart-bag-badge">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+        </div>
+        <div>
+          <div id="floatingCartCount" class="cart-bar-items">0 Items Added</div>
+          <div id="floatingCartTotal" class="cart-bar-total">₹0</div>
+        </div>
+      </div>
+      <a href="cart.html" class="cart-bar-cta">
+        <span>View Cart</span>
+        <span class="icon icon-sm">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </a>
     </div>
+  </div>
 
+  <!-- BOTTOM THUMB NAVIGATION BAR (MOBILE) -->
+  <nav class="bottom-nav" aria-label="Mobile Bottom Navigation">
+    <a href="index.html" class="bottom-nav-item active">
+      <span class="icon">
+        <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span>Home</span>
+    </a>
+    <a href="shops.html" class="bottom-nav-item">
+      <span class="icon">
+        <svg viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+      </span>
+      <span>Shops</span>
+    </a>
+    <a href="categories.html" class="bottom-nav-item">
+      <span class="icon">
+        <svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      </span>
+      <span>Categories</span>
+    </a>
+    <a href="orders.html" class="bottom-nav-item">
+      <span class="icon">
+        <svg viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      </span>
+      <span>Orders</span>
+    </a>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
