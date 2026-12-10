@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout & Transparent Billing | BahaQuick Baharagora</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="cart">
+
+  <header class="page-banner">
+    <div class="app-container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <a href="index.html" class="back-pill-btn">
+          <span class="icon icon-sm">
+            <svg viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          </span>
+          <span>Continue Shopping</span>
+        </a>
+        <button type="button" class="night-mode-pill" data-night-toggle title="Test Day vs 10 PM - 6 AM Late-Night Fee">
+          <span>Day Rate</span>
+        </button>
+      </div>
+      <h1>Your Baharagora Express Cart</h1>
+      <p>Direct local store rates with transparent delivery & late-night surge breakdown</p>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <div id="emptyCartView" class="empty-state-box" style="display:none;margin-top:24px;">
+      <span class="icon icon-lg" style="color:var(--brand-emerald);">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </span>
+      <h3>Your cart is currently empty</h3>
+      <p style="font-size:13px;margin-bottom:16px;">Browse Shaw General Store, Apollo 24x7 Pharmacy, or Kamdhenu Dairy to add essentials.</p>
+      <a href="index.html" class="hero-cta" style="background:var(--brand-emerald-dark);color:#FFFFFF;">Explore Local Stores</a>
+    </div>
+
+    <div id="checkoutMainLayout" class="checkout-layout">
+      <!-- LEFT COLUMN: ITEMIZED STORE BAG & ADDRESS -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <section class="panel-card">
+          <div class="panel-card-title">
+            <span>Delivery Destination</span>
+            <span style="font-size:11px;font-weight:700;color:var(--brand-emerald);">12–18 Mins Express</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="icon" style="color:var(--brand-emerald);">
+              <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <select id="checkoutLocalitySelect" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--border-light);font-weight:600;font-size:13.5px;background:var(--bg-canvas);">
+              <option value="Near Kali Mandir, Patpur, Baharagora">Near Kali Mandir, Patpur, Baharagora</option>
+              <option value="Main Market Road, Near Old Bus Stand, Baharagora">Main Market Road, Near Old Bus Stand, Baharagora</option>
+              <option value="Station Road, Hospital Gate, Baharagora">Station Road, Hospital Gate, Baharagora</option>
+              <option value="College More, Opposite Baharagora College">College More, Opposite Baharagora College</option>
+              <option value="Block Colony Quarter No. 14, Baharagora">Block Colony Quarter No. 14, Baharagora</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-card-title">
+            <span>Items in Your Order</span>
+            <span id="cartSavingsBadge" class="bazaar-seal">You Save ₹0</span>
+          </div>
+          <div id="cartItemsContainer"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: DYNAMIC BILL ENGINE & PAYMENT -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <section class="panel-card">
+          <div class="panel-card-title">
+            <span>Transparent Bill Summary</span>
+          </div>
+
+          <div class="bill-row">
+            <span>Item Total (Local Store Price)</span>
+            <strong id="billItemTotal" style="color:var(--text-primary);">₹0</strong>
+          </div>
+
+          <div class="bill-row">
+            <span>Standard Town Delivery Fee</span>
+            <strong id="billDeliveryFee" style="color:var(--text-primary);">₹20</strong>
+          </div>
+
+          <div id="billNightRow" class="bill-row" style="display:none;">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="icon icon-sm">
+                <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </span>
+              <span>Late-Night Surge (10:00 PM – 6:00 AM)</span>
+            </span>
+            <strong id="billNightFee">+ ₹15</strong>
+          </div>
+
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">
+            Tip: Use the Day/Night pill in the top bar to preview automatic 10 PM – 6 AM emergency surge pricing.
+          </div>
+
+          <div class="bill-total-row">
+            <span>Grand Total</span>
+            <span id="billGrandTotal">₹0</span>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-card-title">
+            <span>Select Payment Method</span>
+          </div>
+
+          <div id="payOptionCod" class="payment-option selected" data-pay="Cash on Delivery">
+            <div>
+              <div style="font-size:14px;font-weight:700;">Cash on Delivery (COD)</div>
+              <div style="font-size:12px;color:var(--text-muted);">Pay cash or UPI directly to your local rider at doorstep</div>
+            </div>
+            <span class="icon" style="color:var(--brand-emerald);">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+          </div>
+
+          <div id="payOptionUpi" class="payment-option" data-pay="Instant UPI QR">
+            <div>
+              <div style="font-size:14px;font-weight:700;">Instant UPI QR (GPay / PhonePe / Paytm)</div>
+              <div style="font-size:12px;color:var(--text-muted);">Zero convenience fee on UPI transfers</div>
+            </div>
+            <span class="icon" style="color:var(--text-muted);">
+              <svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            </span>
+          </div>
+
+          <div id="upiQrBox" class="upi-qr-box">
+            <svg width="116" height="116" viewBox="0 0 100 100" style="background:#FFF;padding:8px;border-radius:10px;border:1px solid var(--border-light);">
+              <rect x="10" y="10" width="26" height="26" fill="#0F172A"/>
+              <rect x="15" y="15" width="16" height="16" fill="#FFFFFF"/>
+              <rect x="19" y="19" width="8" height="8" fill="#0F172A"/>
+              <rect x="64" y="10" width="26" height="26" fill="#0F172A"/>
+              <rect x="69" y="15" width="16" height="16" fill="#FFFFFF"/>
+              <rect x="73" y="19" width="8" height="8" fill="#0F172A"/>
+              <rect x="10" y="64" width="26" height="26" fill="#0F172A"/>
+              <rect x="15" y="69" width="16" height="16" fill="#FFFFFF"/>
+              <rect x="19" y="73" width="8" height="8" fill="#0F172A"/>
+              <rect x="44" y="14" width="10" height="10" fill="#062C1E"/>
+              <rect x="44" y="34" width="12" height="12" fill="#0C831F"/>
+              <rect x="64" y="46" width="24" height="10" fill="#0F172A"/>
+              <rect x="44" y="64" width="14" height="24" fill="#0F172A"/>
+              <rect x="68" y="68" width="20" height="20" fill="#062C1E"/>
+            </svg>
+            <div style="font-size:12px;font-weight:700;margin-top:8px;">UPI ID: bahaquick.pay@okicici</div>
+            <div style="font-size:11px;color:var(--text-muted);">Scan with any UPI app or tap Place Order below</div>
+          </div>
+
+          <button type="button" id="placeOrderBtn" class="primary-action-btn">
+            <span>Place Express Order</span>
+            <span class="icon icon-sm">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile Bottom Navigation">
+    <a href="index.html" class="bottom-nav-item">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="shops.html" class="bottom-nav-item">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/></svg></span>
+      <span>Shops</span>
+    </a>
+    <a href="categories.html" class="bottom-nav-item">
+      <span class="icon"><svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+      <span>Categories</span>
+    </a>
+    <a href="orders.html" class="bottom-nav-item">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+      <span>Orders</span>
+    </a>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let selectedPayment = 'Cash on Delivery';
+
+      const emptyView = document.getElementById('emptyCartView');
+      const mainLayout = document.getElementById('checkoutMainLayout');
+      const itemsContainer = document.getElementById('cartItemsContainer');
+      const savingsBadge = document.getElementById('cartSavingsBadge');
+      const itemTotalEl = document.getElementById('billItemTotal');
+      const deliveryFeeEl = document.getElementById('billDeliveryFee');
+      const nightRowEl = document.getElementById('billNightRow');
+      const nightFeeEl = document.getElementById('billNightFee');
+      const grandTotalEl = document.getElementById('billGrandTotal');
+
+      function renderCartPage() {
+        const bill = window.BahaQuick.calculateBill();
+        if (bill.itemCount === 0) {
+          emptyView.style.display = 'block';
+          mainLayout.style.display = 'none';
+          return;
+        }
+        emptyView.style.display = 'none';
+        mainLayout.style.display = 'grid';
+
+        savingsBadge.textContent = `You Save ₹${bill.totalSavings.toLocaleString('en-IN')}`;
+        itemTotalEl.textContent = `₹${bill.itemTotal.toLocaleString('en-IN')}`;
+        deliveryFeeEl.textContent = `₹${bill.deliveryFee}`;
+
+        if (bill.nightActive) {
+          nightRowEl.style.display = 'flex';
+          nightRowEl.classList.add('surge-active');
+          nightFeeEl.textContent = `+ ₹${bill.lateNightFee}`;
+        } else {
+          nightRowEl.style.display = 'none';
+          nightRowEl.classList.remove('surge-active');
+        }
+
+        grandTotalEl.textContent = `₹${bill.grandTotal.toLocaleString('en-IN')}`;
+
+        itemsContainer.innerHTML = bill.lineItems.map(({ product, store, qty }) => `
+          <div class="cart-item-row">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:11px;font-weight:700;color:var(--brand-emerald);text-transform:uppercase;letter-spacing:0.04em;">
+                ${store ? store.name : 'Baharagora Partner'}
+              </div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-top:2px;">
+                ${product.name}
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);">
+                ${product.unit} • ₹${product.customerPrice} each
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="qty-stepper" data-pid="${product.id}">
+                <button type="button" class="stepper-btn" data-act="dec">${window.BahaQuick.icon('minus', 'icon-sm')}</button>
+                <span class="stepper-count">${qty}</span>
+                <button type="button" class="stepper-btn" data-act="inc">${window.BahaQuick.icon('plus', 'icon-sm')}</button>
+              </div>
+              <div style="min-width:58px;text-align:right;font-weight:800;font-size:14.5px;">
+                ₹${(product.customerPrice * qty).toLocaleString('en-IN')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.onBillingModeChanged = renderCartPage;
+
+      itemsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const pid = btn.closest('[data-pid]').dataset.pid;
+        if (btn.dataset.act === 'inc') window.BahaQuick.addToCart(pid);
+        if (btn.dataset.act === 'dec') window.BahaQuick.decrementCart(pid);
+        renderCartPage();
+      });
+
+      const codOption = document.getElementById('payOptionCod');
+      const upiOption = document.getElementById('payOptionUpi');
+      const qrBox = document.getElementById('upiQrBox');
+
+      codOption.addEventListener('click', () => {
+        selectedPayment = 'Cash on Delivery';
+        codOption.classList.add('selected');
+        upiOption.classList.remove('selected');
+        qrBox.classList.remove('visible');
+      });
+
+      upiOption.addEventListener('click', () => {
+        selectedPayment = 'Instant UPI QR';
+        upiOption.classList.add('selected');
+        codOption.classList.remove('selected');
+        qrBox.classList.add('visible');
+      });
+
+      document.getElementById('placeOrderBtn').addEventListener('click', () => {
+        const bill = window.BahaQuick.calculateBill();
+        if (bill.itemCount === 0) return;
+
+        const address = document.getElementById('checkoutLocalitySelect').value;
+        const orders = JSON.parse(localStorage.getItem('bahaquick_orders_v2') || '[]');
+
+        const newOrder = {
+          orderId: 'BQ-' + Math.floor(100000 + Math.random() * 900000),
+          createdAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+          address,
+          paymentMode: selectedPayment,
+          statusIndex: 0, // 0: Placed, 1: Packed by Local Shop, 2: Out for Delivery, 3: Delivered
+          itemTotal: bill.itemTotal,
+          deliveryFee: bill.deliveryFee,
+          lateNightFee: bill.lateNightFee,
+          grandTotal: bill.grandTotal,
+          items: bill.lineItems.map(({ product, store, qty }) => ({
+            productId: product.id,
+            name: product.name,
+            unit: product.unit,
+            storeName: store ? store.name : 'Baharagora Store',
+            price: product.customerPrice,
+            qty
+          }))
+        };
+
+        orders.unshift(newOrder);
+        localStorage.setItem('bahaquick_orders_v2', JSON.stringify(orders));
+        localStorage.removeItem('bahaquick_cart_v2');
+        window.location.href = 'orders.html';
+      });
+
+      renderCartPage();
+    });
+  </script>
+</body>
+</html>
