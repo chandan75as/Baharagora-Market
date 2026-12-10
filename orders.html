@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Order Tracking & History | BahaQuick Baharagora</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="orders">
+
+  <header class="page-banner">
+    <div class="app-container">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <a href="index.html" class="back-pill-btn">
+          <span class="icon icon-sm">
+            <svg viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          </span>
+          <span>Back to Home</span>
+        </a>
+        <a href="cart.html" class="back-pill-btn">
+          <span>View Cart</span>
+        </a>
+      </div>
+      <h1>Live Orders & Dispatch Tracker</h1>
+      <p>Real-time status from local shop packing to doorstep delivery in Baharagora</p>
+    </div>
+  </header>
+
+  <main class="app-container" style="margin-top:18px;">
+    <div id="ordersContainer" style="display:flex;flex-direction:column;gap:16px;"></div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile Bottom Navigation">
+    <a href="index.html" class="bottom-nav-item">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="shops.html" class="bottom-nav-item">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/></svg></span>
+      <span>Shops</span>
+    </a>
+    <a href="categories.html" class="bottom-nav-item">
+      <span class="icon"><svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+      <span>Categories</span>
+    </a>
+    <a href="orders.html" class="bottom-nav-item active">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+      <span>Orders</span>
+    </a>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('ordersContainer');
+      const STAGES = [
+        'Order Placed',
+        'Packed by Local Shop',
+        'Out for Delivery',
+        'Delivered'
+      ];
+
+      function getOrders() {
+        const stored = JSON.parse(localStorage.getItem('bahaquick_orders_v2') || 'null');
+        if (stored && stored.length > 0) return stored;
+
+        // Seed one realistic completed order so history is immediately testable
+        const sample = [
+          {
+            orderId: 'BQ-482910',
+            createdAt: '08:15 AM',
+            address: 'Near Kali Mandir, Patpur, Baharagora',
+            paymentMode: 'Instant UPI QR',
+            statusIndex: 3,
+            itemTotal: 297,
+            deliveryFee: 20,
+            lateNightFee: 0,
+            grandTotal: 317,
+            items: [
+              { productId: 'p_shaw_1', name: 'Aashirvaad Shudh Chakki Atta', unit: '5 kg Pack', storeName: 'Shaw General Store', price: 242, qty: 1 },
+              { productId: 'p_shaw_5', name: 'Amul Taaza Homogenised Toned Milk', unit: '500 ml Pack', storeName: 'Shaw General Store', price: 27, qty: 2 }
+            ]
+          }
+        ];
+        localStorage.setItem('bahaquick_orders_v2', JSON.stringify(sample));
+        return sample;
+      }
+
+      function renderOrders() {
+        const orders = getOrders();
+        container.innerHTML = orders.map((ord, idx) => {
+          const isDelivered = ord.statusIndex >= 3;
+          return `
+            <article class="panel-card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <strong style="font-size:15px;">Order #${ord.orderId}</strong>
+                    <span class="${isDelivered ? 'standard-seal' : 'bazaar-seal'}">
+                      ${isDelivered ? 'Delivered' : 'Live Active'}
+                    </span>
+                  </div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+                    Placed at ${ord.createdAt} • ${ord.address}
+                  </div>
+                </div>
+
+                <div style="text-align:right;">
+                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;">
+                    ₹${ord.grandTotal.toLocaleString('en-IN')}
+                  </div>
+                  <div style="font-size:11.5px;color:var(--text-secondary);">
+                    ${ord.paymentMode} ${ord.lateNightFee > 0 ? '(Incl. ₹15 Night Surge)' : ''}
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4-STAGE VISUAL STEPPER -->
+              <div class="tracker-steps">
+                ${STAGES.map((label, sIdx) => {
+                  let cls = '';
+                  if (sIdx < ord.statusIndex) cls = 'completed';
+                  else if (sIdx === ord.statusIndex) cls = isDelivered ? 'completed' : 'current';
+                  return `
+                    <div class="tracker-step ${cls}">
+                      <div class="step-node">${sIdx + 1}</div>
+                      <div class="step-label">${label}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- ITEM SUMMARY -->
+              <div style="background:var(--bg-canvas);border-radius:12px;padding:12px;margin-top:8px;">
+                ${ord.items.map((it) => `
+                  <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;">
+                    <span><strong>${it.qty}x</strong> ${it.name} <span style="color:var(--text-muted);">(${it.storeName})</span></span>
+                    <span style="font-weight:700;">₹${(it.price * it.qty).toLocaleString('en-IN')}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- ACTIONS: ADVANCE LIVE STATUS OR 1-TAP RE-ORDER -->
+              <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:14px;">
+                ${
+                  !isDelivered
+                    ? `<button type="button" class="add-btn" data-advance="${idx}">Simulate Next Dispatch Stage</button>`
+                    : ''
+                }
+                <button type="button" class="match-visit-btn" data-reorder="${idx}" style="border:none;cursor:pointer;padding:9px 14px;">
+                  1-Tap Re-Order
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      container.addEventListener('click', (e) => {
+        const advBtn = e.target.closest('button[data-advance]');
+        if (advBtn) {
+          const idx = Number(advBtn.dataset.advance);
+          const orders = getOrders();
+          if (orders[idx] && orders[idx].statusIndex < 3) {
+            orders[idx].statusIndex += 1;
+            localStorage.setItem('bahaquick_orders_v2', JSON.stringify(orders));
+            renderOrders();
+          }
+          return;
+        }
+
+        const reorderBtn = e.target.closest('button[data-reorder]');
+        if (reorderBtn) {
+          const idx = Number(reorderBtn.dataset.reorder);
+          const orders = getOrders();
+          const target = orders[idx];
+          if (target) {
+            const cart = {};
+            target.items.forEach((it) => {
+              cart[it.productId] = (cart[it.productId] || 0) + it.qty;
+            });
+            localStorage.setItem('bahaquick_cart_v2', JSON.stringify(cart));
+            window.location.href = 'cart.html';
+          }
+        }
+      });
+
+      renderOrders();
+    });
+  </script>
+</body>
+</html>
