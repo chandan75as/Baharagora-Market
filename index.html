@@ -39,7 +39,7 @@ a{text-decoration:none;color:inherit}
 .btt{font-size:17px;font-weight:800;line-height:1.25;margin-bottom:5px}
 @media(min-width:768px){.btt{font-size:25px}}
 .bdsc{font-size:12px;color:rgba(255,255,255,.86);margin-bottom:12px}
-.bbtn{display:inline-flex;align-items:center;gap:6px;background:var(--w);color:var(--obs);border:none;font-size:12px;font-weight:800;padding:8px 14px;border-radius:9px;cursor:pointer}
+.bbtn{display:inline-flex;align-items:center;gap:6px;background:var(--w);color:var(--obs);border:none;font-size:12px;font-weight:800;padding:8px 14px;border-radius:9px}
 .bart{width:68px;height:68px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .dots{position:absolute;bottom:10px;right:16px;display:flex;gap:5px}
 .dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.35);border:none;cursor:pointer;transition:.25s}
@@ -53,7 +53,7 @@ a{text-decoration:none;color:inherit}
 .scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
 .sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
 @media(min-width:640px){.sg4{gap:14px}}
-.stile{background:var(--w);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:.16s}
+.stile{background:var(--w);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
 .spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative}
 @media(min-width:768px){.spic{aspect-ratio:16/10}}
 .spic svg{width:56%;height:56%;max-width:80px;max-height:80px}
@@ -80,7 +80,7 @@ a{text-decoration:none;color:inherit}
 .qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px;cursor:pointer}
 .qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
 .emp{text-align:center;padding:38px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;display:none}.emp.v{display:block}
-.empt{font-size:15px;font-weight:800;margin-top:8px}.emps{font-size:12.5px;color:var(--mut);margin-top:4px}
+.empt{font-size:15px;font-weight:800}.emps{font-size:12.5px;color:var(--mut);margin-top:4px}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
@@ -92,7 +92,7 @@ a{text-decoration:none;color:inherit}
 .toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-<body>
+<body data-page="home">
 <header class="hd"><div class="hdi">
   <div class="br">
     <a class="bl" href="index.html">
@@ -104,7 +104,7 @@ a{text-decoration:none;color:inherit}
   <div class="sb">
     <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
     <input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/>
-    <button class="clr" id="clrBtn" onclick="clrQ()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <button class="clr" id="clrBtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <div class="do"><a class="abtn" id="dAuth" href="login.html"><span id="dAuthTxt">Login to Purchase</span></a></div>
 </div></header>
@@ -121,7 +121,7 @@ a{text-decoration:none;color:inherit}
         <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
       </div>
     </div>
-    <div class="dots"><button class="dot a" onclick="goSl(0)"></button><button class="dot" onclick="goSl(1)"></button></div>
+    <div class="dots"><button class="dot a" onclick="BHM.goSlide(0)"></button><button class="dot" onclick="BHM.goSlide(1)"></button></div>
   </div>
 
   <div class="cats" id="catBar">
@@ -151,37 +151,10 @@ a{text-decoration:none;color:inherit}
   <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
 
-<script>
-const STORES=JSON.parse(localStorage.getItem("bhm_stores")||"null")||[
-  {id:"shaw-general",name:"Shaw General Store",bg:"linear-gradient(135deg,#064E3B,#10B981)",svg:'<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFF" fill-opacity=".16" stroke="#FFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFF" stroke-width="2.5"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFF"/></svg>',category:"Grocery",area:"Baharagora",time:"20 mins",rating:"4.9",products:[
-    {id:"sg-1",name:"Miniket Rice",unit:"5 kg",price:265,bazaar:true},
-    {id:"sg-2",name:"Mustard Oil",unit:"1 L",price:148,bazaar:true}
-  ]}
-];
-let cart=JSON.parse(localStorage.getItem("bhm_cart")||"{}"),user=JSON.parse(localStorage.getItem("bhm_logged_in_user")||"null"),cat="All",q="",sl=0;
-(function(){const ok=user&&user.name;mAuth.classList.toggle("in",!!ok);dAuth.classList.toggle("in",!!ok);mAuth.href=ok?"profile.html":"login.html";dAuth.href=ok?"profile.html":"login.html";mAuthTxt.textContent=ok?user.name.split(" ")[0]:"Login";dAuthTxt.textContent=ok?user.name.split(" ")[0]+" • Verified":"Login to Purchase"})();
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),1800)}
-function goSl(i){sl=(i+2)%2;bTrk.style.transform=`translateX(-${sl*100}%)`;document.querySelectorAll(".dot").forEach((d,idx)=>d.classList.toggle("a",idx===sl))}
-setInterval(()=>goSl(sl+1),3000);
-function updBdg(){const n=Object.values(cart).reduce((a,b)=>a+b,0);cBdg.textContent=n;cBdg.classList.toggle("h",n===0)}
-function add(id){cart[id]=(cart[id]||0)+1;localStorage.setItem("bhm_cart",JSON.stringify(cart));updBdg();render();toast(user?"Added to cart":"Added • Login required to buy")}
-function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.setItem("bhm_cart",JSON.stringify(cart));updBdg();render()}
-function actBtn(id){const n=cart[id]||0;return n?`<div class="qtyc" onclick="event.preventDefault();event.stopPropagation()"><button class="qtyb" onclick="qty('${id}',-1)">-</button><span class="qtyv">${n}</span><button class="qtyb" onclick="qty('${id}',1)">+</button></div>`:`<button class="addb" onclick="event.preventDefault();event.stopPropagation();add('${id}')">+ Add</button>`}
-function render(){
-  const ql=q.trim().toLowerCase();
-  if(ql){
-    const m=[];STORES.forEach(s=>s.products.forEach(p=>{if(p.name.toLowerCase().includes(ql)||s.name.toLowerCase().includes(ql))m.push({...p,sn:s.name,sid:s.id})}));
-    pSec.classList.toggle("v",m.length>0);pCnt.textContent=m.length+" items";
-    pGrid.innerHTML=m.map(p=>`<a class="pcard" href="store.html?id=${p.sid}"><div><div class="pstag">${p.sn}</div><div class="pnm">${p.name}</div><div class="pun">${p.unit}</div></div><div class="pbot"><div><span class="ppr">Rs. ${p.price}</span>${p.bazaar?'<div><span class="bbdg">Bazaar Rate</span></div>':''}</div>${actBtn(p.id)}</div></a>`).join("");
-  }else pSec.classList.remove("v");
-  const fl=STORES.filter(s=>(cat==="All"||s.category===cat)&&(!ql||s.name.toLowerCase().includes(ql)||s.area.toLowerCase().includes(ql)||s.products.some(p=>p.name.toLowerCase().includes(ql))));
-  sCnt.textContent=fl.length+" Stores";empBox.classList.toggle("v",fl.length===0);
-  sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${s.id}"><div class="spic" style="background:${s.bg}">${s.svg}<span class="srat">${s.rating}</span></div><div class="sbod"><h3 class="snm">${s.name}</h3><span class="stm">${s.time}</span></div></a>`).join("");
-}
-qInp.oninput=e=>{q=e.target.value;clrBtn.classList.toggle("v",q.length>0);render()};
-function clrQ(){q="";qInp.value="";clrBtn.classList.remove("v");render()}
-catBar.onclick=e=>{const b=e.target.closest(".pill");if(!b)return;document.querySelectorAll(".pill").forEach(x=>x.classList.remove("a"));b.classList.add("a");cat=b.dataset.c;render()};
-updBdg();render();
-</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="env-config.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
