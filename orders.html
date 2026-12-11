@@ -11,12 +11,10 @@ a{text-decoration:none;color:inherit}
 .hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);padding:12px 16px;box-shadow:0 6px 20px rgba(11,17,30,.22)}
 .hdi{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:11px}
 .logo{height:50px;width:50px;border-radius:13px;background:rgba(255,255,255,.07);border:1.5px solid rgba(16,185,129,.5);padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex-shrink:0}
-.logo img{width:100%;height:100%;object-fit:contain;display:block}
-.nhi img{width:100%;height:100%;object-fit:contain;display:block}
+.logo img,.nhi img{width:100%;height:100%;object-fit:contain;display:block}
+.bsub{font-size:11px;font-weight:700;color:#6EE7B7}
 .ct{max-width:900px;margin:0 auto;padding:16px 12px 24px}
-@media(min-width:768px){.ct{padding:22px 24px}}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.stt{font-size:17px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
+.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.stt{font-size:17px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
 .ord-card{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:var(--sh)}
 .ord-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .stbdg{background:var(--emt);color:var(--emd);font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
@@ -25,26 +23,20 @@ a{text-decoration:none;color:inherit}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
-.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
-.nhi{width:24px;height:24px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}
-.nbdg.h{display:none}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
-.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}.nhi{width:24px;height:24px;border-radius:6px;overflow:hidden}
+.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
 </style>
 </head>
 <body data-page="orders">
 <header class="hd"><div class="hdi">
-  <div class="logo" onclick="BHM.openLogoModal(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
-  <a href="index.html" style="font-size:18px;font-weight:800">Baharagora Market</a>
+  <div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
+  <a href="index.html"><div style="font-size:18px;font-weight:800">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a>
 </div></header>
 
 <main class="ct">
   <div class="shd"><h2 class="stt">Your Orders</h2><span class="scnt" id="oCnt">0</span></div>
   <div id="oList"></div>
 </main>
-
-<div class="toast" id="toast"></div>
 
 <nav class="bnav"><div class="bni">
   <a class="nbtn" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
@@ -57,6 +49,19 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=4"></script>
+<script src="main.js?v=5"></script>
+<script>
+  window.onPageRender = function() {
+    oCnt.textContent = BHM.orders.length + " Orders";
+    oList.innerHTML = BHM.orders.length
+      ? BHM.orders.map(o => `<div class="ord-card">
+          <div class="ord-top"><strong style="font-size:14px">Order #${o.id}</strong><span class="stbdg">${o.status}</span></div>
+          <div style="font-size:12px;color:var(--mut);margin-bottom:6px">${o.date} • ${o.address}</div>
+          <div style="font-size:13px;margin-bottom:8px">${(o.items || []).join(", ")}</div>
+          <div style="font-size:14px;font-weight:800;color:var(--emd)">Total: Rs. ${o.total}</div>
+        </div>`).join("")
+      : '<div class="emp"><div style="font-size:15px;font-weight:800">No orders yet</div><a class="pbtn" href="index.html">Browse Stores</a></div>';
+  };
+</script>
 </body>
 </html>
