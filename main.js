@@ -3,16 +3,15 @@
 // ==========================================
 
 // 1. Firebase Config (Reads securely from Render env-config.js)
-const firebaseConfig = window.ENV_FIREBASE_CONFIG || {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
-  measurementId: ""
+const firebaseConfig = {
+  apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
+  authDomain: "baharagora-market.firebaseapp.com",
+  projectId: "baharagora-market",
+  storageBucket: "baharagora-market.firebasestorage.app",
+  messagingSenderId: "880763988361",
+  appId: "1:880763988361:web:987f88ff6ee4acba955958",
+  measurementId: "G-7J2D6YGGJY"
 };
-
 let auth = null;
 let db = null;
 
