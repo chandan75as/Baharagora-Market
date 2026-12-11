@@ -40,26 +40,44 @@ const BHM = {
     if (page === "login") this.initLogin();
   },
 
+  // --- GOOGLE LOGIN + AUTO SAVE CUSTOMER DATA TO FIRESTORE ---
   watchFirebaseAuth() {
     auth.onAuthStateChanged(async (fbUser) => {
       if (fbUser) {
         let saved = this.user || {};
         try {
           const doc = await db.collection("users").doc(fbUser.uid).get();
-          if (doc.exists) saved = doc.data();
+          if (doc.exists) saved = doc.data() || {};
         } catch (e) {}
 
         this.user = {
           uid: fbUser.uid,
-          name: saved.name || fbUser.displayName || "Baharagora Customer",
-          email: fbUser.email || "",
-          photo: fbUser.photoURL || "",
-          phone: saved.phone || "",
-          address: saved.address || "Baharagora"
+          name: String(saved.name || fbUser.displayName || "Baharagora Customer"),
+          email: String(fbUser.email || saved.email || ""),
+          photo: String(fbUser.photoURL || saved.photo || ""),
+          phone: String(saved.phone || ""),
+          address: String(saved.address || "Baharagora")
         };
+
         localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
         this.updateAuthHeader();
-        await this.syncOrdersFromFirestore();
+
+        // Save/Update customer document in Firestore 'users' collection
+        try {
+          await db.collection("users").doc(fbUser.uid).set({
+            uid: this.user.uid,
+            name: this.user.name,
+            email: this.user.email,
+            photo: this.user.photo,
+            phone: this.user.phone,
+            address: this.user.address,
+            lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          this.toast("User Sync Error: " + (err.code || err.message));
+        }
+
+        this.listenMyOrdersLive();
 
         const page = document.body.dataset.page;
         if (page === "login") {
@@ -82,17 +100,7 @@ const BHM = {
     if (statusEl) statusEl.textContent = "Connecting to Google...";
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
-      const res = await auth.signInWithPopup(provider);
-      const u = res.user;
-      if (u) {
-        await db.collection("users").doc(u.uid).set({
-          uid: u.uid,
-          name: u.displayName || "Customer",
-          email: u.email || "",
-          photo: u.photoURL || "",
-          lastLogin: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-      }
+      await auth.signInWithPopup(provider);
     } catch (err) {
       if (statusEl) statusEl.textContent = err.message || "Google Sign-In failed";
       this.toast("Login failed");
@@ -126,6 +134,7 @@ const BHM = {
     }
   },
 
+  // --- LIVE STORES & PRODUCTS ---
   listenStoresLive() {
     db.collection("stores").onSnapshot((snap) => {
       this.stores = snap.docs
@@ -148,21 +157,22 @@ const BHM = {
     });
   },
 
-  async syncOrdersFromFirestore() {
+  // --- LIVE CUSTOMER ORDERS SYNC ---
+  listenMyOrdersLive() {
     if (!this.user || !this.user.uid) return;
-    try {
-      const snap = await db.collection("orders")
-        .where("uid", "==", this.user.uid)
-        .get();
-      const list = snap.docs.map(d => d.data());
-      list.sort((a, b) => {
-        const ta = a.ts || (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : 0);
-        const tb = b.ts || (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : 0);
-        return tb - ta;
-      });
-      this.orders = list;
-      localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
-    } catch (e) {}
+    db.collection("orders")
+      .where("uid", "==", this.user.uid)
+      .onSnapshot((snap) => {
+        const list = snap.docs.map(d => d.data());
+        list.sort((a, b) => {
+          const ta = a.ts || (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : 0);
+          const tb = b.ts || (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : 0);
+          return tb - ta;
+        });
+        this.orders = list;
+        localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
+        if (document.body.dataset.page === "orders") this.renderOrders();
+      }, () => {});
   },
 
   getUnitPrice(product, qty) {
@@ -179,7 +189,7 @@ const BHM = {
     if (!t) return;
     t.textContent = msg;
     t.classList.add("s");
-    setTimeout(() => t.classList.remove("s"), 2100);
+    setTimeout(() => t.classList.remove("s"), 2500);
   },
 
   saveCart() {
@@ -458,74 +468,118 @@ const BHM = {
               ? `<div class="lnot">Google Sign-In is required before placing your order.</div>
                  <a class="pbtn" href="login.html?next=cart.html">Login to Purchase • Rs. ${tot}</a>`
               : `<form onsubmit="BHM.placeOrder(event,${tot})">
-                  <div class="fg"><label class="fl">Full Name</label><input id="cNm" class="finp" value="${this.user.name}" required/></div>
+                  <div class="fg"><label class="fl">Full Name</label><input id="cNm" class="finp" value="${this.user.name || ""}" required/></div>
                   <div class="fg"><label class="fl">Mobile Number (10 Digits)</label><input id="cPh" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" value="${this.user.phone || ""}" placeholder="Enter 10 digit mobile" required/></div>
                   <div class="fg"><label class="fl">Baharagora Delivery Address</label><input id="cAd" class="finp" value="${this.user.address || ""}" placeholder="House / Landmark / Area" required/></div>
-                  <button type="submit" class="pbtn">Place Order • Rs. ${tot}</button>
+                  <button type="submit" class="pbtn" id="placeOrdBtn">Place Order • Rs. ${tot}</button>
                 </form>`)
         }
       </div>
     </div>`;
   },
 
+  // --- SEND FULL CUSTOMER + ORDER DATA TO FIRESTORE ---
   async placeOrder(e, tot) {
     e.preventDefault();
-    if (!this.user || !this.user.uid) {
+    const fbUser = auth.currentUser;
+    if (!fbUser) {
       location.href = "login.html?next=cart.html";
       return;
     }
+
+    const btn = document.getElementById("placeOrdBtn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Placing Order...";
+    }
+
     const name = document.getElementById("cNm").value.trim();
     const phone = document.getElementById("cPh").value.trim();
     const address = document.getElementById("cAd").value.trim();
 
     const storeIdSet = new Set();
-    const items = Object.entries(this.cart).map(([id, q]) => {
+    const itemsDetailed = [];
+    const items = [];
+
+    for (const [id, q] of Object.entries(this.cart)) {
       const p = this.findProduct(id);
       if (p) {
-        if (p.storeId) storeIdSet.add(p.storeId);
-        return `${p.name} (${p.storeName}) x${q}`;
+        const unitRate = this.getUnitPrice(p, q);
+        if (p.storeId) storeIdSet.add(String(p.storeId));
+        items.push(`${p.name} (${p.storeName}) x${q}`);
+        itemsDetailed.push({
+          productId: String(p.id),
+          name: String(p.name),
+          unit: String(p.unit || ""),
+          storeId: String(p.storeId || ""),
+          storeName: String(p.storeName || ""),
+          qty: Number(q),
+          unitPrice: Number(unitRate),
+          lineTotal: Number(unitRate * q)
+        });
       }
-      return "";
-    }).filter(Boolean);
-
-    const storeIds = Array.from(storeIdSet);
-    const orderObj = {
-      id: "BHM-" + Math.floor(100000 + Math.random() * 900000),
-      uid: this.user.uid,
-      storeId: storeIds[0] || "",
-      storeIds: storeIds,
-      email: this.user.email,
-      ts: Date.now(),
-      date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
-      customer: name,
-      phone,
-      address,
-      items,
-      total: tot,
-      status: "Confirmed • Out in 25 mins"
-    };
-
-    this.user.name = name;
-    this.user.phone = phone;
-    this.user.address = address;
-    localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
-
-    try {
-      await db.collection("users").doc(this.user.uid).set(this.user, { merge: true });
-      await db.collection("orders").doc(orderObj.id).set({
-        ...orderObj,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-    } catch (err) {
-      this.toast("Order Save Error: " + err.code);
-      return;
     }
 
-    this.orders.unshift(orderObj);
-    localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
-    this.cart = {};
-    this.saveCart();
-    location.href = "orders.html";
+    const storeIds = Array.from(storeIdSet);
+    const orderId = "BHM-" + Math.floor(100000 + Math.random() * 900000);
+
+    const customerProfile = {
+      uid: fbUser.uid,
+      name: String(name),
+      email: String(fbUser.email || ""),
+      photo: String(fbUser.photoURL || ""),
+      phone: String(phone),
+      address: String(address),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    const orderPayload = {
+      id: orderId,
+      uid: fbUser.uid,
+      storeId: storeIds[0] || "",
+      storeIds: storeIds,
+      customer: String(name),
+      email: String(fbUser.email || ""),
+      phone: String(phone),
+      address: String(address),
+      items: items,
+      itemsDetailed: itemsDetailed,
+      total: Number(tot),
+      status: "Confirmed • Out in 25 mins",
+      ts: Date.now(),
+      date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    try {
+      // 1. Save full customer profile in 'users' collection
+      await db.collection("users").doc(fbUser.uid).set(customerProfile, { merge: true });
+
+      // 2. Save full order + customer details in 'orders' collection for vendor
+      await db.collection("orders").doc(orderId).set(orderPayload);
+
+      this.user = {
+        uid: fbUser.uid,
+        name: String(name),
+        email: String(fbUser.email || ""),
+        photo: String(fbUser.photoURL || ""),
+        phone: String(phone),
+        address: String(address)
+      };
+      localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
+
+      this.orders.unshift({ ...orderPayload, createdAt: null });
+      localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
+      this.cart = {};
+      this.saveCart();
+      location.href = "orders.html";
+    } catch (err) {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Place Order • Rs. " + tot;
+      }
+      alert("Firestore Order Error: " + (err.code || "") + " - " + (err.message || "Check Firestore Rules"));
+    }
   },
 
   renderOrders() {
@@ -585,18 +639,30 @@ const BHM = {
 
   async saveProfile(e) {
     e.preventDefault();
-    if (!this.user) return;
-    this.user.name = document.getElementById("pNm").value.trim();
-    this.user.phone = document.getElementById("pPh").value.trim();
-    this.user.address = document.getElementById("pAd").value.trim();
+    const fbUser = auth.currentUser;
+    if (!fbUser) return;
+
+    this.user = {
+      uid: fbUser.uid,
+      name: document.getElementById("pNm").value.trim(),
+      email: String(fbUser.email || ""),
+      photo: String(fbUser.photoURL || ""),
+      phone: document.getElementById("pPh").value.trim(),
+      address: document.getElementById("pAd").value.trim()
+    };
     localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
 
     try {
-      await db.collection("users").doc(this.user.uid).set(this.user, { merge: true });
-    } catch (err) {}
-    this.updateAuthHeader();
-    this.renderProfile();
-    this.toast("Profile saved");
+      await db.collection("users").doc(fbUser.uid).set({
+        ...this.user,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      this.updateAuthHeader();
+      this.renderProfile();
+      this.toast("Profile saved to Firestore");
+    } catch (err) {
+      alert("Profile Save Error: " + (err.code || "") + " - " + (err.message || ""));
+    }
   },
 
   initLogin() {
