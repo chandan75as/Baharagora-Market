@@ -1,159 +1,807 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
-<title>Baharagora Market</title>
-<style>
-:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--gold:#D97706;--goldl:#FEF3C7;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 8px rgba(11,17,30,.05);--sh2:0 8px 24px rgba(11,17,30,.08)}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:82px;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 6px 20px rgba(11,17,30,.22)}
-.hdi{max-width:1200px;margin:0 auto;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
-@media(min-width:860px){.hdi{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 24px;gap:20px}}
-.br{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bl{display:flex;align-items:center;gap:11px}
-.logo{height:52px;width:52px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(16,185,129,.5);padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;cursor:pointer}
-.logo img{width:100%;height:100%;object-fit:contain;display:block}
-.nhi img{width:100%;height:100%;object-fit:contain;display:block}
-.bt{font-size:19px;font-weight:800;letter-spacing:-.3px}
-.abtn{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.4);color:#6EE7B7;font-size:12px;font-weight:700;padding:8px 13px;border-radius:10px;cursor:pointer;white-space:nowrap}
-.abtn.in{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--w)}
-@media(min-width:860px){.mo{display:none}}
-.do{display:none}@media(min-width:860px){.do{display:flex}}
-.sb{display:flex;align-items:center;background:var(--w);border-radius:13px;padding:0 13px;height:44px;width:100%;border:2px solid transparent}
-@media(min-width:860px){.sb{max-width:500px;height:46px}}
-.sb:focus-within{border-color:var(--eml)}
-.si{color:var(--em);display:flex;margin-right:10px}
-.sinp{width:100%;border:none;outline:none;font-size:13.5px;font-weight:500;color:var(--txt);background:transparent}
-.clr{background:#E2E8F0;border:none;color:#475569;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer}
-.clr.v{display:flex}
-.ct{max-width:1200px;margin:0 auto;padding:14px 12px 24px}
-@media(min-width:768px){.ct{padding:22px 24px 36px}}
-.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:16px;background:var(--obs)}
-.btr{display:flex;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.bsl{min-width:100%;padding:20px 18px;color:var(--w);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#064E3B,#047857 55%,#0B111E)}
-.bsl.b2{background:linear-gradient(135deg,#0B111E,#1E293B 60%,#065F46)}
-@media(min-width:768px){.bsl{padding:30px 40px}}
-.btag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);margin-bottom:8px}
-.btt{font-size:17px;font-weight:800;line-height:1.25;margin-bottom:5px}
-@media(min-width:768px){.btt{font-size:25px}}
-.bdsc{font-size:12px;color:rgba(255,255,255,.86);margin-bottom:12px}
-.bbtn{display:inline-flex;align-items:center;gap:6px;background:var(--w);color:var(--obs);border:none;font-size:12px;font-weight:800;padding:8px 14px;border-radius:9px}
-.bart{width:68px;height:68px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dots{position:absolute;bottom:10px;right:16px;display:flex;gap:5px}
-.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.35);border:none;cursor:pointer;transition:.25s}
-.dot.a{width:18px;background:var(--w)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.pill{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--w);border:1px solid var(--bd);color:var(--txt);font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:var(--sh)}
-.pill.a{background:var(--obs);color:var(--w);border-color:var(--obs)}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.stt{font-size:16px;font-weight:800}
-.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
-.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
-@media(min-width:640px){.sg4{gap:14px}}
-.stile{background:var(--w);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
-.spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative}
-@media(min-width:768px){.spic{aspect-ratio:16/10}}
-.spic svg{width:56%;height:56%;max-width:80px;max-height:80px}
-.srat{position:absolute;top:6px;right:6px;background:rgba(11,17,30,.78);color:var(--w);font-size:9.5px;font-weight:700;padding:2px 5px;border-radius:5px;display:none;align-items:center;gap:2px}
-@media(min-width:560px){.srat{display:inline-flex}}
-.sbod{padding:7px 6px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1}
-@media(min-width:768px){.sbod{padding:12px;text-align:left;align-items:flex-start}}
-.snm{font-size:11px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(min-width:768px){.snm{font-size:14.5px}}
-.stm{font-size:9.5px;font-weight:700;color:var(--em);margin-top:3px}
-.psec{margin-bottom:22px;display:none}.psec.v{display:block}
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr);gap:14px}}
-@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr);gap:16px}}
-.pcard{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh)}
-.pstag{font-size:10.5px;font-weight:700;color:var(--em);margin-bottom:3px}
-.pnm{font-size:13.5px;font-weight:700;margin-bottom:2px}
-.pun{font-size:11.5px;color:var(--mut);margin-bottom:10px}
-.pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.ppr{font-size:14px;font-weight:800}
-.bbdg{font-size:9.5px;font-weight:700;color:var(--gold);background:var(--goldl);padding:1px 5px;border-radius:4px;display:inline-block;margin-top:2px}
-.addb{background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.28);font-size:12px;font-weight:800;padding:6px 13px;border-radius:9px;cursor:pointer}
-.qtyc{display:inline-flex;align-items:center;background:var(--em);color:var(--w);border-radius:9px;overflow:hidden}
-.qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px;cursor:pointer}
-.qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
-.emp{text-align:center;padding:38px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;display:none}.emp.v{display:block}
-.empt{font-size:15px;font-weight:800}.emps{font-size:12.5px;color:var(--mut);margin-top:4px}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
-.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
-.nhi{width:24px;height:24px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}
-.nbdg.h{display:none}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
-.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
-</head>
-<body data-page="home">
-<header class="hd"><div class="hdi">
-  <div class="br">
-    <div class="bl">
-      <div class="logo" onclick="BHM.openLogoModal(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
-      <a href="index.html" class="bt">Baharagora Market</a>
-    </div>
-    <a class="abtn mo" id="mAuth" href="login.html"><span id="mAuthTxt">Login</span></a>
-  </div>
-  <div class="sb">
-    <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-    <input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/>
-    <button class="clr" id="clrBtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  </div>
-  <div class="do"><a class="abtn" id="dAuth" href="login.html"><span id="dAuthTxt">Login to Purchase</span></a></div>
-</div></header>
+const firebaseConfig = {
+  apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
+  authDomain: "baharagora-market.firebaseapp.com",
+  projectId: "baharagora-market",
+  storageBucket: "baharagora-market.firebasestorage.app",
+  messagingSenderId: "880763988361",
+  appId: "1:880763988361:web:987f88ff6ee4acba955958",
+  measurementId: "G-7J2D6YGGJY"
+};
 
-<main class="ct">
-  <div class="bw">
-    <div class="btr" id="bTrk">
-      <div class="bsl">
-        <div><span class="btag">Baharagora Express</span><h2 class="btt">Flat Rs. 20 Doorstep Delivery</h2><p class="bdsc">Fast doorstep delivery across Baharagora.</p><a class="bbtn" href="stores.html">Explore Stores</a></div>
-        <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.9"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const LOGO_URL = "https://iili.io/oIW0Ilj.png";
+const FALLBACK_PROD_SVG = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+
+const BHM = {
+  stores: JSON.parse(localStorage.getItem("bhm_stores") || "[]"),
+  cart: JSON.parse(localStorage.getItem("bhm_cart") || "{}"),
+  orders: JSON.parse(localStorage.getItem("bhm_orders") || "[]"),
+  user: JSON.parse(localStorage.getItem("bhm_logged_in_user") || "null"),
+  cat: "All",
+  q: "",
+  slide: 0,
+  activeModalProdId: null,
+
+  init() {
+    this.injectGlobalModals();
+    this.updateAuthHeader();
+    this.updateCartBadge();
+    this.watchFirebaseAuth();
+    this.listenStoresLive();
+
+    const page = document.body.dataset.page;
+    if (page === "home") this.initHome();
+    if (page === "stores") this.initStores();
+    if (page === "store") this.initStoreDetail();
+    if (page === "cart") this.renderCart();
+    if (page === "orders") this.renderOrders();
+    if (page === "profile") this.renderProfile();
+    if (page === "login") this.initLogin();
+  },
+
+  // --- GLOBAL MODALS (LOGO FULLSCREEN + PRODUCT DETAILS POPUP) ---
+  injectGlobalModals() {
+    if (document.getElementById("bhmGlobalModals")) return;
+    const style = document.createElement("style");
+    style.textContent = `
+      .bhm-ovl{position:fixed;inset:0;z-index:999;background:rgba(11,17,30,.82);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px}
+      .bhm-ovl.open{display:flex}
+      .bhm-xbtn{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(15,23,42,.85);color:#FFF;border:1.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10}
+      .bhm-xbtn:active{transform:scale(.94)}
+      .bhm-logo-box{position:relative;background:#131C2E;border:2px solid rgba(16,185,129,.45);border-radius:26px;padding:24px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+      .bhm-logo-box img{width:100%;max-height:290px;object-fit:contain;border-radius:16px;display:block;margin:0 auto}
+      .bhm-pmodal{position:relative;background:#FFF;border-radius:24px;max-width:410px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:bhmPop .18s ease-out}
+      @keyframes bhmPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+      .bhm-pm-img{width:100%;aspect-ratio:1/1;background:#F1F5F9;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+      .bhm-pm-img img{width:100%;height:100%;object-fit:cover;display:block}
+      .bhm-pm-body{padding:18px}
+      .bhm-pm-store{display:inline-block;font-size:11px;font-weight:800;color:#047857;background:#ECFDF5;padding:3px 9px;border-radius:6px;margin-bottom:6px}
+      .bhm-pm-title{font-size:18px;font-weight:800;color:#0F172A;line-height:1.3;margin-bottom:4px}
+      .bhm-pm-unit{font-size:13px;color:#64748B;margin-bottom:12px}
+      .bhm-pm-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+      .bhm-pm-bulk{font-size:11.5px;font-weight:800;color:#064E3B;background:#ECFDF5;border:1px solid rgba(4,120,87,.25);padding:4px 9px;border-radius:7px}
+      .bhm-pm-baz{font-size:11.5px;font-weight:800;color:#B45309;background:#FEF3C7;padding:4px 9px;border-radius:7px}
+      .bhm-pm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #E2E8F0}
+      .bhm-pm-price{font-size:20px;font-weight:800;color:#0F172A}
+      .pimg-sq{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;margin-bottom:9px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+      .pimg-sq img{width:100%;height:100%;object-fit:cover;display:block}
+    `;
+    document.head.appendChild(style);
+
+    const wrap = document.createElement("div");
+    wrap.id = "bhmGlobalModals";
+    wrap.innerHTML = `
+      <div class="bhm-ovl" id="logoLightbox" onclick="if(event.target===this)BHM.closeLogoModal()">
+        <div class="bhm-logo-box">
+          <button type="button" class="bhm-xbtn" onclick="BHM.closeLogoModal()" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <img src="${LOGO_URL}" alt="Baharagora Market"/>
+          <div style="color:#FFF;font-size:17px;font-weight:800;margin-top:12px">Baharagora Market</div>
+          <div style="color:#6EE7B7;font-size:12px;margin-top:3px">Baharagora's Own Hyperlocal Marketplace</div>
+        </div>
       </div>
-      <div class="bsl b2">
-        <div><span class="btag">Bazaar Rate</span><h2 class="btt">Local Baharagora Stores</h2><p class="bdsc">Order daily essentials directly from nearby partner shops.</p><a class="bbtn" href="stores.html">View All</a></div>
-        <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
+
+      <div class="bhm-ovl" id="prodDetailModal" onclick="if(event.target===this)BHM.closeProductModal()">
+        <div class="bhm-pmodal" id="prodModalContent"></div>
       </div>
-    </div>
-    <div class="dots"><button class="dot a" onclick="BHM.goSlide(0)"></button><button class="dot" onclick="BHM.goSlide(1)"></button></div>
-  </div>
+    `;
+    document.body.appendChild(wrap);
+  },
 
-  <div class="cats" id="catBar">
-    <button class="pill a" data-c="All">All</button>
-    <button class="pill" data-c="Grocery">Grocery</button>
-    <button class="pill" data-c="Bakery">Bakery</button>
-    <button class="pill" data-c="Beverages">Water &amp; Drinks</button>
-    <button class="pill" data-c="Pharmacy">Medical</button>
-    <button class="pill" data-c="Fresh">Fresh</button>
-    <button class="pill" data-c="Electronics">Electronics</button>
-  </div>
+  openLogoModal(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const m = document.getElementById("logoLightbox");
+    if (m) m.classList.add("open");
+  },
 
-  <div class="psec" id="pSec"><div class="shd"><h2 class="stt">Matching Products</h2><span class="scnt" id="pCnt">0</span></div><div class="pgrid" id="pGrid"></div></div>
+  closeLogoModal() {
+    const m = document.getElementById("logoLightbox");
+    if (m) m.classList.remove("open");
+  },
 
-  <div class="shd"><h2 class="stt">Stores in Baharagora</h2><span class="scnt" id="sCnt">0</span></div>
-  <div class="sg4" id="sGrid"></div>
-  <div class="emp" id="empBox"><div class="empt">No stores or products found</div><div class="emps">Try a different keyword.</div></div>
-</main>
+  openProductModal(prodId, e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const p = this.findProduct(prodId);
+    if (!p) return;
+    this.activeModalProdId = prodId;
 
-<div class="toast" id="toast"></div>
+    const modal = document.getElementById("prodDetailModal");
+    const box = document.getElementById("prodModalContent");
+    if (!modal || !box) return;
 
-<nav class="bnav"><div class="bni">
-  <a class="nbtn a" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
-  <a class="nbtn" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
-  <a class="nbtn" href="orders.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Orders</span></a>
-  <a class="nbtn" href="cart.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
-  <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
-</div></nav>
+    const hasBulk = Number(p.bulkQty || 0) >= 2 && Number(p.bulkPrice || 0) > 0;
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=4"></script>
-</body>
-</html>
+    box.innerHTML = `
+      <button type="button" class="bhm-xbtn" onclick="BHM.closeProductModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="bhm-pm-img">
+        ${p.image
+          ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='${FALLBACK_PROD_SVG.replace(/'/g, "\\'")}'"/>`
+          : FALLBACK_PROD_SVG}
+      </div>
+      <div class="bhm-pm-body">
+        <a href="store.html?id=${p.storeId}" class="bhm-pm-store">${p.storeName} • ${p.storeTime || "25 mins"}</a>
+        <h3 class="bhm-pm-title">${p.name}</h3>
+        <div class="bhm-pm-unit">Pack Size / Unit: <strong>${p.unit}</strong></div>
+        <div class="bhm-pm-badges">
+          ${hasBulk ? `<span class="bhm-pm-bulk">Offer: Buy ${p.bulkQty}+ pcs @ Rs. ${p.bulkPrice}/pc</span>` : ""}
+          ${p.bazaar ? `<span class="bhm-pm-baz">Bazaar Rate</span>` : ""}
+          ${p.storeMinOrder > 0 ? `<span class="bhm-pm-baz">Store Min Order: Rs. ${p.storeMinOrder}</span>` : ""}
+        </div>
+        <div class="bhm-pm-foot">
+          <div>
+            <div style="font-size:11px;color:#64748B;font-weight:700">Price</div>
+            <div class="bhm-pm-price">Rs. ${p.price}</div>
+          </div>
+          <div id="modalQtySlot">${this.qtyButtonHTML(p.id)}</div>
+        </div>
+      </div>
+    `;
+    modal.classList.add("open");
+  },
+
+  closeProductModal() {
+    this.activeModalProdId = null;
+    const modal = document.getElementById("prodDetailModal");
+    if (modal) modal.classList.remove("open");
+  },
+
+  // --- GOOGLE LOGIN + AUTO SAVE CUSTOMER DATA TO FIRESTORE ---
+  watchFirebaseAuth() {
+    auth.onAuthStateChanged(async (fbUser) => {
+      if (fbUser) {
+        let saved = this.user || {};
+        try {
+          const doc = await db.collection("users").doc(fbUser.uid).get();
+          if (doc.exists) saved = doc.data() || {};
+        } catch (e) {}
+
+        this.user = {
+          uid: fbUser.uid,
+          name: String(saved.name || fbUser.displayName || "Baharagora Customer"),
+          email: String(fbUser.email || saved.email || ""),
+          photo: String(fbUser.photoURL || saved.photo || ""),
+          phone: String(saved.phone || ""),
+          address: String(saved.address || "Baharagora")
+        };
+
+        localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
+        this.updateAuthHeader();
+
+        try {
+          await db.collection("users").doc(fbUser.uid).set({
+            uid: this.user.uid,
+            name: this.user.name,
+            email: this.user.email,
+            photo: this.user.photo,
+            phone: this.user.phone,
+            address: this.user.address,
+            lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          this.toast("User Sync Error: " + (err.code || err.message));
+        }
+
+        this.listenMyOrdersLive();
+
+        const page = document.body.dataset.page;
+        if (page === "login") {
+          const next = new URLSearchParams(location.search).get("next");
+          location.href = next || "index.html";
+        }
+        if (page === "cart") this.renderCart();
+        if (page === "profile") this.renderProfile();
+        if (page === "orders") this.renderOrders();
+      } else {
+        this.user = null;
+        localStorage.removeItem("bhm_logged_in_user");
+        this.updateAuthHeader();
+      }
+    });
+  },
+
+  async signInWithGoogle() {
+    const statusEl = document.getElementById("loginStatus");
+    if (statusEl) statusEl.textContent = "Connecting to Google...";
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      await auth.signInWithPopup(provider);
+    } catch (err) {
+      if (statusEl) statusEl.textContent = err.message || "Google Sign-In failed";
+      this.toast("Login failed");
+    }
+  },
+
+  async logout() {
+    try { await auth.signOut(); } catch (e) {}
+    this.user = null;
+    localStorage.removeItem("bhm_logged_in_user");
+    this.updateAuthHeader();
+    this.toast("Logged out");
+    if (document.body.dataset.page === "profile") this.renderProfile();
+  },
+
+  updateAuthHeader() {
+    const ok = Boolean(this.user && this.user.uid);
+    const mBtn = document.getElementById("mAuth");
+    const mTxt = document.getElementById("mAuthTxt");
+    const dBtn = document.getElementById("dAuth");
+    const dTxt = document.getElementById("dAuthTxt");
+    if (mBtn && mTxt) {
+      mBtn.classList.toggle("in", ok);
+      mBtn.href = ok ? "profile.html" : "login.html";
+      mTxt.textContent = ok ? this.user.name.split(" ")[0] : "Login";
+    }
+    if (dBtn && dTxt) {
+      dBtn.classList.toggle("in", ok);
+      dBtn.href = ok ? "profile.html" : "login.html";
+      dTxt.textContent = ok ? this.user.name.split(" ")[0] + " • Account" : "Login to Purchase";
+    }
+  },
+
+  // --- LIVE STORES & PRODUCTS ---
+  listenStoresLive() {
+    db.collection("stores").onSnapshot((snap) => {
+      this.stores = snap.docs
+        .map(d => ({
+          id: d.id,
+          ...d.data(),
+          products: Array.isArray(d.data().products) ? d.data().products : []
+        }))
+        .filter(s => s.name);
+
+      localStorage.setItem("bhm_stores", JSON.stringify(this.stores));
+
+      const page = document.body.dataset.page;
+      if (page === "home") this.renderHome();
+      if (page === "stores") this.renderStores("");
+      if (page === "store") this.initStoreDetail();
+      if (page === "cart") this.renderCart();
+    }, (err) => {
+      this.toast("Stores load error: " + err.code);
+    });
+  },
+
+  listenMyOrdersLive() {
+    if (!this.user || !this.user.uid) return;
+    db.collection("orders")
+      .where("uid", "==", this.user.uid)
+      .onSnapshot((snap) => {
+        const remoteList = snap.docs.map(d => d.data());
+        if (remoteList.length > 0) {
+          remoteList.sort((a, b) => {
+            const ta = a.ts || (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : 0);
+            const tb = b.ts || (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : 0);
+            return tb - ta;
+          });
+          this.orders = remoteList;
+          localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
+        }
+        if (document.body.dataset.page === "orders") this.renderOrders();
+      }, () => {});
+  },
+
+  getUnitPrice(product, qty) {
+    const bQty = Number(product.bulkQty || 0);
+    const bPrice = Number(product.bulkPrice || 0);
+    if (bQty >= 2 && bPrice > 0 && qty >= bQty) {
+      return bPrice;
+    }
+    return Number(product.price || 0);
+  },
+
+  toast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("s");
+    setTimeout(() => t.classList.remove("s"), 2300);
+  },
+
+  saveCart() {
+    localStorage.setItem("bhm_cart", JSON.stringify(this.cart));
+    this.updateCartBadge();
+  },
+
+  updateCartBadge() {
+    const n = Object.values(this.cart).reduce((a, b) => a + b, 0);
+    const bdg = document.getElementById("cBdg");
+    if (bdg) {
+      bdg.textContent = n;
+      bdg.classList.toggle("h", n === 0);
+    }
+  },
+
+  addItem(id) {
+    this.cart[id] = (this.cart[id] || 0) + 1;
+    this.saveCart();
+    this.refreshView();
+    this.toast(this.user ? "Added to cart" : "Added • Login with Google to buy");
+  },
+
+  changeQty(id, delta) {
+    if (!this.cart[id]) return;
+    this.cart[id] += delta;
+    if (this.cart[id] <= 0) delete this.cart[id];
+    this.saveCart();
+    this.refreshView();
+  },
+
+  findProduct(id) {
+    for (const s of this.stores) {
+      const p = (s.products || []).find(x => x.id === id);
+      if (p) {
+        return {
+          ...p,
+          storeName: s.name,
+          storeId: s.id,
+          storeTime: s.time || "25 mins",
+          storeMinOrder: Number(s.minOrder || 0)
+        };
+      }
+    }
+    return null;
+  },
+
+  qtyButtonHTML(id) {
+    const n = this.cart[id] || 0;
+    if (!n) {
+      return `<button class="addb" onclick="event.preventDefault();event.stopPropagation();BHM.addItem('${id}')">+ Add</button>`;
+    }
+    return `<div class="qtyc" onclick="event.preventDefault();event.stopPropagation()">
+      <button class="qtyb" onclick="BHM.changeQty('${id}',-1)">-</button>
+      <span class="qtyv">${n}</span>
+      <button class="qtyb" onclick="BHM.changeQty('${id}',1)">+</button>
+    </div>`;
+  },
+
+  refreshView() {
+    const page = document.body.dataset.page;
+    if (page === "home") this.renderHome();
+    if (page === "store") this.initStoreDetail();
+    if (page === "cart") this.renderCart();
+    if (this.activeModalProdId) {
+      const slot = document.getElementById("modalQtySlot");
+      if (slot) slot.innerHTML = this.qtyButtonHTML(this.activeModalProdId);
+    }
+  },
+
+  // --- 4x4 SQUARE PRODUCT CARD WITH CLICK-TO-OPEN DETAIL POPUP ---
+  productCardHTML(p, showStoreName = false) {
+    const hasBulk = Number(p.bulkQty || 0) >= 2 && Number(p.bulkPrice || 0) > 0;
+    return `
+      <div class="pcard">
+        <div>
+          <div class="pimg-sq" onclick="BHM.openProductModal('${p.id}', event)">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='${FALLBACK_PROD_SVG.replace(/'/g, "\\'")}'"/>`
+              : FALLBACK_PROD_SVG}
+          </div>
+          ${showStoreName ? `<a href="store.html?id=${p.sid}" class="pstag" style="display:block">${p.sn}</a>` : ""}
+          <div class="pnm" onclick="BHM.openProductModal('${p.id}', event)" style="cursor:pointer">${p.name}</div>
+          <div class="pun">${p.unit}</div>
+        </div>
+        <div class="pbot">
+          <div>
+            <span class="ppr">Rs. ${p.price}</span>
+            ${hasBulk ? `<div><span class="bbdg" style="background:#ECFDF5;color:#064E3B">${p.bulkQty}+ pcs @ Rs. ${p.bulkPrice}</span></div>` : ""}
+            ${p.bazaar ? '<div><span class="bbdg">Bazaar Rate</span></div>' : ""}
+          </div>
+          ${this.qtyButtonHTML(p.id)}
+        </div>
+      </div>`;
+  },
+
+  initHome() {
+    setInterval(() => this.goSlide(this.slide + 1), 3000);
+    const qInp = document.getElementById("qInp");
+    const clrBtn = document.getElementById("clrBtn");
+    const catBar = document.getElementById("catBar");
+
+    if (qInp) {
+      qInp.oninput = (e) => {
+        this.q = e.target.value;
+        if (clrBtn) clrBtn.classList.toggle("v", this.q.length > 0);
+        this.renderHome();
+      };
+    }
+    if (clrBtn) {
+      clrBtn.onclick = () => {
+        this.q = "";
+        if (qInp) qInp.value = "";
+        clrBtn.classList.remove("v");
+        this.renderHome();
+      };
+    }
+    if (catBar) {
+      catBar.onclick = (e) => {
+        const b = e.target.closest(".pill");
+        if (!b) return;
+        document.querySelectorAll(".pill").forEach(x => x.classList.remove("a"));
+        b.classList.add("a");
+        this.cat = b.dataset.c;
+        this.renderHome();
+      };
+    }
+    this.renderHome();
+  },
+
+  goSlide(i) {
+    const trk = document.getElementById("bTrk");
+    if (!trk) return;
+    this.slide = (i + 2) % 2;
+    trk.style.transform = `translateX(-${this.slide * 100}%)`;
+    document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("a", idx === this.slide));
+  },
+
+  renderHome() {
+    const ql = this.q.trim().toLowerCase();
+    const pSec = document.getElementById("pSec");
+    const pCnt = document.getElementById("pCnt");
+    const pGrid = document.getElementById("pGrid");
+
+    if (ql && pSec && pGrid) {
+      const m = [];
+      this.stores.forEach(s => (s.products || []).forEach(p => {
+        if (p.name.toLowerCase().includes(ql) || s.name.toLowerCase().includes(ql)) {
+          m.push({ ...p, sn: s.name, sid: s.id });
+        }
+      }));
+      pSec.classList.toggle("v", m.length > 0);
+      if (pCnt) pCnt.textContent = m.length + " items";
+      pGrid.innerHTML = m.map(p => this.productCardHTML(p, true)).join("");
+    } else if (pSec) {
+      pSec.classList.remove("v");
+    }
+
+    const fl = this.stores.filter(s =>
+      (this.cat === "All" || s.category === this.cat) &&
+      (!ql || s.name.toLowerCase().includes(ql) || (s.products || []).some(p => p.name.toLowerCase().includes(ql)))
+    );
+    const sCnt = document.getElementById("sCnt");
+    const sGrid = document.getElementById("sGrid");
+    const emp = document.getElementById("empBox");
+    if (sCnt) sCnt.textContent = fl.length + " Stores";
+    if (emp) emp.classList.toggle("v", fl.length === 0);
+    if (sGrid) {
+      sGrid.innerHTML = fl.map(s => `
+        <a class="stile" href="store.html?id=${s.id}">
+          <div class="spic" style="background:${s.bg}">${s.svg || ""}<span class="srat">${s.rating || "4.8"}</span></div>
+          <div class="sbod"><h3 class="snm">${s.name}</h3><span class="stm">${s.time || "25 mins"}</span></div>
+        </a>`).join("");
+    }
+  },
+
+  initStores() {
+    const qInp = document.getElementById("qInp");
+    if (qInp) qInp.oninput = (e) => this.renderStores(e.target.value);
+    this.renderStores("");
+  },
+
+  renderStores(q) {
+    const ql = q.trim().toLowerCase();
+    const fl = this.stores.filter(s => !ql || s.name.toLowerCase().includes(ql));
+    const sCnt = document.getElementById("sCnt");
+    const sGrid = document.getElementById("sGrid");
+    const emp = document.getElementById("empBox");
+    if (sCnt) sCnt.textContent = fl.length + " Stores";
+    if (emp) emp.classList.toggle("v", fl.length === 0);
+    if (sGrid) {
+      sGrid.innerHTML = fl.map(s => `
+        <a class="stile" href="store.html?id=${s.id}">
+          <div class="spic" style="background:${s.bg}">${s.svg || ""}</div>
+          <div class="sbod"><h3 class="snm">${s.name}</h3><span class="stm">${s.time || "25 mins"}</span></div>
+        </a>`).join("");
+    }
+  },
+
+  initStoreDetail() {
+    const sid = new URLSearchParams(location.search).get("id");
+    const store = this.stores.find(s => s.id === sid) || this.stores[0];
+    const hero = document.getElementById("heroBox");
+    const iCnt = document.getElementById("iCnt");
+    const pWrap = document.getElementById("pWrap");
+    if (!store || !hero || !pWrap) return;
+
+    const minOrd = Number(store.minOrder || 0);
+    hero.innerHTML = `<div class="hero">
+      <div>
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${store.name}</h2>
+        <p style="font-size:12.5px;color:rgba(255,255,255,.85)">${store.area || "Baharagora"} • ${store.time || "25 mins"}${minOrd > 0 ? ` • Min Order: Rs. ${minOrd}` : ""}</p>
+      </div>
+      <div class="bart" style="background:${store.bg}">${store.svg || ""}</div>
+    </div>`;
+
+    const prods = Array.isArray(store.products) ? store.products : [];
+    if (iCnt) iCnt.textContent = prods.length + " items";
+    pWrap.innerHTML = prods.length
+      ? `<div class="pgrid">${prods.map(p => this.productCardHTML(p, false)).join("")}</div>`
+      : '<div class="emp">No products listed yet</div>';
+  },
+
+  renderCart() {
+    const cCnt = document.getElementById("cCnt");
+    const cWrap = document.getElementById("cWrap");
+    if (!cWrap) return;
+
+    let cnt = 0, sub = 0, rows = "", requiredMinOrder = 0, minOrderStoreName = "";
+    const storeSubtotals = {};
+
+    for (const [id, q] of Object.entries(this.cart)) {
+      const p = this.findProduct(id);
+      if (p) {
+        const unitRate = this.getUnitPrice(p, q);
+        const lineTotal = unitRate * q;
+        const isBulkApplied = unitRate < Number(p.price);
+        cnt += q;
+        sub += lineTotal;
+
+        storeSubtotals[p.storeId] = (storeSubtotals[p.storeId] || 0) + lineTotal;
+        if (p.storeMinOrder > 0 && storeSubtotals[p.storeId] < p.storeMinOrder) {
+          requiredMinOrder = p.storeMinOrder;
+          minOrderStoreName = p.storeName;
+        }
+
+        rows += `<div class="row">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div onclick="BHM.openProductModal('${id}', event)" style="width:46px;height:46px;border-radius:10px;overflow:hidden;background:#F1F5F9;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer">
+              ${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover"/>` : FALLBACK_PROD_SVG}
+            </div>
+            <div>
+              <div style="font-size:10.5px;font-weight:700;color:var(--em)">${p.storeName}</div>
+              <div style="font-size:13.5px;font-weight:700">${p.name}</div>
+              <div style="font-size:11.5px;color:var(--mut)">${p.unit} • Rs. ${unitRate} each ${isBulkApplied ? '<span style="color:#047857;font-weight:800">(Bulk Offer)</span>' : ""}</div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-size:14px;font-weight:800;margin-bottom:5px">Rs. ${lineTotal}</div>
+            ${this.qtyButtonHTML(id)}
+          </div>
+        </div>`;
+      }
+    }
+
+    this.updateCartBadge();
+    if (cCnt) cCnt.textContent = cnt + " Items";
+
+    if (!cnt) {
+      cWrap.innerHTML = '<div class="emp"><div style="font-size:15px;font-weight:800">Cart is empty</div><a class="pbtn" style="max-width:200px;margin-top:14px" href="index.html">Browse Stores</a></div>';
+      return;
+    }
+
+    const del = 20;
+    const hr = new Date().getHours();
+    const ln = (hr >= 22 || hr < 6) ? 15 : 0;
+    const tot = sub + del + ln;
+    const ok = Boolean(this.user && this.user.uid);
+
+    cWrap.innerHTML = `<div class="grid2">
+      <div class="box"><h3 style="font-size:15px;font-weight:800;margin-bottom:6px">Items</h3>${rows}</div>
+      <div class="box">
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:12px">Bill Summary</h3>
+        <div class="brow"><span>Subtotal</span><span>Rs. ${sub}</span></div>
+        <div class="brow"><span>Delivery Fee</span><span>Rs. ${del}</span></div>
+        ${ln ? `<div class="brow"><span>Late-Night Fee (10 PM - 6 AM)</span><span>Rs. ${ln}</span></div>` : ""}
+        <div class="brow tot" style="margin-bottom:14px"><span>To Pay (COD / UPI)</span><span>Rs. ${tot}</span></div>
+        ${requiredMinOrder > 0
+          ? `<div class="lnot">${minOrderStoreName} requires a minimum order of Rs. ${requiredMinOrder}. Add more items from this store to checkout.</div>`
+          : (!ok
+              ? `<div class="lnot">Google Sign-In is required before placing your order.</div>
+                 <a class="pbtn" href="login.html?next=cart.html">Login to Purchase • Rs. ${tot}</a>`
+              : `<form onsubmit="BHM.placeOrder(event,${tot})">
+                  <div class="fg"><label class="fl">Full Name</label><input id="cNm" class="finp" value="${this.user.name || ""}" required/></div>
+                  <div class="fg"><label class="fl">Mobile Number (10 Digits)</label><input id="cPh" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" value="${this.user.phone || ""}" placeholder="Enter 10 digit mobile" required/></div>
+                  <div class="fg"><label class="fl">Baharagora Delivery Address</label><input id="cAd" class="finp" value="${this.user.address || ""}" placeholder="House / Landmark / Area" required/></div>
+                  <button type="submit" class="pbtn" id="placeOrdBtn">Place Order • Rs. ${tot}</button>
+                </form>`)
+        }
+      </div>
+    </div>`;
+  },
+
+  async placeOrder(e, tot) {
+    e.preventDefault();
+    const fbUser = auth.currentUser;
+    if (!fbUser) {
+      location.href = "login.html?next=cart.html";
+      return;
+    }
+
+    const btn = document.getElementById("placeOrdBtn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Saving Order...";
+    }
+
+    const name = document.getElementById("cNm").value.trim();
+    const phone = document.getElementById("cPh").value.trim();
+    const address = document.getElementById("cAd").value.trim();
+
+    const storeIdSet = new Set();
+    const itemsDetailed = [];
+    const items = [];
+
+    for (const [id, q] of Object.entries(this.cart)) {
+      const p = this.findProduct(id);
+      if (p) {
+        const unitRate = this.getUnitPrice(p, q);
+        if (p.storeId) storeIdSet.add(String(p.storeId));
+        items.push(`${p.name} (${p.storeName}) x${q}`);
+        itemsDetailed.push({
+          productId: String(p.id),
+          name: String(p.name),
+          unit: String(p.unit || ""),
+          storeId: String(p.storeId || ""),
+          storeName: String(p.storeName || ""),
+          qty: Number(q),
+          unitPrice: Number(unitRate),
+          lineTotal: Number(unitRate * q)
+        });
+      }
+    }
+
+    const storeIds = Array.from(storeIdSet);
+    const orderId = "BHM-" + Math.floor(100000 + Math.random() * 900000);
+
+    const customerProfile = {
+      uid: fbUser.uid,
+      name: String(name),
+      email: String(fbUser.email || ""),
+      photo: String(fbUser.photoURL || ""),
+      phone: String(phone),
+      address: String(address),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    const orderPayload = {
+      id: orderId,
+      uid: fbUser.uid,
+      storeId: storeIds[0] || "",
+      storeIds: storeIds,
+      customer: String(name),
+      email: String(fbUser.email || ""),
+      phone: String(phone),
+      address: String(address),
+      items: items,
+      itemsDetailed: itemsDetailed,
+      total: Number(tot),
+      status: "Confirmed • Out in 25 mins",
+      ts: Date.now(),
+      date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    try {
+      await db.collection("users").doc(fbUser.uid).set(customerProfile, { merge: true });
+      await db.collection("orders").doc(orderId).set(orderPayload);
+    } catch (err) {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Place Order • Rs. " + tot;
+      }
+      alert("Firestore Error: " + (err.code || "") + " - " + (err.message || "Permission denied"));
+      return;
+    }
+
+    this.user = {
+      uid: fbUser.uid,
+      name: String(name),
+      email: String(fbUser.email || ""),
+      photo: String(fbUser.photoURL || ""),
+      phone: String(phone),
+      address: String(address)
+    };
+    localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
+
+    this.orders.unshift({ ...orderPayload, createdAt: null });
+    localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
+    this.cart = {};
+    this.saveCart();
+    location.href = "orders.html";
+  },
+
+  renderOrders() {
+    const oCnt = document.getElementById("oCnt");
+    const oList = document.getElementById("oList");
+    if (!oList) return;
+    if (oCnt) oCnt.textContent = this.orders.length + " Orders";
+
+    oList.innerHTML = this.orders.length
+      ? this.orders.map(o => `
+          <div class="ord-card">
+            <div class="ord-top"><strong style="font-size:14px">Order #${o.id}</strong><span class="stbdg">${o.status}</span></div>
+            <div style="font-size:12px;color:var(--mut);margin-bottom:6px">${o.date} • ${o.address}</div>
+            <div style="font-size:13px;margin-bottom:8px">${(o.items || []).join(", ")}</div>
+            <div style="font-size:14px;font-weight:800;color:var(--emd)">Total: Rs. ${o.total}</div>
+          </div>`).join("")
+      : '<div class="emp"><div style="font-size:15px;font-weight:800">No orders yet</div><div style="font-size:12.5px;color:var(--mut);margin-top:4px">Placed orders will appear here.</div><a class="pbtn" href="index.html">Browse Stores</a></div>';
+  },
+
+  renderProfile() {
+    const pMain = document.getElementById("pMain");
+    if (!pMain) return;
+
+    if (!this.user || !this.user.uid) {
+      pMain.innerHTML = `<div class="box" style="text-align:center;padding:28px 18px">
+        <h2 style="font-size:18px;font-weight:800;margin-bottom:6px">Baharagora Market Account</h2>
+        <p style="font-size:13px;color:var(--mut);margin-bottom:16px">Sign in with Google to manage your delivery address and view orders.</p>
+        <a class="pbtn" href="login.html?next=profile.html">Login with Google</a>
+      </div>`;
+      return;
+    }
+
+    const ini = (this.user.name || "BM").split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2);
+    pMain.innerHTML = `
+      <div class="pban">
+        <div class="avt">${this.user.photo ? `<img src="${this.user.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:15px" alt=""/>` : ini}</div>
+        <div>
+          <h2 style="font-size:17px;font-weight:800">${this.user.name}</h2>
+          <p style="font-size:12px;color:#A7F3D0">${this.user.email}</p>
+          <p style="font-size:12px;color:#94A3B8">${this.user.phone ? "+91 " + this.user.phone : "Add mobile number below"}</p>
+        </div>
+      </div>
+      <div class="qgrid">
+        <a class="qcard" href="orders.html">My Orders (${this.orders.length})</a>
+        <a class="qcard" href="cart.html">View Cart</a>
+      </div>
+      <div class="box">
+        <form onsubmit="BHM.saveProfile(event)">
+          <div class="fg"><label class="fl">Full Name</label><input id="pNm" class="finp" value="${this.user.name}" required/></div>
+          <div class="fg"><label class="fl">Mobile Number (10 Digits)</label><input id="pPh" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" value="${this.user.phone || ""}" required/></div>
+          <div class="fg"><label class="fl">Baharagora Delivery Address</label><input id="pAd" class="finp" value="${this.user.address || ""}" required/></div>
+          <button type="submit" class="pbtn">Save Details</button>
+        </form>
+        <button type="button" class="dbtn" onclick="BHM.logout()">Sign Out</button>
+      </div>`;
+  },
+
+  async saveProfile(e) {
+    e.preventDefault();
+    const fbUser = auth.currentUser;
+    if (!fbUser) return;
+
+    this.user = {
+      uid: fbUser.uid,
+      name: document.getElementById("pNm").value.trim(),
+      email: String(fbUser.email || ""),
+      photo: String(fbUser.photoURL || ""),
+      phone: document.getElementById("pPh").value.trim(),
+      address: document.getElementById("pAd").value.trim()
+    };
+    localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
+
+    try {
+      await db.collection("users").doc(fbUser.uid).set({
+        ...this.user,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      this.updateAuthHeader();
+      this.renderProfile();
+      this.toast("Profile saved to Firestore");
+    } catch (err) {
+      alert("Profile Save Error: " + (err.code || "") + " - " + (err.message || ""));
+    }
+  },
+
+  initLogin() {
+    const btn = document.getElementById("googleLoginBtn");
+    if (btn) btn.onclick = () => this.signInWithGoogle();
+  }
+};
+
+window.BHM = BHM;
+document.addEventListener("DOMContentLoaded", () => BHM.init());
