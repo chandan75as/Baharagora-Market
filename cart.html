@@ -9,9 +9,9 @@
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:82px}
 a{text-decoration:none;color:inherit}
 .hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);padding:12px 16px;box-shadow:0 6px 20px rgba(11,17,30,.22)}
-.hdi{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.logo{height:40px;display:flex;align-items:center;overflow:hidden}
-.logo img{height:100%;width:auto;object-fit:contain;display:block}
+.hdi{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:11px}
+.logo{height:50px;width:50px;border-radius:13px;background:rgba(255,255,255,.07);border:1.5px solid rgba(16,185,129,.5);padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .nhi img{width:100%;height:100%;object-fit:contain;display:block}
 .ct{max-width:1100px;margin:0 auto;padding:16px 12px 24px}
 @media(min-width:768px){.ct{padding:22px 24px}}
@@ -35,21 +35,25 @@ a{text-decoration:none;color:inherit}
 .bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
 .nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
-.nhi{width:22px;height:22px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.nhi{width:24px;height:24px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}
 .nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
+.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-<body>
-<header class="hd"><a class="hdi" href="index.html">
-  <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
-  <div style="font-size:17px;font-weight:800">Baharagora Market</div>
-</a></header>
+<body data-page="cart">
+<header class="hd"><div class="hdi">
+  <div class="logo" onclick="BHM.openLogoModal(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
+  <a href="index.html" style="font-size:18px;font-weight:800">Baharagora Market</a>
+</div></header>
 
 <main class="ct">
   <div class="shd"><h2 class="stt">Shopping Cart</h2><span class="scnt" id="cCnt">0 Items</span></div>
   <div id="cWrap"></div>
 </main>
+
+<div class="toast" id="toast"></div>
 
 <nav class="bnav"><div class="bni">
   <a class="nbtn" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
@@ -59,31 +63,9 @@ a{text-decoration:none;color:inherit}
   <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
 
-<script>
-const STORES=JSON.parse(localStorage.getItem("bhm_stores")||"null")||[
-  {id:"shaw-general",name:"Shaw General Store",products:[
-    {id:"sg-1",name:"Miniket Rice",unit:"5 kg",price:265},
-    {id:"sg-2",name:"Mustard Oil",unit:"1 L",price:148}
-  ]}
-];
-let cart=JSON.parse(localStorage.getItem("bhm_cart")||"{}"),orders=JSON.parse(localStorage.getItem("bhm_orders")||"[]"),user=JSON.parse(localStorage.getItem("bhm_logged_in_user")||"null");
-function findP(id){for(const s of STORES){const p=s.products.find(x=>x.id===id);if(p)return{...p,sn:s.name}}return null}
-function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.setItem("bhm_cart",JSON.stringify(cart));render()}
-function render(){
-  let cnt=0,sub=0,rows="";
-  for(const[id,q]of Object.entries(cart)){const p=findP(id);if(p){cnt+=q;sub+=p.price*q;rows+=`<div class="row"><div><div style="font-size:10.5px;font-weight:700;color:var(--em)">${p.sn}</div><div style="font-size:13.5px;font-weight:700">${p.name}</div><div style="font-size:11.5px;color:var(--mut)">${p.unit} • Rs. ${p.price}</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:800;margin-bottom:5px">Rs. ${p.price*q}</div><div class="qtyc"><button class="qtyb" onclick="qty('${id}',-1)">-</button><span class="qtyv">${q}</span><button class="qtyb" onclick="qty('${id}',1)">+</button></div></div></div>`}}
-  cBdg.textContent=cnt;cBdg.classList.toggle("h",cnt===0);cCnt.textContent=cnt+" Items";
-  if(!cnt){cWrap.innerHTML='<div class="emp"><div style="font-size:15px;font-weight:800">Cart is empty</div><a class="pbtn" style="max-width:200px;margin-top:14px" href="index.html">Browse Stores</a></div>';return}
-  const del=20,hr=new Date().getHours(),ln=(hr>=22||hr<6)?15:0,tot=sub+del+ln,ok=user&&user.name;
-  cWrap.innerHTML=`<div class="grid2"><div class="box"><h3 style="font-size:15px;font-weight:800;margin-bottom:6px">Items</h3>${rows}</div><div class="box"><h3 style="font-size:15px;font-weight:800;margin-bottom:12px">Bill Summary</h3><div class="brow"><span>Subtotal</span><span>Rs. ${sub}</span></div><div class="brow"><span>Delivery Fee</span><span>Rs. ${del}</span></div>${ln?`<div class="brow"><span>Late-Night Fee</span><span>Rs. ${ln}</span></div>`:""}<div class="brow tot" style="margin-bottom:14px"><span>To Pay</span><span>Rs. ${tot}</span></div>${!ok?`<div class="lnot">Login required before placing an order.</div><a class="pbtn" href="login.html?next=cart.html">Login to Purchase • Rs. ${tot}</a>`:`<form onsubmit="placeOrd(event,${tot})"><div class="fg"><label class="fl">Name</label><input id="cNm" class="finp" value="${user.name}" required/></div><div class="fg"><label class="fl">Mobile</label><input id="cPh" type="tel" pattern="[0-9]{10}" class="finp" value="${user.phone}" required/></div><div class="fg"><label class="fl">Baharagora Address</label><input id="cAd" class="finp" value="${user.address}" required/></div><button type="submit" class="pbtn">Place Order • Rs. ${tot}</button></form>`}</div></div>`;
-}
-function placeOrd(e,tot){
-  e.preventDefault();
-  const items=Object.entries(cart).map(([id,q])=>{const p=findP(id);return p?`${p.name} x${q}`:""}).filter(Boolean);
-  orders.unshift({id:"BHM-"+Math.floor(100000+Math.random()*900000),date:new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}),customer:cNm.value.trim(),phone:cPh.value.trim(),address:cAd.value.trim(),items,total:tot,status:"Confirmed"});
-  localStorage.setItem("bhm_orders",JSON.stringify(orders));localStorage.removeItem("bhm_cart");location.href="orders.html";
-}
-render();
-</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
