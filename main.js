@@ -40,7 +40,6 @@ const BHM = {
     if (page === "login") this.initLogin();
   },
 
-  // --- GOOGLE LOGIN + AUTO SAVE CUSTOMER DATA TO FIRESTORE ---
   watchFirebaseAuth() {
     auth.onAuthStateChanged(async (fbUser) => {
       if (fbUser) {
@@ -62,7 +61,6 @@ const BHM = {
         localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
         this.updateAuthHeader();
 
-        // Save/Update customer document in Firestore 'users' collection
         try {
           await db.collection("users").doc(fbUser.uid).set({
             uid: this.user.uid,
@@ -134,7 +132,6 @@ const BHM = {
     }
   },
 
-  // --- LIVE STORES & PRODUCTS ---
   listenStoresLive() {
     db.collection("stores").onSnapshot((snap) => {
       this.stores = snap.docs
@@ -157,22 +154,25 @@ const BHM = {
     });
   },
 
-  // --- LIVE CUSTOMER ORDERS SYNC ---
   listenMyOrdersLive() {
     if (!this.user || !this.user.uid) return;
     db.collection("orders")
       .where("uid", "==", this.user.uid)
       .onSnapshot((snap) => {
-        const list = snap.docs.map(d => d.data());
-        list.sort((a, b) => {
-          const ta = a.ts || (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : 0);
-          const tb = b.ts || (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : 0);
-          return tb - ta;
-        });
-        this.orders = list;
-        localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
+        const remoteList = snap.docs.map(d => d.data());
+        if (remoteList.length > 0) {
+          remoteList.sort((a, b) => {
+            const ta = a.ts || (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : 0);
+            const tb = b.ts || (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : 0);
+            return tb - ta;
+          });
+          this.orders = remoteList;
+          localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
+        }
         if (document.body.dataset.page === "orders") this.renderOrders();
-      }, () => {});
+      }, (err) => {
+        console.error("Orders listen error:", err);
+      });
   },
 
   getUnitPrice(product, qty) {
@@ -478,7 +478,6 @@ const BHM = {
     </div>`;
   },
 
-  // --- SEND FULL CUSTOMER + ORDER DATA TO FIRESTORE ---
   async placeOrder(e, tot) {
     e.preventDefault();
     const fbUser = auth.currentUser;
@@ -490,7 +489,7 @@ const BHM = {
     const btn = document.getElementById("placeOrdBtn");
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "Placing Order...";
+      btn.textContent = "Saving Order...";
     }
 
     const name = document.getElementById("cNm").value.trim();
@@ -552,34 +551,32 @@ const BHM = {
     };
 
     try {
-      // 1. Save full customer profile in 'users' collection
       await db.collection("users").doc(fbUser.uid).set(customerProfile, { merge: true });
-
-      // 2. Save full order + customer details in 'orders' collection for vendor
       await db.collection("orders").doc(orderId).set(orderPayload);
-
-      this.user = {
-        uid: fbUser.uid,
-        name: String(name),
-        email: String(fbUser.email || ""),
-        photo: String(fbUser.photoURL || ""),
-        phone: String(phone),
-        address: String(address)
-      };
-      localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
-
-      this.orders.unshift({ ...orderPayload, createdAt: null });
-      localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
-      this.cart = {};
-      this.saveCart();
-      location.href = "orders.html";
     } catch (err) {
       if (btn) {
         btn.disabled = false;
         btn.textContent = "Place Order • Rs. " + tot;
       }
-      alert("Firestore Order Error: " + (err.code || "") + " - " + (err.message || "Check Firestore Rules"));
+      alert("Firestore Error: " + (err.code || "") + " - " + (err.message || "Permission denied"));
+      return;
     }
+
+    this.user = {
+      uid: fbUser.uid,
+      name: String(name),
+      email: String(fbUser.email || ""),
+      photo: String(fbUser.photoURL || ""),
+      phone: String(phone),
+      address: String(address)
+    };
+    localStorage.setItem("bhm_logged_in_user", JSON.stringify(this.user));
+
+    this.orders.unshift({ ...orderPayload, createdAt: null });
+    localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
+    this.cart = {};
+    this.saveCart();
+    location.href = "orders.html";
   },
 
   renderOrders() {
