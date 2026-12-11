@@ -46,7 +46,7 @@ a{text-decoration:none;color:inherit}
 .toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-<body>
+<body data-page="store">
 <header class="hd"><div class="hdi">
   <a class="bl" href="index.html">
     <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
@@ -71,28 +71,6 @@ a{text-decoration:none;color:inherit}
   <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
 
-<script>
-const STORES=JSON.parse(localStorage.getItem("bhm_stores")||"null")||[
-  {id:"shaw-general",name:"Shaw General Store",bg:"linear-gradient(135deg,#064E3B,#10B981)",svg:'<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFF" fill-opacity=".16" stroke="#FFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFF" stroke-width="2.5"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFF"/></svg>',category:"Grocery",area:"Baharagora",time:"20 mins",rating:"4.9",products:[
-    {id:"sg-1",name:"Miniket Rice",unit:"5 kg",price:265,bazaar:true},
-    {id:"sg-2",name:"Mustard Oil",unit:"1 L",price:148,bazaar:true}
-  ]}
-];
-let cart=JSON.parse(localStorage.getItem("bhm_cart")||"{}");
-const sid=new URLSearchParams(location.search).get("id");
-const store=STORES.find(s=>s.id===sid)||STORES[0];
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),1800)}
-function updBdg(){const n=Object.values(cart).reduce((a,b)=>a+b,0);cBdg.textContent=n;cBdg.classList.toggle("h",n===0)}
-function add(id){cart[id]=(cart[id]||0)+1;localStorage.setItem("bhm_cart",JSON.stringify(cart));updBdg();render();toast("Added to cart")}
-function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.setItem("bhm_cart",JSON.stringify(cart));updBdg();render()}
-function actBtn(id){const n=cart[id]||0;return n?`<div class="qtyc"><button class="qtyb" onclick="qty('${id}',-1)">-</button><span class="qtyv">${n}</span><button class="qtyb" onclick="qty('${id}',1)">+</button></div>`:`<button class="addb" onclick="add('${id}')">+ Add</button>`}
-function render(){
-  if(!store){heroBox.innerHTML='<div class="emp">Store not found</div>';return}
-  heroBox.innerHTML=`<div class="hero"><div><h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${store.name}</h2><p style="font-size:12.5px;color:rgba(255,255,255,.85)">${store.time}</p></div><div class="bart" style="background:${store.bg}">${store.svg}</div></div>`;
-  iCnt.textContent=store.products.length+" items";
-  pWrap.innerHTML=store.products.length?`<div class="pgrid">${store.products.map(p=>`<div class="pcard"><div><div class="pnm">${p.name}</div><div class="pun">${p.unit}</div></div><div class="pbot"><div><span class="ppr">Rs. ${p.price}</span>${p.bazaar?'<div><span class="bbdg">Bazaar Rate</span></div>':''}</div>${actBtn(p.id)}</div></div>`).join("")}</div>`:'<div class="emp">No products listed yet</div>';
-}
-updBdg();render();
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
