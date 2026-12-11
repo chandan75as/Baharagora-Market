@@ -17,8 +17,8 @@ a{text-decoration:none;color:inherit}
 @media(min-width:768px){.ct{padding:22px 24px}}
 .shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .stt{font-size:17px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
-.ocard{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:var(--sh)}
-.otop{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ocard,.ord-card{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:var(--sh)}
+.otop,.ord-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .stbdg{background:var(--emt);color:var(--emd);font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
 .emp{text-align:center;padding:42px 20px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1}
 .pbtn{display:inline-block;margin-top:14px;background:var(--em);color:var(--w);padding:11px 20px;border-radius:11px;font-size:13.5px;font-weight:800}
@@ -29,9 +29,11 @@ a{text-decoration:none;color:inherit}
 .nhi{width:22px;height:22px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}
 .nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
+.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-<body>
+<body data-page="orders">
 <header class="hd"><a class="hdi" href="index.html">
   <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
   <div style="font-size:17px;font-weight:800">Baharagora Market</div>
@@ -42,6 +44,8 @@ a{text-decoration:none;color:inherit}
   <div id="oList"></div>
 </main>
 
+<div class="toast" id="toast"></div>
+
 <nav class="bnav"><div class="bni">
   <a class="nbtn" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
   <a class="nbtn" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
@@ -50,11 +54,9 @@ a{text-decoration:none;color:inherit}
   <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
 
-<script>
-const orders=JSON.parse(localStorage.getItem("bhm_orders")||"[]");
-(function(){const n=Object.values(JSON.parse(localStorage.getItem("bhm_cart")||"{}")).reduce((a,b)=>a+b,0);cBdg.textContent=n;cBdg.classList.toggle("h",n===0)})();
-oCnt.textContent=orders.length+" Orders";
-oList.innerHTML=orders.length?orders.map(o=>`<div class="ocard"><div class="otop"><strong style="font-size:14px">Order #${o.id}</strong><span class="stbdg">${o.status}</span></div><div style="font-size:12px;color:var(--mut);margin-bottom:6px">${o.date} • ${o.address}</div><div style="font-size:13px;margin-bottom:8px">${o.items.join(", ")}</div><div style="font-size:14px;font-weight:800;color:var(--emd)">Total: Rs. ${o.total}</div></div>`).join(""):'<div class="emp"><div style="font-size:15px;font-weight:800">No orders yet</div><div style="font-size:12.5px;color:var(--mut);margin-top:4px">Placed orders will appear here.</div><a class="pbtn" href="index.html">Browse Stores</a></div>';
-</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
