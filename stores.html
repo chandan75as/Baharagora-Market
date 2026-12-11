@@ -11,11 +11,11 @@ a{text-decoration:none;color:inherit}
 .hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);box-shadow:0 6px 20px rgba(11,17,30,.22)}
 .hdi{max-width:1200px;margin:0 auto;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
 @media(min-width:860px){.hdi{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 24px}}
-.bl{display:flex;align-items:center;gap:10px}
-.logo{height:40px;display:flex;align-items:center;overflow:hidden}
-.logo img{height:100%;width:auto;object-fit:contain;display:block}
+.bl{display:flex;align-items:center;gap:11px}
+.logo{height:50px;width:50px;border-radius:13px;background:rgba(255,255,255,.07);border:1.5px solid rgba(16,185,129,.5);padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .nhi img{width:100%;height:100%;object-fit:contain;display:block}
-.bt{font-size:18px;font-weight:800}
+.bt{font-size:19px;font-weight:800}
 .sb{display:flex;align-items:center;background:var(--w);border-radius:13px;padding:0 13px;height:44px;width:100%}
 @media(min-width:860px){.sb{max-width:460px}}
 .sinp{width:100%;border:none;outline:none;font-size:13.5px;color:var(--txt);margin-left:8px}
@@ -39,17 +39,19 @@ a{text-decoration:none;color:inherit}
 .bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
 .nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
-.nhi{width:22px;height:22px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.nhi{width:24px;height:24px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}
 .nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
+.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-<body>
+<body data-page="stores">
 <header class="hd"><div class="hdi">
-  <a class="bl" href="index.html">
-    <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
-    <div class="bt">Baharagora Market</div>
-  </a>
+  <div class="bl">
+    <div class="logo" onclick="BHM.openLogoModal(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
+    <a href="index.html" class="bt">Baharagora Market</a>
+  </div>
   <div class="sb">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input id="qInp" class="sinp" placeholder="Filter stores in Baharagora..." autocomplete="off"/>
@@ -62,6 +64,8 @@ a{text-decoration:none;color:inherit}
   <div class="emp" id="empBox"><strong>No stores available</strong></div>
 </main>
 
+<div class="toast" id="toast"></div>
+
 <nav class="bnav"><div class="bni">
   <a class="nbtn" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
   <a class="nbtn a" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
@@ -70,22 +74,9 @@ a{text-decoration:none;color:inherit}
   <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
 
-<script>
-const STORES=JSON.parse(localStorage.getItem("bhm_stores")||"null")||[
-  {id:"shaw-general",name:"Shaw General Store",bg:"linear-gradient(135deg,#064E3B,#10B981)",svg:'<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFF" fill-opacity=".16" stroke="#FFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFF" stroke-width="2.5"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFF"/></svg>',category:"Grocery",area:"Baharagora",time:"20 mins",rating:"4.9",products:[
-    {id:"sg-1",name:"Miniket Rice",unit:"5 kg",price:265,bazaar:true},
-    {id:"sg-2",name:"Mustard Oil",unit:"1 L",price:148,bazaar:true}
-  ]}
-];
-(function(){const n=Object.values(JSON.parse(localStorage.getItem("bhm_cart")||"{}")).reduce((a,b)=>a+b,0);cBdg.textContent=n;cBdg.classList.toggle("h",n===0)})();
-function render(q=""){
-  const ql=q.trim().toLowerCase();
-  const fl=STORES.filter(s=>!ql||s.name.toLowerCase().includes(ql)||s.area.toLowerCase().includes(ql));
-  sCnt.textContent=fl.length+" Stores";empBox.classList.toggle("v",fl.length===0);
-  sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${s.id}"><div class="spic" style="background:${s.bg}">${s.svg}</div><div class="sbod"><h3 class="snm">${s.name}</h3><span class="stm">${s.time}</span></div></a>`).join("");
-}
-qInp.oninput=e=>render(e.target.value);
-render();
-</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
