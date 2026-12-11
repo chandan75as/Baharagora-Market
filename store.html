@@ -2,38 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
-<title>Stores - Baharagora Market</title>
+<title>Store Catalog - Baharagora Market</title>
 <style>
-:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 8px rgba(11,17,30,.05)}
+:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--gold:#D97706;--goldl:#FEF3C7;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 8px rgba(11,17,30,.05)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:82px}
 a{text-decoration:none;color:inherit}
-.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);box-shadow:0 6px 20px rgba(11,17,30,.22)}
-.hdi{max-width:1200px;margin:0 auto;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
-@media(min-width:860px){.hdi{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 24px}}
+.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);padding:12px 16px;box-shadow:0 6px 20px rgba(11,17,30,.22)}
+.hdi{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
 .bl{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--em),var(--emd));border:1.5px solid rgba(16,185,129,.55);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.logo{width:40px;height:40px;border-radius:11px;background:var(--em);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .logo img,.nhi img{width:100%;height:100%;object-fit:cover;display:block}
-.bt{font-size:18px;font-weight:800}.bs{font-size:11.5px;color:#94A3B8}
-.sb{display:flex;align-items:center;background:var(--w);border-radius:13px;padding:0 13px;height:44px;width:100%}
-@media(min-width:860px){.sb{max-width:460px}}
-.sinp{width:100%;border:none;outline:none;font-size:13.5px;color:var(--txt);margin-left:8px}
-.ct{max-width:1200px;margin:0 auto;padding:16px 12px 24px}
+.ct{max-width:1200px;margin:0 auto;padding:14px 12px 24px}
 @media(min-width:768px){.ct{padding:22px 24px}}
+.bk{display:inline-flex;align-items:center;gap:6px;background:var(--w);border:1px solid var(--bd);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:14px;box-shadow:var(--sh)}
+.hero{background:linear-gradient(135deg,var(--obs),var(--emd));color:var(--w);border-radius:20px;padding:18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bart{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bart svg{width:42px;height:42px}
 .shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.stt{font-size:17px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
-.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-@media(min-width:640px){.sg4{gap:14px}}
-.stile{background:var(--w);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
-.spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
-@media(min-width:768px){.spic{aspect-ratio:16/10}}
-.spic svg{width:56%;height:56%;max-width:80px;max-height:80px}
-.sbod{padding:7px 6px 8px;text-align:center}
-@media(min-width:768px){.sbod{padding:12px;text-align:left}}
-.snm{font-size:11px;font-weight:800;line-height:1.25}
-@media(min-width:768px){.snm{font-size:14.5px}}
-.stm{font-size:9.5px;font-weight:700;color:var(--em);display:block;margin-top:3px}
-.emp{text-align:center;padding:40px 16px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;display:none}.emp.v{display:block}
+.stt{font-size:16px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.pcard{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh)}
+.pnm{font-size:13.5px;font-weight:700;margin-bottom:2px}.pun{font-size:11.5px;color:var(--mut);margin-bottom:10px}
+.pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ppr{font-size:14px;font-weight:800}
+.bbdg{font-size:9.5px;font-weight:700;color:var(--gold);background:var(--goldl);padding:1px 5px;border-radius:4px;display:inline-block;margin-top:2px}
+.addb{background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.28);font-size:12px;font-weight:800;padding:6px 13px;border-radius:9px;cursor:pointer}
+.qtyc{display:inline-flex;align-items:center;background:var(--em);color:var(--w);border-radius:9px;overflow:hidden}
+.qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px;cursor:pointer}
+.qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
+.emp{text-align:center;padding:38px 16px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
@@ -41,25 +41,26 @@ a{text-decoration:none;color:inherit}
 .nhi{width:22px;height:22px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}
 .nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300}
+.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <header class="hd"><div class="hdi">
   <a class="bl" href="index.html">
     <div class="logo"><img id="logoImg" src="blob:https://chatgpt.com/7451a65d-fcdb-4207-b0ba-ed6ead24b094" alt="Logo" onerror="logoFb(this)"/></div>
-    <div><div class="bt">All Stores</div><div class="bs">Baharagora Market Partners</div></div>
+    <div><div style="font-size:17px;font-weight:800">Baharagora Market</div><div style="font-size:11px;color:#94A3B8">Store Catalog</div></div>
   </a>
-  <div class="sb">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="qInp" class="sinp" placeholder="Filter stores in Baharagora..." autocomplete="off"/>
-  </div>
 </div></header>
 
 <main class="ct">
-  <div class="shd"><h2 class="stt">Baharagora Stores</h2><span class="scnt" id="sCnt">0</span></div>
-  <div class="sg4" id="sGrid"></div>
-  <div class="emp" id="empBox"><strong>No stores available</strong></div>
+  <a class="bk" href="stores.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Stores</span></a>
+  <div id="heroBox"></div>
+  <div class="shd"><h2 class="stt">Products</h2><span class="scnt" id="iCnt">0</span></div>
+  <div id="pWrap"></div>
 </main>
+
+<div class="toast" id="toast"></div>
 
 <nav class="bnav"><div class="bni">
   <a class="nbtn" href="index.html"><span class="nhi"><img id="bLogoImg" src="blob:https://chatgpt.com/7451a65d-fcdb-4207-b0ba-ed6ead24b094" alt="Home" onerror="navLogoFb(this)"/></span><span>Home</span></a>
@@ -76,17 +77,24 @@ const STORES=JSON.parse(localStorage.getItem("bhm_stores")||"null")||[
     {id:"sg-2",name:"Mustard Oil",unit:"1 L",price:148,bazaar:true}
   ]}
 ];
-function logoFb(el){const c=localStorage.getItem("bhm_custom_logo");if(c&&el.src!==c){el.src=c;return}el.parentElement.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'}
-function navLogoFb(el){const c=localStorage.getItem("bhm_custom_logo");if(c&&el.src!==c){el.src=c;return}el.parentElement.outerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'}
-(function(){const c=localStorage.getItem("bhm_custom_logo");if(c){logoImg.src=c;bLogoImg.src=c}const n=Object.values(JSON.parse(localStorage.getItem("bhm_cart")||"{}")).reduce((a,b)=>a+b,0);cBdg.textContent=n;cBdg.classList.toggle("h",n===0)})();
-function render(q=""){
-  const ql=q.trim().toLowerCase();
-  const fl=STORES.filter(s=>!ql||s.name.toLowerCase().includes(ql)||s.area.toLowerCase().includes(ql));
-  sCnt.textContent=fl.length+" Stores";empBox.classList.toggle("v",fl.length===0);
-  sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${s.id}"><div class="spic" style="background:${s.bg}">${s.svg}</div><div class="sbod"><h3 class="snm">${s.name}</h3><span class="stm">${s.time}</span></div></a>`).join("");
+let cart=JSON.parse(localStorage.getItem("bhm_cart")||"{}");
+const sid=new URLSearchParams(location.search).get("id");
+const store=STORES.find(s=>s.id===sid)||STORES[0];
+function logoFb(el){const c=localStorage.getItem("bhm_custom_logo");if(c&&el.src!==c){el.src=c;return}el.parentElement.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'}
+function navLogoFb(el){const c=localStorage.getItem("bhm_custom_logo");if(c&&el.src!==c){el.src=c;return}el.parentElement.outerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'}
+(function(){const c=localStorage.getItem("bhm_custom_logo");if(c){logoImg.src=c;bLogoImg.src=c}})();
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),1800)}
+function updBdg(){const n=Object.values(cart).reduce((a,b)=>a+b,0);cBdg.textContent=n;cBdg.classList.toggle("h",n===0)}
+function add(id){cart[id]=(cart[id]||0)+1;localStorage.setItem("bhm_cart",JSON.stringify(cart));updBdg();render();toast("Added to cart")}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.setItem("bhm_cart",JSON.stringify(cart));updBdg();render()}
+function actBtn(id){const n=cart[id]||0;return n?`<div class="qtyc"><button class="qtyb" onclick="qty('${id}',-1)">-</button><span class="qtyv">${n}</span><button class="qtyb" onclick="qty('${id}',1)">+</button></div>`:`<button class="addb" onclick="add('${id}')">+ Add</button>`}
+function render(){
+  if(!store){heroBox.innerHTML='<div class="emp">Store not found</div>';return}
+  heroBox.innerHTML=`<div class="hero"><div><h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${store.name}</h2><p style="font-size:12.5px;color:rgba(255,255,255,.85)">${store.area} • ${store.time}</p></div><div class="bart" style="background:${store.bg}">${store.svg}</div></div>`;
+  iCnt.textContent=store.products.length+" items";
+  pWrap.innerHTML=store.products.length?`<div class="pgrid">${store.products.map(p=>`<div class="pcard"><div><div class="pnm">${p.name}</div><div class="pun">${p.unit}</div></div><div class="pbot"><div><span class="ppr">Rs. ${p.price}</span>${p.bazaar?'<div><span class="bbdg">Bazaar Rate</span></div>':''}</div>${actBtn(p.id)}</div></div>`).join("")}</div>`:'<div class="emp">No products listed yet</div>';
 }
-qInp.oninput=e=>render(e.target.value);
-render();
+updBdg();render();
 </script>
 </body>
 </html>
