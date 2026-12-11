@@ -1,1671 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0B111E" />
-  <title>Baharagora Market - Home</title>
-  <style>
-    :root {
-      --obsidian: #0B111E;
-      --obsidian-soft: #131C2E;
-      --emerald-dark: #064E3B;
-      --emerald: #047857;
-      --emerald-light: #10B981;
-      --emerald-tint: #ECFDF5;
-      --gold: #D97706;
-      --gold-light: #FEF3C7;
-      --pearl: #F8FAFC;
-      --white: #FFFFFF;
-      --text-main: #0F172A;
-      --text-muted: #64748B;
-      --border: #E2E8F0;
-      --shadow-sm: 0 2px 8px rgba(11, 17, 30, 0.05);
-      --shadow-md: 0 8px 24px rgba(11, 17, 30, 0.08);
-      --shadow-lg: 0 18px 40px rgba(11, 17, 30, 0.18);
-      --radius-md: 16px;
-      --radius-lg: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--pearl);
-      color: var(--text-main);
-      line-height: 1.45;
-      padding-bottom: 84px;
-      overflow-x: hidden;
-    }
-
-    .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: linear-gradient(180deg, var(--obsidian) 0%, var(--obsidian-soft) 100%);
-      color: var(--white);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 6px 20px rgba(11, 17, 30, 0.22);
-    }
-
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 16px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    @media (min-width: 860px) {
-      .header-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 14px 24px;
-        gap: 20px;
-      }
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-      gap: 10px;
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-      border: 1.5px solid rgba(16, 185, 129, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      color: var(--white);
-    }
-
-    .brand-subtitle {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      color: #94A3B8;
-      margin-top: 1px;
-    }
-
-    .header-auth-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6EE7B7;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .header-auth-btn.logged-in {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.16);
-      color: var(--white);
-    }
-
-    @media (min-width: 860px) {
-      .mobile-only-auth { display: none; }
-    }
-
-    .desktop-auth-wrap { display: none; }
-
-    @media (min-width: 860px) {
-      .desktop-auth-wrap {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-      }
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-      background: var(--white);
-      border-radius: 13px;
-      padding: 0 13px;
-      height: 44px;
-      width: 100%;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-      border: 2px solid transparent;
-      transition: border-color 0.2s;
-    }
-
-    @media (min-width: 860px) {
-      .search-box { max-width: 500px; height: 46px; }
-    }
-
-    .search-box:focus-within { border-color: var(--emerald-light); }
-
-    .search-icon {
-      color: var(--emerald);
-      display: flex;
-      align-items: center;
-      margin-right: 10px;
-      flex-shrink: 0;
-    }
-
-    .search-input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-main);
-      background: transparent;
-    }
-
-    .search-input::placeholder { color: #94A3B8; font-weight: 400; }
-
-    .clear-search {
-      background: #E2E8F0;
-      border: none;
-      color: #475569;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .clear-search.visible { display: flex; }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 12px 24px;
-    }
-
-    @media (min-width: 768px) {
-      .container { padding: 22px 24px 36px; }
-    }
-
-    .banner-wrapper {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 18px;
-      background: var(--obsidian);
-    }
-
-    .banner-track {
-      display: flex;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      width: 100%;
-    }
-
-    .banner-slide {
-      min-width: 100%;
-      padding: 20px 18px;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      position: relative;
-    }
-
-    @media (min-width: 768px) {
-      .banner-slide { padding: 32px 42px; }
-    }
-
-    .banner-slide.b1 { background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0B111E 100%); }
-    .banner-slide.b2 { background: linear-gradient(135deg, #0B111E 0%, #1E293B 60%, #065F46 100%); }
-    .banner-slide.b3 { background: linear-gradient(135deg, #111827 0%, #78350F 65%, #B45309 100%); }
-    .banner-slide.b4 { background: linear-gradient(135deg, #065F46 0%, #0F766E 60%, #0B111E 100%); }
-
-    .banner-content { z-index: 2; max-width: 72%; }
-
-    .banner-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      margin-bottom: 8px;
-    }
-
-    .banner-title {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 5px;
-      letter-spacing: -0.2px;
-    }
-
-    @media (min-width: 768px) {
-      .banner-title { font-size: 26px; margin-bottom: 8px; }
-    }
-
-    .banner-desc {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.86);
-      margin-bottom: 12px;
-    }
-
-    @media (min-width: 768px) {
-      .banner-desc { font-size: 14.5px; margin-bottom: 16px; }
-    }
-
-    .banner-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--white);
-      color: var(--obsidian);
-      border: none;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    @media (min-width: 768px) {
-      .banner-btn { font-size: 13.5px; padding: 10px 18px; }
-    }
-
-    .banner-art {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      z-index: 2;
-    }
-
-    @media (min-width: 768px) {
-      .banner-art { width: 112px; height: 112px; border-radius: 26px; }
-    }
-
-    .banner-dots {
-      position: absolute;
-      bottom: 10px;
-      right: 16px;
-      display: flex;
-      gap: 5px;
-      z-index: 5;
-    }
-
-    .banner-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    .banner-dot.active { width: 18px; background: var(--white); }
-
-    .category-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }
-
-    .category-bar::-webkit-scrollbar { display: none; }
-
-    .cat-pill {
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .cat-pill.active {
-      background: var(--obsidian);
-      color: var(--white);
-      border-color: var(--obsidian);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.2px;
-    }
-
-    @media (min-width: 768px) {
-      .section-title { font-size: 19px; }
-    }
-
-    .section-count {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--emerald);
-      background: var(--emerald-tint);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .store-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    @media (min-width: 640px) { .store-grid-4 { gap: 14px; } }
-    @media (min-width: 960px) { .store-grid-4 { gap: 18px; } }
-
-    .store-tile {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
-    }
-
-    @media (min-width: 768px) {
-      .store-tile { border-radius: 18px; }
-      .store-tile:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-md);
-        border-color: var(--emerald-light);
-      }
-    }
-
-    .store-tile:active { transform: scale(0.98); }
-
-    .store-pic {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    @media (min-width: 768px) { .store-pic { aspect-ratio: 16 / 10; } }
-
-    .store-pic svg {
-      width: 58%;
-      height: 58%;
-      max-width: 84px;
-      max-height: 84px;
-    }
-
-    .store-rating-pill {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(11, 17, 30, 0.78);
-      color: var(--white);
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 5px;
-      border-radius: 5px;
-      display: none;
-      align-items: center;
-      gap: 2px;
-    }
-
-    @media (min-width: 560px) { .store-rating-pill { display: inline-flex; } }
-
-    .store-tile-body {
-      padding: 7px 6px 8px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    @media (min-width: 768px) {
-      .store-tile-body {
-        padding: 12px 12px 14px;
-        text-align: left;
-        align-items: flex-start;
-      }
-    }
-
-    .store-tile-name {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    @media (min-width: 768px) {
-      .store-tile-name { font-size: 14.5px; margin-bottom: 4px; }
-    }
-
-    .store-tile-meta {
-      display: none;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    @media (min-width: 768px) {
-      .store-tile-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-      }
-    }
-
-    .store-tile-time {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--emerald);
-      margin-top: 3px;
-    }
-
-    @media (min-width: 768px) { .store-tile-time { display: none; } }
-
-    .search-products-section { margin-bottom: 22px; display: none; }
-    .search-products-section.visible { display: block; }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
-    @media (min-width: 960px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
-
-    .product-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-    }
-
-    .product-store-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--emerald);
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .product-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 2px;
-    }
-
-    .product-unit {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .product-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .price-wrap { display: flex; flex-direction: column; }
-
-    .product-price {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .bazaar-badge {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--gold);
-      background: var(--gold-light);
-      padding: 1px 5px;
-      border-radius: 4px;
-      width: fit-content;
-      margin-top: 2px;
-    }
-
-    .add-btn {
-      background: var(--emerald-tint);
-      color: var(--emerald-dark);
-      border: 1px solid rgba(4, 120, 87, 0.28);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 13px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .add-btn:hover, .add-btn:active {
-      background: var(--emerald);
-      color: var(--white);
-    }
-
-    .qty-control {
-      display: inline-flex;
-      align-items: center;
-      background: var(--emerald);
-      color: var(--white);
-      border-radius: 9px;
-      overflow: hidden;
-    }
-
-    .qty-btn {
-      background: transparent;
-      border: none;
-      color: var(--white);
-      font-size: 15px;
-      font-weight: 800;
-      width: 26px;
-      height: 28px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qty-val { font-size: 12.5px; font-weight: 700; padding: 0 5px; }
-
-    .form-group { margin-bottom: 11px; }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      background: var(--pearl);
-      color: var(--text-main);
-      outline: none;
-    }
-
-    .form-input:focus { border-color: var(--emerald); background: var(--white); }
-
-    .primary-btn {
-      width: 100%;
-      background: var(--emerald);
-      color: var(--white);
-      border: none;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .primary-btn:hover, .primary-btn:active { background: var(--emerald-dark); }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 250;
-      background: rgba(11, 17, 30, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .login-modal-card {
-      background: var(--white);
-      width: 100%;
-      max-width: 420px;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      animation: popIn 0.22s ease-out;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .login-modal-top {
-      background: linear-gradient(135deg, var(--obsidian) 0%, var(--emerald-dark) 100%);
-      color: var(--white);
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .login-brand-wrap { display: flex; align-items: center; gap: 12px; }
-
-    .close-modal-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: none;
-      color: var(--white);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .login-modal-body { padding: 20px; }
-
-    .area-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-
-    .area-chip {
-      background: var(--pearl);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .area-chip:hover {
-      background: var(--emerald-tint);
-      border-color: var(--emerald);
-      color: var(--emerald-dark);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 42px 20px;
-      background: var(--white);
-      border-radius: var(--radius-md);
-      border: 1px dashed #CBD5E1;
-      display: none;
-    }
-
-    .empty-state.visible { display: block; }
-    .empty-title { font-size: 15px; font-weight: 800; margin-top: 10px; color: var(--text-main); }
-    .empty-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 160;
-      background: var(--white);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -4px 20px rgba(11, 17, 30, 0.08);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    }
-
-    .bottom-nav-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-    }
-
-    .nav-btn {
-      position: relative;
-      background: transparent;
-      border: none;
-      border-radius: 12px;
-      padding: 6px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.18s;
-    }
-
-    .nav-btn:hover { background: var(--pearl); color: var(--text-main); }
-    .nav-btn.active { color: var(--emerald-dark); background: var(--emerald-tint); }
-    .nav-btn.active svg { stroke: var(--emerald); }
-
-    .nav-home-img-wrap {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid transparent;
-      transition: border-color 0.18s, transform 0.18s;
-      flex-shrink: 0;
-    }
-
-    .nav-btn.active .nav-home-img-wrap {
-      border-color: var(--emerald);
-      transform: scale(1.06);
-    }
-
-    .nav-home-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .nav-badge {
-      position: absolute;
-      top: 3px;
-      right: calc(50% - 18px);
-      background: var(--obsidian);
-      color: var(--white);
-      font-size: 9.5px;
-      font-weight: 800;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .nav-badge.hidden { display: none; }
-
-    .toast {
-      position: fixed;
-      bottom: 78px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--obsidian);
-      color: var(--white);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s;
-      z-index: 300;
-      white-space: nowrap;
-    }
-
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  </style>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
+<title>Baharagora Market</title>
+<style>
+:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--gold:#D97706;--goldl:#FEF3C7;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 8px rgba(11,17,30,.05);--sh2:0 8px 24px rgba(11,17,30,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:82px;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 6px 20px rgba(11,17,30,.22)}
+.hdi{max-width:1200px;margin:0 auto;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+@media(min-width:860px){.hdi{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 24px;gap:20px}}
+.br{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bl{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--em),var(--emd));border:1.5px solid rgba(16,185,129,.55);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.logo img,.nhi img{width:100%;height:100%;object-fit:cover;display:block}
+.bt{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.bs{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#94A3B8;margin-top:1px}
+.abtn{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.4);color:#6EE7B7;font-size:12px;font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.abtn.in{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--w)}
+@media(min-width:860px){.mo{display:none}}
+.do{display:none}@media(min-width:860px){.do{display:flex}}
+.sb{display:flex;align-items:center;background:var(--w);border-radius:13px;padding:0 13px;height:44px;width:100%;border:2px solid transparent}
+@media(min-width:860px){.sb{max-width:500px;height:46px}}
+.sb:focus-within{border-color:var(--eml)}
+.si{color:var(--em);display:flex;margin-right:10px}
+.sinp{width:100%;border:none;outline:none;font-size:13.5px;font-weight:500;color:var(--txt);background:transparent}
+.clr{background:#E2E8F0;border:none;color:#475569;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer}
+.clr.v{display:flex}
+.ct{max-width:1200px;margin:0 auto;padding:14px 12px 24px}
+@media(min-width:768px){.ct{padding:22px 24px 36px}}
+.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:16px;background:var(--obs)}
+.btr{display:flex;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bsl{min-width:100%;padding:20px 18px;color:var(--w);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#064E3B,#047857 55%,#0B111E)}
+.bsl.b2{background:linear-gradient(135deg,#0B111E,#1E293B 60%,#065F46)}
+@media(min-width:768px){.bsl{padding:30px 40px}}
+.btag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);margin-bottom:8px}
+.btt{font-size:17px;font-weight:800;line-height:1.25;margin-bottom:5px}
+@media(min-width:768px){.btt{font-size:25px}}
+.bdsc{font-size:12px;color:rgba(255,255,255,.86);margin-bottom:12px}
+.bbtn{display:inline-flex;align-items:center;gap:6px;background:var(--w);color:var(--obs);border:none;font-size:12px;font-weight:800;padding:8px 14px;border-radius:9px;cursor:pointer}
+.bart{width:68px;height:68px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dots{position:absolute;bottom:10px;right:16px;display:flex;gap:5px}
+.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.35);border:none;cursor:pointer;transition:.25s}
+.dot.a{width:18px;background:var(--w)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--w);border:1px solid var(--bd);color:var(--txt);font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:var(--sh)}
+.pill.a{background:var(--obs);color:var(--w);border-color:var(--obs)}
+.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stt{font-size:16px;font-weight:800}
+.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+@media(min-width:640px){.sg4{gap:14px}}
+.stile{background:var(--w);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:.16s}
+.spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative}
+@media(min-width:768px){.spic{aspect-ratio:16/10}}
+.spic svg{width:56%;height:56%;max-width:80px;max-height:80px}
+.srat{position:absolute;top:6px;right:6px;background:rgba(11,17,30,.78);color:var(--w);font-size:9.5px;font-weight:700;padding:2px 5px;border-radius:5px;display:none;align-items:center;gap:2px}
+@media(min-width:560px){.srat{display:inline-flex}}
+.sbod{padding:7px 6px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1}
+@media(min-width:768px){.sbod{padding:12px;text-align:left;align-items:flex-start}}
+.snm{font-size:11px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:768px){.snm{font-size:14.5px}}
+.stm{font-size:9.5px;font-weight:700;color:var(--em);margin-top:3px}
+.psec{margin-bottom:22px;display:none}.psec.v{display:block}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.pcard{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh)}
+.pstag{font-size:10.5px;font-weight:700;color:var(--em);margin-bottom:4px}
+.pnm{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.pun{font-size:11.5px;color:var(--mut);margin-bottom:10px}
+.pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ppr{font-size:14px;font-weight:800}
+.bbdg{font-size:9.5px;font-weight:700;color:var(--gold);background:var(--goldl);padding:1px 5px;border-radius:4px;display:inline-block;margin-top:2px}
+.addb{background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.28);font-size:12px;font-weight:800;padding:6px 13px;border-radius:9px;cursor:pointer}
+.qtyc{display:inline-flex;align-items:center;background:var(--em);color:var(--w);border-radius:9px;overflow:hidden}
+.qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px;cursor:pointer}
+.qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
+.emp{text-align:center;padding:38px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;display:none}.emp.v{display:block}
+.empt{font-size:15px;font-weight:800;margin-top:8px}.emps{font-size:12.5px;color:var(--mut);margin-top:4px}
+.ovl{position:fixed;inset:0;z-index:250;background:rgba(11,17,30,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}.ovl.o{display:flex}
+.mcard{background:var(--w);width:100%;max-width:410px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(11,17,30,.2)}
+.mtop{background:linear-gradient(135deg,var(--obs),var(--emd));color:var(--w);padding:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cbtn{background:rgba(255,255,255,.14);border:none;color:var(--w);width:32px;height:32px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mbod{padding:18px}.fg{margin-bottom:10px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.finp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{background:var(--bg);border:1px solid var(--bd);font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;cursor:pointer}
+.pbtn{width:100%;background:var(--em);color:var(--w);border:none;padding:12px;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
+.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
+.nhi{width:22px;height:22px;border-radius:6px;overflow:hidden;border:1.5px solid var(--em);display:flex;align-items:center;justify-content:center}
+.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
+.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
 </head>
 <body>
+<header class="hd"><div class="hdi">
+  <div class="br">
+    <a class="bl" href="index.html">
+      <div class="logo" id="hLogo"><img id="logoImg" src="blob:https://chatgpt.com/7451a65d-fcdb-4207-b0ba-ed6ead24b094" alt="Logo" onerror="logoFb(this)"/></div>
+      <div><div class="bt">Baharagora Market</div><div class="bs"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Patpur &amp; Main Road • 25 Mins</span></div></div>
+    </a>
+    <button class="abtn mo" id="mAuth" onclick="authClick()"><span id="mAuthTxt">Login</span></button>
+  </div>
+  <div class="sb">
+    <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/>
+    <button class="clr" id="clrBtn" onclick="clrQ()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="do"><button class="abtn" id="dAuth" onclick="authClick()"><span id="dAuthTxt">Login to Purchase</span></button></div>
+</div></header>
 
-  <header class="top-header">
-    <div class="header-inner">
-      <div class="brand-row">
-        <a class="brand-left" href="index.html">
-          <div class="brand-logo" id="headerBrandLogo">
-            <img
-              id="appLogoImg"
-              src="blob:https://chatgpt.com/7451a65d-fcdb-4207-b0ba-ed6ead24b094"
-              alt="Baharagora Market Logo"
-              onerror="handleLogoFallback(this)"
-            />
-          </div>
-          <div>
-            <div class="brand-title">Baharagora Market</div>
-            <div class="brand-subtitle">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>Patpur &amp; Main Road • 25 Mins</span>
-            </div>
-          </div>
-        </a>
-
-        <button class="header-auth-btn mobile-only-auth" id="mobileAuthBtn" onclick="handleHeaderAuthClick()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-          <span id="mobileAuthText">Login</span>
-        </button>
+<main class="ct">
+  <div class="bw" id="bCar">
+    <div class="btr" id="bTrk">
+      <div class="bsl">
+        <div><span class="btag">Baharagora Express</span><h2 class="btt">Flat Rs. 20 Doorstep Delivery</h2><p class="bdsc">Fast delivery across Patpur, Main Road &amp; Station Road.</p><a class="bbtn" href="stores.html">Explore Stores</a></div>
+        <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.9"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
       </div>
-
-      <div class="search-box">
-        <span class="search-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </span>
-        <input
-          type="text"
-          id="globalSearchInput"
-          class="search-input"
-          placeholder="Search stores or products in Baharagora..."
-          autocomplete="off"
-        />
-        <button class="clear-search" id="clearSearchBtn" aria-label="Clear search">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="desktop-auth-wrap">
-        <button class="header-auth-btn" id="desktopAuthBtn" onclick="handleHeaderAuthClick()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-          <span id="desktopAuthText">Login to Purchase</span>
-        </button>
+      <div class="bsl b2">
+        <div><span class="btag">Bazaar Rate</span><h2 class="btt">Local Baharagora Stores</h2><p class="bdsc">Order daily essentials directly from nearby partner shops.</p><a class="bbtn" href="stores.html">View All</a></div>
+        <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
       </div>
     </div>
-  </header>
-
-  <main class="container">
-    <div class="banner-wrapper" id="bannerCarousel" aria-label="Featured Offers">
-      <div class="banner-track" id="bannerTrack">
-        <div class="banner-slide b1">
-          <div class="banner-content">
-            <span class="banner-tag">Baharagora Express</span>
-            <h2 class="banner-title">Flat Rs. 20 Doorstep Delivery</h2>
-            <p class="banner-desc">Fast delivery across Patpur, Main Road, Hospital Chowk &amp; Station Road.</p>
-            <button class="banner-btn" onclick="location.href='store.html?id=shaw-general'">
-              <span>Order Now</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-          <div class="banner-art">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="1" y="3" width="15" height="13"></rect>
-              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-              <circle cx="5.5" cy="18.5" r="2.5"></circle>
-              <circle cx="18.5" cy="18.5" r="2.5"></circle>
-            </svg>
-          </div>
-        </div>
-
-        <div class="banner-slide b2">
-          <div class="banner-content">
-            <span class="banner-tag">Bazaar Rate Guarantee</span>
-            <h2 class="banner-title">Shaw General Store Mega Saver</h2>
-            <p class="banner-desc">Monthly ration, mustard oil, rice &amp; daily essentials at local market rates.</p>
-            <button class="banner-btn" onclick="location.href='store.html?id=shaw-general'">
-              <span>Browse Ration</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-          <div class="banner-art">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-          </div>
-        </div>
-
-        <div class="banner-slide b3">
-          <div class="banner-content">
-            <span class="banner-tag">Freshly Baked</span>
-            <h2 class="banner-title">Dreamy Delight Cakes &amp; Sweets</h2>
-            <p class="banner-desc">Celebration cakes, pastries &amp; hot snacks delivered fresh in 25 mins.</p>
-            <button class="banner-btn" onclick="location.href='store.html?id=dreamy-delight'">
-              <span>Explore Menu</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-          <div class="banner-art">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
-              <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
-              <path d="M2 21h20"></path>
-              <path d="M7 8v2"></path>
-              <path d="M12 8v2"></path>
-              <path d="M17 8v2"></path>
-            </svg>
-          </div>
-        </div>
-
-        <div class="banner-slide b4">
-          <div class="banner-content">
-            <span class="banner-tag">Chilled &amp; Pure</span>
-            <h2 class="banner-title">20L Water Jars &amp; Cold Beverages</h2>
-            <p class="banner-desc">Instant crate refill and chilled soft drinks from Patpur Aqua Supply.</p>
-            <button class="banner-btn" onclick="location.href='store.html?id=patpur-aqua'">
-              <span>Order Water</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-          <div class="banner-art">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="banner-dots" id="bannerDots">
-        <button class="banner-dot active" data-slide="0" aria-label="Banner 1"></button>
-        <button class="banner-dot" data-slide="1" aria-label="Banner 2"></button>
-        <button class="banner-dot" data-slide="2" aria-label="Banner 3"></button>
-        <button class="banner-dot" data-slide="3" aria-label="Banner 4"></button>
-      </div>
-    </div>
-
-    <div class="category-bar" id="categoryBar">
-      <button class="cat-pill active" data-cat="All">All Stores</button>
-      <button class="cat-pill" data-cat="Grocery">Grocery &amp; Ration</button>
-      <button class="cat-pill" data-cat="Bakery">Bakery &amp; Sweets</button>
-      <button class="cat-pill" data-cat="Beverages">Water &amp; Drinks</button>
-      <button class="cat-pill" data-cat="Pharmacy">Medical &amp; Care</button>
-      <button class="cat-pill" data-cat="Fresh">Fruits &amp; Veggies</button>
-      <button class="cat-pill" data-cat="Electronics">Electronics</button>
-    </div>
-
-    <div class="search-products-section" id="searchProductsSection">
-      <div class="section-header">
-        <h2 class="section-title">Matching Products</h2>
-        <span class="section-count" id="productMatchCount">0 items</span>
-      </div>
-      <div class="product-grid" id="matchedProductsGrid"></div>
-    </div>
-
-    <div class="section-header">
-      <h2 class="section-title" id="homeStoresHeading">Popular Stores in Baharagora</h2>
-      <span class="section-count" id="homeStoreCountBadge">8 Stores</span>
-    </div>
-
-    <div class="store-grid-4" id="homeStoreGrid"></div>
-
-    <div class="empty-state" id="homeEmptyState">
-      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
-      <div class="empty-title">No matching stores or products</div>
-      <div class="empty-sub">Try searching for rice, cake, water jar, medicine, or a store name.</div>
-    </div>
-  </main>
-
-  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="login-modal-card">
-      <div class="login-modal-top">
-        <div class="login-brand-wrap">
-          <div class="brand-logo" id="modalBrandLogo">
-            <img
-              id="modalLogoImg"
-              src="blob:https://chatgpt.com/7451a65d-fcdb-4207-b0ba-ed6ead24b094"
-              alt="Baharagora Market"
-              onerror="handleLogoFallback(this)"
-            />
-          </div>
-          <div>
-            <div style="font-size:16px; font-weight:800;" id="loginModalTitle">Login to Baharagora Market</div>
-            <div style="font-size:11.5px; color:#A7F3D0;">Sign in to purchase &amp; track doorstep delivery</div>
-          </div>
-        </div>
-        <button class="close-modal-btn" onclick="closeLoginModal()" aria-label="Close login">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="login-modal-body">
-        <form onsubmit="handleLoginSubmit(event)">
-          <div class="form-group">
-            <label class="form-label" for="loginNameInput">Full Name</label>
-            <input type="text" id="loginNameInput" class="form-input" placeholder="Enter your full name" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="loginPhoneInput">Mobile Number (10 Digits)</label>
-            <input type="tel" id="loginPhoneInput" class="form-input" placeholder="e.g. 9876543210" pattern="[0-9]{10}" maxlength="10" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="loginAddressInput">Delivery Address in Baharagora</label>
-            <input type="text" id="loginAddressInput" class="form-input" placeholder="House / Landmark / Area" required />
-          </div>
-          <div class="area-chips">
-            <button type="button" class="area-chip" onclick="fillLoginArea('Patpur, Baharagora')">Patpur</button>
-            <button type="button" class="area-chip" onclick="fillLoginArea('Main Road, Baharagora')">Main Road</button>
-            <button type="button" class="area-chip" onclick="fillLoginArea('Hospital Chowk, Baharagora')">Hospital Chowk</button>
-            <button type="button" class="area-chip" onclick="fillLoginArea('Station Road, Baharagora')">Station Road</button>
-          </div>
-          <button type="submit" class="primary-btn">
-            <span>Login &amp; Continue</span>
-          </button>
-        </form>
-      </div>
-    </div>
+    <div class="dots"><button class="dot a" onclick="goSl(0)"></button><button class="dot" onclick="goSl(1)"></button></div>
   </div>
 
-  <div class="toast" id="toastMsg">Added to cart</div>
+  <div class="cats" id="catBar">
+    <button class="pill a" data-c="All">All</button>
+    <button class="pill" data-c="Grocery">Grocery</button>
+    <button class="pill" data-c="Bakery">Bakery</button>
+    <button class="pill" data-c="Beverages">Water &amp; Drinks</button>
+    <button class="pill" data-c="Pharmacy">Medical</button>
+    <button class="pill" data-c="Fresh">Fresh</button>
+    <button class="pill" data-c="Electronics">Electronics</button>
+  </div>
 
-  <nav class="bottom-nav" aria-label="Main Navigation">
-    <div class="bottom-nav-inner">
-      <a class="nav-btn active" href="index.html">
-        <span class="nav-home-img-wrap" id="bottomNavHomeIcon">
-          <img
-            id="bottomHomeLogoImg"
-            src="blob:https://chatgpt.com/7451a65d-fcdb-4207-b0ba-ed6ead24b094"
-            alt="Home"
-            onerror="handleHomeNavLogoFallback(this)"
-          />
-        </span>
-        <span>Home</span>
-      </a>
+  <div class="psec" id="pSec"><div class="shd"><h2 class="stt">Matching Products</h2><span class="scnt" id="pCnt">0</span></div><div class="pgrid" id="pGrid"></div></div>
 
-      <a class="nav-btn" href="stores.html">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7"></rect>
-          <rect x="14" y="3" width="7" height="7"></rect>
-          <rect x="14" y="14" width="7" height="7"></rect>
-          <rect x="3" y="14" width="7" height="7"></rect>
-        </svg>
-        <span>Stores</span>
-      </a>
+  <div class="shd"><h2 class="stt" id="sHead">Stores in Baharagora</h2><span class="scnt" id="sCnt">0</span></div>
+  <div class="sg4" id="sGrid"></div>
+  <div class="emp" id="empBox"><div class="empt">No stores or products found</div><div class="emps">Add stores or try a different keyword.</div></div>
+</main>
 
-      <a class="nav-btn" href="orders.html">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="16" y1="13" x2="8" y2="13"></line>
-          <line x1="16" y1="17" x2="8" y2="17"></line>
-        </svg>
-        <span>Orders</span>
-      </a>
-
-      <a class="nav-btn" href="cart.html">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        <span class="nav-badge hidden" id="bottomCartBadge">0</span>
-        <span>Cart</span>
-      </a>
-
-      <a class="nav-btn" href="profile.html">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        <span>Profile</span>
-      </a>
+<div class="ovl" id="lMod">
+  <div class="mcard">
+    <div class="mtop">
+      <div style="font-size:15px;font-weight:800">Login to Baharagora Market</div>
+      <button class="cbtn" onclick="closeMod()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-  </nav>
-
-  <script>
-    const FALLBACK_LOGO_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`;
-    const FALLBACK_NAV_HOME_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`;
-
-    function handleLogoFallback(imgEl) {
-      const savedCustom = localStorage.getItem("bhm_custom_logo");
-      if (savedCustom && imgEl.src !== savedCustom) { imgEl.src = savedCustom; return; }
-      if (imgEl.parentElement) imgEl.parentElement.innerHTML = FALLBACK_LOGO_SVG;
-    }
-
-    function handleHomeNavLogoFallback(imgEl) {
-      const savedCustom = localStorage.getItem("bhm_custom_logo");
-      if (savedCustom && imgEl.src !== savedCustom) { imgEl.src = savedCustom; return; }
-      if (imgEl.parentElement) imgEl.parentElement.outerHTML = FALLBACK_NAV_HOME_SVG;
-    }
-
-    function applySavedLogoIfAny() {
-      const savedCustom = localStorage.getItem("bhm_custom_logo");
-      if (savedCustom) {
-        ["appLogoImg", "modalLogoImg", "bottomHomeLogoImg"].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.src = savedCustom;
-        });
-      }
-    }
-
-    const STORES = [
-      {
-        id: "shaw-general",
-        name: "Shaw General Store",
-        bg: "linear-gradient(135deg, #064E3B 0%, #10B981 100%)",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFFFFF"/><circle cx="20" cy="31" r="2.5" fill="#FDE68A"/><circle cx="44" cy="31" r="2.5" fill="#FDE68A"/></svg>`,
-        category: "Grocery",
-        area: "Patpur, Baharagora",
-        time: "20 mins",
-        rating: "4.9",
-        badge: "Bazaar Rate",
-        products: [
-          { id: "sg-1", name: "Miniket Steam Rice", unit: "5 kg Pack", price: 265, bazaar: true },
-          { id: "sg-2", name: "Kachi Ghani Mustard Oil", unit: "1 Litre Bottle", price: 148, bazaar: true },
-          { id: "sg-3", name: "Toor Arhar Dal Premium", unit: "1 kg Pack", price: 155, bazaar: true },
-          { id: "sg-4", name: "Aashirvaad Chakki Atta", unit: "5 kg Bag", price: 235, bazaar: false },
-          { id: "sg-5", name: "Tata Salt Iodized", unit: "1 kg Pack", price: 28, bazaar: true },
-          { id: "sg-6", name: "Refined Crystal Sugar", unit: "1 kg Pack", price: 46, bazaar: true }
-        ]
-      },
-      {
-        id: "dreamy-delight",
-        name: "Dreamy Delight Bakery",
-        bg: "linear-gradient(135deg, #78350F 0%, #F59E0B 100%)",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="34" width="40" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="2.5"/><rect x="18" y="22" width="28" height="12" rx="3" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2.5"/><line x1="32" y1="12" x2="32" y2="22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="10" r="3" fill="#FFFFFF"/></svg>`,
-        category: "Bakery",
-        area: "Main Road, Baharagora",
-        time: "25 mins",
-        rating: "4.8",
-        badge: "Fresh Oven",
-        products: [
-          { id: "dd-1", name: "Black Forest Truffle Cake", unit: "500 g", price: 340, bazaar: false },
-          { id: "dd-2", name: "Butterscotch Crunch Pastry", unit: "2 Pieces", price: 90, bazaar: false },
-          { id: "dd-3", name: "Paneer Tikka Puff", unit: "2 Pieces", price: 60, bazaar: true },
-          { id: "dd-4", name: "Fresh Milk Bread Loaf", unit: "400 g", price: 40, bazaar: true }
-        ]
-      },
-      {
-        id: "patpur-aqua",
-        name: "Patpur Aqua Supply",
-        bg: "linear-gradient(135deg, #0F172A 0%, #0284C7 100%)",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="20" y="18" width="24" height="34" rx="6" fill="#BAE6FD" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="2.5"/><rect x="26" y="11" width="12" height="7" rx="2" fill="#FFFFFF"/><path d="M32 27C32 27 26 34 26 38C26 41.3 28.7 44 32 44C35.3 44 38 41.3 38 38C38 34 32 27 32 27Z" fill="#FFFFFF"/></svg>`,
-        category: "Beverages",
-        area: "Patpur Chowk, Baharagora",
-        time: "18 mins",
-        rating: "4.9",
-        badge: "Fast Refill",
-        products: [
-          { id: "pa-1", name: "Chilled RO Drinking Water Jar", unit: "20 Litre Refill", price: 35, bazaar: true },
-          { id: "pa-2", name: "Mineral Water Bottle Crate", unit: "1 Litre x 12", price: 180, bazaar: true },
-          { id: "pa-3", name: "Sprite Lemon Cold Drink", unit: "2.25 Litre Bottle", price: 95, bazaar: false },
-          { id: "pa-4", name: "Mango Frooti Party Pack", unit: "2 Litre Bottle", price: 90, bazaar: false }
-        ]
-      },
-      {
-        id: "maa-tara-medical",
-        name: "Maa Tara Medical Hall",
-        bg: "linear-gradient(135deg, #065F46 0%, #14B8A6 100%)",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="16" width="40" height="34" rx="8" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2.5"/><path d="M32 24V42M23 33H41" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/></svg>`,
-        category: "Pharmacy",
-        area: "Hospital Road, Baharagora",
-        time: "15 mins",
-        rating: "4.8",
-        badge: "24x7 Care",
-        products: [
-          { id: "mt-1", name: "Electral ORS Powder", unit: "21.8 g Sachet", price: 22, bazaar: true },
-          { id: "mt-2", name: "Dettol Antiseptic Liquid", unit: "250 ml Bottle", price: 118, bazaar: false },
-          { id: "mt-3", name: "Digital Fever Thermometer", unit: "1 Unit", price: 145, bazaar: true },
-          { id: "mt-4", name: "First Aid Cotton & Bandage", unit: "Combo Pack", price: 85, bazaar: true }
-        ]
-      },
-      {
-        id: "subarnarekha-fresh",
-        name: "Subarnarekha Fresh",
-        bg: "linear-gradient(135deg, #14532D 0%, #22C55E 100%)",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M14 28H50L45 48H19L14 28Z" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="25" cy="23" r="6" fill="#BBF7D0" stroke="#FFFFFF" stroke-width="2"/><circle cx="38" cy="22" r="7" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2"/></svg>`,
-        category: "Fresh",
-        area: "Bazaar Para, Baharagora",
-        time: "22 mins",
-        rating: "4.7",
-        badge: "Farm Fresh",
-        products: [
-          { id: "sf-1", name: "Farm Fresh Jyoti Potato", unit: "2 kg", price: 48, bazaar: true },
-          { id: "sf-2", name: "Nashik Red Onion", unit: "1 kg", price: 36, bazaar: true },
-          { id: "sf-3", name: "Hybrid Red Tomato", unit: "1 kg", price: 32, bazaar: true },
-          { id: "sf-4", name: "Ripe Robusta Banana", unit: "1 Dozen", price: 55, bazaar: true }
-        ]
-      },
-      {
-        id: "annapurna-sweets",
-        name: "Annapurna Sweets",
-        bg: "linear-gradient(135deg, #9A3412 0%, #FB923C 100%)",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="42" rx="22" ry="7" fill="#FFFFFF" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="24" cy="34" r="6" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2"/><circle cx="40" cy="34" r="6" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2"/><circle cx="32" cy="26" r="6" fill="#FFFFFF"/></svg>`,
-        category: "Bakery",
-        area: "Kalimati Road, Baharagora",
-        time: "25 mins",
-        rating: "4.8",
-        badge: "Pure Ghee",
-        products: [
-          { id: "am-1", name: "Hot Roshogolla", unit: "10 Pieces", price: 120, bazaar: true },
-          { id: "am-2", name: "Kaju Katli Mithai Box", unit: "250 g", price: 220, bazaar: false },
-          { id: "am-3", name: "Crispy Singara & Chutney", unit: "4 Pieces", price: 40, bazaar: true },
-          { id: "am-4", name: "Fresh Mishti Doi", unit: "500 g Cup", price: 75, bazaar: true }
-        ]
-      },
-      {
-        id: "jharkhand-digital",
-        name: "Jharkhand Electronics",
-        bg: "linear-gradient(135deg, #0B111E 0%, #475569 100%)",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="20" y="10" width="24" height="44" rx="5" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.5"/><line x1="29" y1="15" x2="35" y2="15" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="47" r="2.2" fill="#10B981"/></svg>`,
-        category: "Electronics",
-        area: "NH-18 Crossing, Baharagora",
-        time: "30 mins",
-        rating: "4.7",
-        badge: "Warranty",
-        products: [
-          { id: "jm-1", name: "Fast Type-C Braided Cable", unit: "1.2 Meter", price: 149, bazaar: true },
-          { id: "jm-2", name: "20W Dual Port Fast Charger", unit: "1 Adapter", price: 349, bazaar: false },
-          { id: "jm-3", name: "9W Cool Daylight LED Bulb", unit: "Pack of 2", price: 130, bazaar: true },
-          { id: "jm-4", name: "Wired Bass Earphones", unit: "1 Unit", price: 199, bazaar: true }
-        ]
-      },
-      {
-        id: "station-kirana",
-        name: "Station Road Kirana",
-        bg: "linear-gradient(135deg, #064E3B 0%, #1E293B 100%)",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M16 24H48L44 48H20L16 24Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2.5"/><path d="M24 24V19C24 14.6 27.6 11 32 11C36.4 11 40 14.6 40 19V24" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-        category: "Grocery",
-        area: "Station Road, Baharagora",
-        time: "24 mins",
-        rating: "4.6",
-        badge: "Bazaar Rate",
-        products: [
-          { id: "sr-1", name: "Amul Taaza Toned Milk", unit: "1 Litre Tetra", price: 72, bazaar: true },
-          { id: "sr-2", name: "Maggi Masala Noodles", unit: "4-in-1 Pack", price: 56, bazaar: true },
-          { id: "sr-3", name: "Surf Excel Easy Wash", unit: "1 kg Pack", price: 132, bazaar: false },
-          { id: "sr-4", name: "Red Label Tea Leaves", unit: "250 g Pack", price: 135, bazaar: true }
-        ]
-      }
-    ];
-
-    let currentSlide = 0;
-    const totalSlides = 4;
-    let bannerTimer = null;
-    let activeCategory = "All";
-    let searchQuery = new URLSearchParams(window.location.search).get("q") || "";
-    let cart = JSON.parse(localStorage.getItem("bhm_cart") || "{}");
-    let currentUser = JSON.parse(localStorage.getItem("bhm_logged_in_user") || "null");
-
-    function isLoggedIn() {
-      return Boolean(currentUser && currentUser.phone && currentUser.name);
-    }
-
-    function updateAuthUI() {
-      const mobileBtn = document.getElementById("mobileAuthBtn");
-      const mobileText = document.getElementById("mobileAuthText");
-      const desktopBtn = document.getElementById("desktopAuthBtn");
-      const desktopText = document.getElementById("desktopAuthText");
-      if (isLoggedIn()) {
-        const firstName = currentUser.name.split(" ")[0];
-        mobileBtn.classList.add("logged-in");
-        desktopBtn.classList.add("logged-in");
-        mobileText.textContent = firstName;
-        desktopText.textContent = `${firstName} • Verified`;
-      } else {
-        mobileBtn.classList.remove("logged-in");
-        desktopBtn.classList.remove("logged-in");
-        mobileText.textContent = "Login";
-        desktopText.textContent = "Login to Purchase";
-      }
-    }
-
-    function handleHeaderAuthClick() {
-      if (isLoggedIn()) {
-        window.location.href = "profile.html";
-      } else {
-        openLoginModal();
-      }
-    }
-
-    function openLoginModal() {
-      if (currentUser) {
-        document.getElementById("loginNameInput").value = currentUser.name || "";
-        document.getElementById("loginPhoneInput").value = currentUser.phone || "";
-        document.getElementById("loginAddressInput").value = currentUser.address || "";
-      }
-      document.getElementById("loginModal").classList.add("open");
-    }
-
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.remove("open");
-    }
-
-    function fillLoginArea(areaText) {
-      document.getElementById("loginAddressInput").value = areaText;
-    }
-
-    function handleLoginSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById("loginNameInput").value.trim();
-      const phone = document.getElementById("loginPhoneInput").value.trim();
-      const address = document.getElementById("loginAddressInput").value.trim();
-      currentUser = { name, phone, address };
-      localStorage.setItem("bhm_logged_in_user", JSON.stringify(currentUser));
-      closeLoginModal();
-      updateAuthUI();
-      showToast(`Welcome, ${name}`);
-    }
-
-    const bannerTrack = document.getElementById("bannerTrack");
-    const bannerDots = document.querySelectorAll(".banner-dot");
-
-    function goToSlide(index) {
-      currentSlide = (index + totalSlides) % totalSlides;
-      bannerTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-      bannerDots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
-    }
-
-    function startBannerAutoPlay() {
-      if (bannerTimer) clearInterval(bannerTimer);
-      bannerTimer = setInterval(() => goToSlide(currentSlide + 1), 3000);
-    }
-
-    bannerDots.forEach(dot => {
-      dot.addEventListener("click", () => {
-        goToSlide(parseInt(dot.getAttribute("data-slide"), 10));
-        startBannerAutoPlay();
-      });
-    });
-
-    let touchStartX = 0;
-    const bannerCarousel = document.getElementById("bannerCarousel");
-    bannerCarousel.addEventListener("touchstart", e => {
-      touchStartX = e.changedTouches[0].screenX;
-      clearInterval(bannerTimer);
-    }, { passive: true });
-    bannerCarousel.addEventListener("touchend", e => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (diff > 40) goToSlide(currentSlide + 1);
-      if (diff < -40) goToSlide(currentSlide - 1);
-      startBannerAutoPlay();
-    }, { passive: true });
-
-    function showToast(msg) {
-      const t = document.getElementById("toastMsg");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
-    }
-
-    function updateCartBadges() {
-      const count = Object.values(cart).reduce((a, b) => a + b, 0);
-      const badge = document.getElementById("bottomCartBadge");
-      if (count > 0) {
-        badge.textContent = count;
-        badge.classList.remove("hidden");
-      } else {
-        badge.classList.add("hidden");
-      }
-    }
-
-    function saveCart() {
-      localStorage.setItem("bhm_cart", JSON.stringify(cart));
-      updateCartBadges();
-    }
-
-    function addToCart(productId) {
-      cart[productId] = (cart[productId] || 0) + 1;
-      saveCart();
-      renderHome();
-      showToast(isLoggedIn() ? "Added to cart" : "Added to cart • Login required to purchase");
-    }
-
-    function updateQty(productId, delta) {
-      if (!cart[productId]) return;
-      cart[productId] += delta;
-      if (cart[productId] <= 0) delete cart[productId];
-      saveCart();
-      renderHome();
-    }
-
-    function renderActionButton(productId) {
-      const qty = cart[productId] || 0;
-      if (qty === 0) {
-        return `<button class="add-btn" onclick="event.stopPropagation(); addToCart('${productId}')">+ Add</button>`;
-      }
-      return `
-        <div class="qty-control" onclick="event.stopPropagation()">
-          <button class="qty-btn" onclick="updateQty('${productId}', -1)">-</button>
-          <span class="qty-val">${qty}</span>
-          <button class="qty-btn" onclick="updateQty('${productId}', 1)">+</button>
+    <div class="mbod">
+      <form onsubmit="subLogin(event)">
+        <div class="fg"><label class="fl">Full Name</label><input id="lName" class="finp" required/></div>
+        <div class="fg"><label class="fl">Mobile Number (10 Digits)</label><input id="lPhone" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" required/></div>
+        <div class="fg"><label class="fl">Baharagora Address</label><input id="lAddr" class="finp" required/></div>
+        <div class="chips">
+          <button type="button" class="chip" onclick="lAddr.value='Patpur, Baharagora'">Patpur</button>
+          <button type="button" class="chip" onclick="lAddr.value='Main Road, Baharagora'">Main Road</button>
+          <button type="button" class="chip" onclick="lAddr.value='Station Road, Baharagora'">Station Road</button>
         </div>
-      `;
-    }
+        <button type="submit" class="pbtn">Login &amp; Continue</button>
+      </form>
+    </div>
+  </div>
+</div>
 
-    function renderStoreTile(store) {
-      return `
-        <article class="store-tile" onclick="location.href='store.html?id=${store.id}'">
-          <div class="store-pic" style="background: ${store.bg};">
-            ${store.svg}
-            <span class="store-rating-pill">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="#FBBF24" stroke="#FBBF24">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-              ${store.rating}
-            </span>
-          </div>
-          <div class="store-tile-body">
-            <h3 class="store-tile-name">${store.name}</h3>
-            <span class="store-tile-time">${store.time}</span>
-            <div class="store-tile-meta">
-              <span>${store.area.split(",")[0]}</span>
-              <span style="color:var(--emerald); font-weight:700;">${store.time}</span>
-            </div>
-          </div>
-        </article>
-      `;
-    }
+<div class="toast" id="toast"></div>
 
-    function renderHome() {
-      const q = searchQuery.trim().toLowerCase();
+<nav class="bnav"><div class="bni">
+  <a class="nbtn a" href="index.html"><span class="nhi"><img id="bLogoImg" src="blob:https://chatgpt.com/7451a65d-fcdb-4207-b0ba-ed6ead24b094" alt="Home" onerror="navLogoFb(this)"/></span><span>Home</span></a>
+  <a class="nbtn" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
+  <a class="nbtn" href="orders.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Orders</span></a>
+  <a class="nbtn" href="cart.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
+  <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+</div></nav>
 
-      if (q.length > 0) {
-        const matches = [];
-        STORES.forEach(store => {
-          store.products.forEach(p => {
-            if (p.name.toLowerCase().includes(q) || store.name.toLowerCase().includes(q)) {
-              matches.push({ ...p, storeName: store.name, storeId: store.id });
-            }
-          });
-        });
-
-        const sec = document.getElementById("searchProductsSection");
-        if (matches.length > 0) {
-          sec.classList.add("visible");
-          document.getElementById("productMatchCount").textContent = `${matches.length} items`;
-          document.getElementById("matchedProductsGrid").innerHTML = matches.map(p => `
-            <div class="product-card" onclick="location.href='store.html?id=${p.storeId}'">
-              <div>
-                <div class="product-store-tag">${p.storeName}</div>
-                <div class="product-name">${p.name}</div>
-                <div class="product-unit">${p.unit}</div>
-              </div>
-              <div class="product-bottom">
-                <div class="price-wrap">
-                  <span class="product-price">Rs. ${p.price}</span>
-                  ${p.bazaar ? '<span class="bazaar-badge">Bazaar Rate</span>' : ''}
-                </div>
-                ${renderActionButton(p.id)}
-              </div>
-            </div>
-          `).join("");
-        } else {
-          sec.classList.remove("visible");
-        }
-      } else {
-        document.getElementById("searchProductsSection").classList.remove("visible");
-      }
-
-      const filtered = STORES.filter(store => {
-        const catOk = activeCategory === "All" || store.category === activeCategory;
-        if (!catOk) return false;
-        if (!q) return true;
-        return (
-          store.name.toLowerCase().includes(q) ||
-          store.area.toLowerCase().includes(q) ||
-          store.category.toLowerCase().includes(q) ||
-          store.products.some(p => p.name.toLowerCase().includes(q))
-        );
-      });
-
-      document.getElementById("homeStoresHeading").textContent = q
-        ? "Matching Stores"
-        : (activeCategory === "All" ? "Popular Stores in Baharagora" : `${activeCategory} Stores`);
-      document.getElementById("homeStoreCountBadge").textContent = `${filtered.length} Stores`;
-
-      const grid = document.getElementById("homeStoreGrid");
-      const empty = document.getElementById("homeEmptyState");
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        empty.classList.add("visible");
-      } else {
-        empty.classList.remove("visible");
-        grid.innerHTML = filtered.map(renderStoreTile).join("");
-      }
-    }
-
-    const searchInput = document.getElementById("globalSearchInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
-
-    if (searchQuery) {
-      searchInput.value = searchQuery;
-      clearSearchBtn.classList.add("visible");
-    }
-
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle("visible", searchQuery.length > 0);
-      renderHome();
-    });
-
-    clearSearchBtn.addEventListener("click", () => {
-      searchQuery = "";
-      searchInput.value = "";
-      clearSearchBtn.classList.remove("visible");
-      renderHome();
-      searchInput.focus();
-    });
-
-    document.getElementById("categoryBar").addEventListener("click", e => {
-      const btn = e.target.closest(".cat-pill");
-      if (!btn) return;
-      document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.getAttribute("data-cat");
-      renderHome();
-    });
-
-    document.getElementById("loginModal").addEventListener("click", e => {
-      if (e.target.id === "loginModal") closeLoginModal();
-    });
-
-    applySavedLogoIfAny();
-    updateAuthUI();
-    startBannerAutoPlay();
-    renderHome();
-    updateCartBadges();
-  </script>
+<script>
+const STORES=JSON.parse(localStorage.getItem("bhm_stores")||"null")||[
+  {id:"shaw-general",name:"Shaw General Store",bg:"linear-gradient(135deg,#064E3B,#10B981)",svg:'<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFF" fill-opacity=".16" stroke="#FFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFF" stroke-width="2.5"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFF"/></svg>',category:"Grocery",area:"Patpur, Baharagora",time:"20 mins",rating:"4.9",badge:"Bazaar Rate",products:[
+    {id:"sg-1",name:"Miniket Rice",unit:"5 kg",price:265,bazaar:true},
+    {id:"sg-2",name:"Mustard Oil",unit:"1 L",price:148,bazaar:true}
+  ]}
+];
+let cart=JSON.parse(localStorage.getItem("bhm_cart")||"{}"),user=JSON.parse(localStorage.getItem("bhm_logged_in_user")||"null"),cat="All",q="",sl=0;
+function logoFb(el){const c=localStorage.getItem("bhm_custom_logo");if(c&&el.src!==c){el.src=c;return}el.parentElement.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'}
+function navLogoFb(el){const c=localStorage.getItem("bhm_custom_logo");if(c&&el.src!==c){el.src=c;return}el.parentElement.outerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'}
+(function(){const c=localStorage.getItem("bhm_custom_logo");if(c){logoImg.src=c;bLogoImg.src=c}})();
+function updAuth(){const ok=user&&user.name;mAuth.classList.toggle("in",!!ok);dAuth.classList.toggle("in",!!ok);mAuthTxt.textContent=ok?user.name.split(" ")[0]:"Login";dAuthTxt.textContent=ok?user.name.split(" ")[0]+" • Verified":"Login to Purchase"}
+function authClick(){if(user&&user.name)location.href="profile.html";else lMod.classList.add("o")}
+function closeMod(){lMod.classList.remove("o")}
+function subLogin(e){e.preventDefault();user={name:lName.value.trim(),phone:lPhone.value.trim(),address:lAddr.value.trim()};localStorage.setItem("bhm_logged_in_user",JSON.stringify(user));closeMod();updAuth();toast("Logged in")}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),1800)}
+function goSl(i){sl=(i+2)%2;bTrk.style.transform=`translateX(-${sl*100}%)`;document.querySelectorAll(".dot").forEach((d,idx)=>d.classList.toggle("a",idx===sl))}
+setInterval(()=>goSl(sl+1),3000);
+function updBdg(){const n=Object.values(cart).reduce((a,b)=>a+b,0);cBdg.textContent=n;cBdg.classList.toggle("h",n===0)}
+function add(id){cart[id]=(cart[id]||0)+1;localStorage.setItem("bhm_cart",JSON.stringify(cart));updBdg();render();toast(user?"Added to cart":"Added • Login required to buy")}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.setItem("bhm_cart",JSON.stringify(cart));updBdg();render()}
+function actBtn(id){const n=cart[id]||0;return n?`<div class="qtyc" onclick="event.preventDefault();event.stopPropagation()"><button class="qtyb" onclick="qty('${id}',-1)">-</button><span class="qtyv">${n}</span><button class="qtyb" onclick="qty('${id}',1)">+</button></div>`:`<button class="addb" onclick="event.preventDefault();event.stopPropagation();add('${id}')">+ Add</button>`}
+function render(){
+  const ql=q.trim().toLowerCase();
+  if(ql){
+    const m=[];STORES.forEach(s=>s.products.forEach(p=>{if(p.name.toLowerCase().includes(ql)||s.name.toLowerCase().includes(ql))m.push({...p,sn:s.name,sid:s.id})}));
+    pSec.classList.toggle("v",m.length>0);pCnt.textContent=m.length+" items";
+    pGrid.innerHTML=m.map(p=>`<a class="pcard" href="store.html?id=${p.sid}"><div><div class="pstag">${p.sn}</div><div class="pnm">${p.name}</div><div class="pun">${p.unit}</div></div><div class="pbot"><div><span class="ppr">Rs. ${p.price}</span>${p.bazaar?'<div><span class="bbdg">Bazaar Rate</span></div>':''}</div>${actBtn(p.id)}</div></a>`).join("");
+  }else pSec.classList.remove("v");
+  const fl=STORES.filter(s=>(cat==="All"||s.category===cat)&&(!ql||s.name.toLowerCase().includes(ql)||s.area.toLowerCase().includes(ql)||s.products.some(p=>p.name.toLowerCase().includes(ql))));
+  sCnt.textContent=fl.length+" Stores";empBox.classList.toggle("v",fl.length===0);
+  sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${s.id}"><div class="spic" style="background:${s.bg}">${s.svg}<span class="srat">${s.rating}</span></div><div class="sbod"><h3 class="snm">${s.name}</h3><span class="stm">${s.time}</span></div></a>`).join("");
+}
+qInp.oninput=e=>{q=e.target.value;clrBtn.classList.toggle("v",q.length>0);render()};
+function clrQ(){q="";qInp.value="";clrBtn.classList.remove("v");render()}
+catBar.onclick=e=>{const b=e.target.closest(".pill");if(!b)return;document.querySelectorAll(".pill").forEach(x=>x.classList.remove("a"));b.classList.add("a");cat=b.dataset.c;render()};
+updAuth();updBdg();render();
+</script>
 </body>
 </html>
