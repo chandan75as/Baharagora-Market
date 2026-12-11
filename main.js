@@ -15,8 +15,6 @@ if (!firebase.apps.length) {
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const FALLBACK_PROD_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>';
-
 const BHM = {
   stores: JSON.parse(localStorage.getItem("bhm_stores") || "[]"),
   cart: JSON.parse(localStorage.getItem("bhm_cart") || "{}"),
@@ -30,7 +28,7 @@ const BHM = {
     this.updateAuthHeader();
     this.updateCartBadge();
     this.watchFirebaseAuth();
-    this.loadStoresFromFirestore();
+    this.listenStoresLive();
 
     const page = document.body.dataset.page;
     if (page === "home") this.initHome();
@@ -129,29 +127,27 @@ const BHM = {
     }
   },
 
-  // --- FIRESTORE STORES SYNC (WITH 5-MIN CACHE TO SAVE READS) ---
-  async loadStoresFromFirestore(force = false) {
-    const lastSync = Number(localStorage.getItem("bhm_stores_ts") || 0);
-    const isFresh = (Date.now() - lastSync) < 300000; // 5 minutes cache
-    if (!force && isFresh && this.stores.length > 0) return;
-
-    try {
-      const snap = await db.collection("stores").get();
+  // --- REAL-TIME LIVE SYNC FOR STORES & PRODUCTS ---
+  listenStoresLive() {
+    db.collection("stores").onSnapshot((snap) => {
       this.stores = snap.docs
-        .map(d => ({ id: d.id, ...d.data() }))
+        .map(d => ({
+          id: d.id,
+          ...d.data(),
+          products: Array.isArray(d.data().products) ? d.data().products : []
+        }))
         .filter(s => s.name);
 
       localStorage.setItem("bhm_stores", JSON.stringify(this.stores));
-      localStorage.setItem("bhm_stores_ts", String(Date.now()));
 
       const page = document.body.dataset.page;
       if (page === "home") this.renderHome();
       if (page === "stores") this.renderStores("");
       if (page === "store") this.initStoreDetail();
       if (page === "cart") this.renderCart();
-    } catch (err) {
-      console.error("Firestore stores error:", err);
-    }
+    }, (err) => {
+      console.error("Live stores error:", err);
+    });
   },
 
   async syncOrdersFromFirestore() {
@@ -171,7 +167,7 @@ const BHM = {
     } catch (e) {}
   },
 
-  // --- PRICING HELPER (SUPPORTS BULK QTY OFFER) ---
+  // --- BULK QTY PRICING HELPER ---
   getUnitPrice(product, qty) {
     const bQty = Number(product.bulkQty || 0);
     const bPrice = Number(product.bulkPrice || 0);
@@ -392,19 +388,19 @@ const BHM = {
     hero.innerHTML = `<div class="hero">
       <div>
         <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${store.name}</h2>
-        <p style="font-size:12.5px;color:rgba(255,255,255,.85)">${store.time || "25 mins"}${minOrd > 0 ? ` • Min Order: Rs. ${minOrd}` : ""}</p>
+        <p style="font-size:12.5px;color:rgba(255,255,255,.85)">${store.area || "Baharagora"} • ${store.time || "25 mins"}${minOrd > 0 ? ` • Min Order: Rs. ${minOrd}` : ""}</p>
       </div>
       <div class="bart" style="background:${store.bg}">${store.svg || ""}</div>
     </div>`;
 
-    const prods = store.products || [];
+    const prods = Array.isArray(store.products) ? store.products : [];
     if (iCnt) iCnt.textContent = prods.length + " items";
     pWrap.innerHTML = prods.length
       ? `<div class="pgrid">${prods.map(p => this.productCardHTML(p, false)).join("")}</div>`
       : '<div class="emp">No products listed yet</div>';
   },
 
-  // --- CART & CHECKOUT (WITH BULK PRICE + MIN ORDER VALIDATION) ---
+  // --- CART & CHECKOUT ---
   renderCart() {
     const cCnt = document.getElementById("cCnt");
     const cWrap = document.getElementById("cWrap");
