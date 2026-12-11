@@ -93,6 +93,9 @@ function render(){
   pWrap.innerHTML=store.products.length?`<div class="pgrid">${store.products.map(p=>`<div class="pcard"><div><div class="pnm">${p.name}</div><div class="pun">${p.unit}</div></div><div class="pbot"><div><span class="ppr">Rs. ${p.price}</span>${p.bazaar?'<div><span class="bbdg">Bazaar Rate</span></div>':''}</div>${actBtn(p.id)}</div></div>`).join("")}</div>`:'<div class="emp">No products listed yet</div>';
 }
 updBdg();render();
-</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
