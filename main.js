@@ -15,6 +15,9 @@ if (!firebase.apps.length) {
 const auth = firebase.auth();
 const db = firebase.firestore();
 
+const LOGO_URL = "https://iili.io/oIW0Ilj.png";
+const FALLBACK_PROD_SVG = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+
 const BHM = {
   stores: JSON.parse(localStorage.getItem("bhm_stores") || "[]"),
   cart: JSON.parse(localStorage.getItem("bhm_cart") || "{}"),
@@ -23,8 +26,10 @@ const BHM = {
   cat: "All",
   q: "",
   slide: 0,
+  activeModalProdId: null,
 
   init() {
+    this.injectGlobalModals();
     this.updateAuthHeader();
     this.updateCartBadge();
     this.watchFirebaseAuth();
@@ -40,6 +45,122 @@ const BHM = {
     if (page === "login") this.initLogin();
   },
 
+  // --- GLOBAL MODALS (LOGO FULLSCREEN + PRODUCT DETAILS POPUP) ---
+  injectGlobalModals() {
+    if (document.getElementById("bhmGlobalModals")) return;
+    const style = document.createElement("style");
+    style.textContent = `
+      .bhm-ovl{position:fixed;inset:0;z-index:999;background:rgba(11,17,30,.82);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px}
+      .bhm-ovl.open{display:flex}
+      .bhm-xbtn{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(15,23,42,.85);color:#FFF;border:1.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10}
+      .bhm-xbtn:active{transform:scale(.94)}
+      .bhm-logo-box{position:relative;background:#131C2E;border:2px solid rgba(16,185,129,.45);border-radius:26px;padding:24px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+      .bhm-logo-box img{width:100%;max-height:290px;object-fit:contain;border-radius:16px;display:block;margin:0 auto}
+      .bhm-pmodal{position:relative;background:#FFF;border-radius:24px;max-width:410px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:bhmPop .18s ease-out}
+      @keyframes bhmPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+      .bhm-pm-img{width:100%;aspect-ratio:1/1;background:#F1F5F9;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+      .bhm-pm-img img{width:100%;height:100%;object-fit:cover;display:block}
+      .bhm-pm-body{padding:18px}
+      .bhm-pm-store{display:inline-block;font-size:11px;font-weight:800;color:#047857;background:#ECFDF5;padding:3px 9px;border-radius:6px;margin-bottom:6px}
+      .bhm-pm-title{font-size:18px;font-weight:800;color:#0F172A;line-height:1.3;margin-bottom:4px}
+      .bhm-pm-unit{font-size:13px;color:#64748B;margin-bottom:12px}
+      .bhm-pm-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+      .bhm-pm-bulk{font-size:11.5px;font-weight:800;color:#064E3B;background:#ECFDF5;border:1px solid rgba(4,120,87,.25);padding:4px 9px;border-radius:7px}
+      .bhm-pm-baz{font-size:11.5px;font-weight:800;color:#B45309;background:#FEF3C7;padding:4px 9px;border-radius:7px}
+      .bhm-pm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #E2E8F0}
+      .bhm-pm-price{font-size:20px;font-weight:800;color:#0F172A}
+      .pimg-sq{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;margin-bottom:9px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+      .pimg-sq img{width:100%;height:100%;object-fit:cover;display:block}
+    `;
+    document.head.appendChild(style);
+
+    const wrap = document.createElement("div");
+    wrap.id = "bhmGlobalModals";
+    wrap.innerHTML = `
+      <div class="bhm-ovl" id="logoLightbox" onclick="if(event.target===this)BHM.closeLogoModal()">
+        <div class="bhm-logo-box">
+          <button type="button" class="bhm-xbtn" onclick="BHM.closeLogoModal()" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <img src="${LOGO_URL}" alt="Baharagora Market"/>
+          <div style="color:#FFF;font-size:17px;font-weight:800;margin-top:12px">Baharagora Market</div>
+          <div style="color:#6EE7B7;font-size:12px;margin-top:3px">Baharagora's Own Hyperlocal Marketplace</div>
+        </div>
+      </div>
+
+      <div class="bhm-ovl" id="prodDetailModal" onclick="if(event.target===this)BHM.closeProductModal()">
+        <div class="bhm-pmodal" id="prodModalContent"></div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+  },
+
+  openLogoModal(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const m = document.getElementById("logoLightbox");
+    if (m) m.classList.add("open");
+  },
+
+  closeLogoModal() {
+    const m = document.getElementById("logoLightbox");
+    if (m) m.classList.remove("open");
+  },
+
+  openProductModal(prodId, e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const p = this.findProduct(prodId);
+    if (!p) return;
+    this.activeModalProdId = prodId;
+
+    const modal = document.getElementById("prodDetailModal");
+    const box = document.getElementById("prodModalContent");
+    if (!modal || !box) return;
+
+    const hasBulk = Number(p.bulkQty || 0) >= 2 && Number(p.bulkPrice || 0) > 0;
+
+    box.innerHTML = `
+      <button type="button" class="bhm-xbtn" onclick="BHM.closeProductModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="bhm-pm-img">
+        ${p.image
+          ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='${FALLBACK_PROD_SVG.replace(/'/g, "\\'")}'"/>`
+          : FALLBACK_PROD_SVG}
+      </div>
+      <div class="bhm-pm-body">
+        <a href="store.html?id=${p.storeId}" class="bhm-pm-store">${p.storeName} • ${p.storeTime || "25 mins"}</a>
+        <h3 class="bhm-pm-title">${p.name}</h3>
+        <div class="bhm-pm-unit">Pack Size / Unit: <strong>${p.unit}</strong></div>
+        <div class="bhm-pm-badges">
+          ${hasBulk ? `<span class="bhm-pm-bulk">Offer: Buy ${p.bulkQty}+ pcs @ Rs. ${p.bulkPrice}/pc</span>` : ""}
+          ${p.bazaar ? `<span class="bhm-pm-baz">Bazaar Rate</span>` : ""}
+          ${p.storeMinOrder > 0 ? `<span class="bhm-pm-baz">Store Min Order: Rs. ${p.storeMinOrder}</span>` : ""}
+        </div>
+        <div class="bhm-pm-foot">
+          <div>
+            <div style="font-size:11px;color:#64748B;font-weight:700">Price</div>
+            <div class="bhm-pm-price">Rs. ${p.price}</div>
+          </div>
+          <div id="modalQtySlot">${this.qtyButtonHTML(p.id)}</div>
+        </div>
+      </div>
+    `;
+    modal.classList.add("open");
+  },
+
+  closeProductModal() {
+    this.activeModalProdId = null;
+    const modal = document.getElementById("prodDetailModal");
+    if (modal) modal.classList.remove("open");
+  },
+
+  // --- GOOGLE LOGIN + AUTO SAVE CUSTOMER DATA TO FIRESTORE ---
   watchFirebaseAuth() {
     auth.onAuthStateChanged(async (fbUser) => {
       if (fbUser) {
@@ -132,6 +253,7 @@ const BHM = {
     }
   },
 
+  // --- LIVE STORES & PRODUCTS ---
   listenStoresLive() {
     db.collection("stores").onSnapshot((snap) => {
       this.stores = snap.docs
@@ -170,9 +292,7 @@ const BHM = {
           localStorage.setItem("bhm_orders", JSON.stringify(this.orders));
         }
         if (document.body.dataset.page === "orders") this.renderOrders();
-      }, (err) => {
-        console.error("Orders listen error:", err);
-      });
+      }, () => {});
   },
 
   getUnitPrice(product, qty) {
@@ -189,7 +309,7 @@ const BHM = {
     if (!t) return;
     t.textContent = msg;
     t.classList.add("s");
-    setTimeout(() => t.classList.remove("s"), 2500);
+    setTimeout(() => t.classList.remove("s"), 2300);
   },
 
   saveCart() {
@@ -229,6 +349,7 @@ const BHM = {
           ...p,
           storeName: s.name,
           storeId: s.id,
+          storeTime: s.time || "25 mins",
           storeMinOrder: Number(s.minOrder || 0)
         };
       }
@@ -253,16 +374,25 @@ const BHM = {
     if (page === "home") this.renderHome();
     if (page === "store") this.initStoreDetail();
     if (page === "cart") this.renderCart();
+    if (this.activeModalProdId) {
+      const slot = document.getElementById("modalQtySlot");
+      if (slot) slot.innerHTML = this.qtyButtonHTML(this.activeModalProdId);
+    }
   },
 
+  // --- 4x4 SQUARE PRODUCT CARD WITH CLICK-TO-OPEN DETAIL POPUP ---
   productCardHTML(p, showStoreName = false) {
     const hasBulk = Number(p.bulkQty || 0) >= 2 && Number(p.bulkPrice || 0) > 0;
     return `
       <div class="pcard">
         <div>
-          ${p.image ? `<div style="width:100%;height:110px;border-radius:10px;overflow:hidden;margin-bottom:8px;background:#F1F5F9"><img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.parentElement.style.display='none'"/></div>` : ""}
-          ${showStoreName ? `<div class="pstag">${p.sn}</div>` : ""}
-          <div class="pnm">${p.name}</div>
+          <div class="pimg-sq" onclick="BHM.openProductModal('${p.id}', event)">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='${FALLBACK_PROD_SVG.replace(/'/g, "\\'")}'"/>`
+              : FALLBACK_PROD_SVG}
+          </div>
+          ${showStoreName ? `<a href="store.html?id=${p.sid}" class="pstag" style="display:block">${p.sn}</a>` : ""}
+          <div class="pnm" onclick="BHM.openProductModal('${p.id}', event)" style="cursor:pointer">${p.name}</div>
           <div class="pun">${p.unit}</div>
         </div>
         <div class="pbot">
@@ -333,7 +463,7 @@ const BHM = {
       }));
       pSec.classList.toggle("v", m.length > 0);
       if (pCnt) pCnt.textContent = m.length + " items";
-      pGrid.innerHTML = m.map(p => `<a href="store.html?id=${p.sid}" style="display:block">${this.productCardHTML(p, true)}</a>`).join("");
+      pGrid.innerHTML = m.map(p => this.productCardHTML(p, true)).join("");
     } else if (pSec) {
       pSec.classList.remove("v");
     }
@@ -427,12 +557,17 @@ const BHM = {
         }
 
         rows += `<div class="row">
-          <div>
-            <div style="font-size:10.5px;font-weight:700;color:var(--em)">${p.storeName}</div>
-            <div style="font-size:13.5px;font-weight:700">${p.name}</div>
-            <div style="font-size:11.5px;color:var(--mut)">${p.unit} • Rs. ${unitRate} each ${isBulkApplied ? '<span style="color:#047857;font-weight:800">(Bulk Offer Applied)</span>' : ""}</div>
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div onclick="BHM.openProductModal('${id}', event)" style="width:46px;height:46px;border-radius:10px;overflow:hidden;background:#F1F5F9;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer">
+              ${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover"/>` : FALLBACK_PROD_SVG}
+            </div>
+            <div>
+              <div style="font-size:10.5px;font-weight:700;color:var(--em)">${p.storeName}</div>
+              <div style="font-size:13.5px;font-weight:700">${p.name}</div>
+              <div style="font-size:11.5px;color:var(--mut)">${p.unit} • Rs. ${unitRate} each ${isBulkApplied ? '<span style="color:#047857;font-weight:800">(Bulk Offer)</span>' : ""}</div>
+            </div>
           </div>
-          <div style="text-align:right">
+          <div style="text-align:right;flex-shrink:0">
             <div style="font-size:14px;font-weight:800;margin-bottom:5px">Rs. ${lineTotal}</div>
             ${this.qtyButtonHTML(id)}
           </div>
