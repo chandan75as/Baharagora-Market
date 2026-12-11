@@ -2,33 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
-<title>Login - Baharagora Market</title>
+<title>Login &amp; KYC - Baharagora Market</title>
 <style>
-:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0}
+:root{--obs:#0B111E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#132A24 0%,#0B111E 52%,#F8FAFC 52%);color:var(--txt);min-height:100vh;display:flex;flex-direction:column}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#132A24 0%,#0B111E 48%,#F8FAFC 48%);color:var(--txt);min-height:100vh;display:flex;flex-direction:column}
 a{text-decoration:none;color:inherit}
 .top{max-width:520px;width:100%;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;justify-content:space-between;color:var(--w)}
-.bk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#A7F3D0;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);padding:7px 13px;border-radius:10px}
-.badge{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#FDE68A;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.35);padding:5px 11px;border-radius:999px}
+.bk{font-size:12.5px;font-weight:700;color:#A7F3D0;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);padding:7px 13px;border-radius:10px}
+.live{font-size:11px;font-weight:800;color:#6EE7B7;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.4);padding:5px 11px;border-radius:999px}
 .wrap{flex:1;max-width:520px;width:100%;margin:0 auto;padding:18px 14px 32px;display:flex;flex-direction:column;justify-content:center}
-.hero{text-align:center;color:var(--w);padding:10px 8px 22px}
-.logoBox{width:122px;height:122px;margin:0 auto 14px;border-radius:28px;background:rgba(255,255,255,.07);border:2px solid rgba(16,185,129,.5);box-shadow:0 16px 36px rgba(0,0,0,.35);padding:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.logoBox img{width:100%;height:100%;object-fit:contain;display:block}
-.htitle{font-size:24px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
-.hsub{font-size:13.5px;color:#CBD5E1;line-height:1.5;max-width:420px;margin:0 auto}
+.hero{text-align:center;color:var(--w);padding:8px 8px 20px}
+.lbox{width:116px;height:116px;margin:0 auto 12px;border-radius:26px;background:rgba(255,255,255,.07);border:2px solid rgba(16,185,129,.5);padding:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lbox img{width:100%;height:100%;object-fit:contain}
 .card{background:var(--w);border-radius:24px;border:1px solid var(--bd);box-shadow:0 18px 42px rgba(11,17,30,.12);padding:22px 18px}
-.secTag{font-size:11px;font-weight:800;color:var(--em);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;display:block}
-.ctitle{font-size:17px;font-weight:800;color:var(--txt);margin-bottom:6px}
-.cdesc{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:16px}
-.fgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}
-@media(min-width:460px){.fgrid{grid-template-columns:1fr 1fr}}
-.fitem{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:11px 12px;display:flex;align-items:flex-start;gap:10px}
-.fico{width:34px;height:34px;border-radius:10px;background:var(--emt);color:var(--em);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ftt{font-size:12.5px;font-weight:800;color:var(--txt);margin-bottom:2px}
-.fds{font-size:11.5px;color:var(--mut);line-height:1.35}
-.gbtn{width:100%;background:var(--obs);color:var(--w);border:1.5px solid var(--obs);padding:14px 16px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 10px 24px rgba(11,17,30,.2)}
-.gico{width:24px;height:24px;background:var(--w);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 18px}
+.fitem{background:var(--bg);border:1px solid var(--bd);border-radius:13px;padding:10px}
+.ftt{font-size:12px;font-weight:800;margin-bottom:2px}.fds{font-size:11px;color:var(--mut)}
+.gbtn{width:100%;background:var(--obs);color:var(--w);border:none;padding:14px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.gico{width:24px;height:24px;background:var(--w);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.finp{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--bd);font-size:14px;background:var(--bg);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{background:var(--bg);border:1px solid var(--bd);font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;cursor:pointer}
+.pbtn{width:100%;background:var(--em);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14.5px;font-weight:800;cursor:pointer}
 .st{text-align:center;font-size:12px;font-weight:700;color:var(--em);margin-top:10px;min-height:18px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300}
 .toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -36,59 +33,51 @@ a{text-decoration:none;color:inherit}
 </head>
 <body data-page="login">
   <div class="top">
-    <a class="bk" href="index.html">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      <span>Home</span>
-    </a>
-    <span class="badge">Baharagora's Own App</span>
+    <a class="bk" href="index.html">Home</a>
+    <span class="live">BG Market is now online live</span>
   </div>
 
   <main class="wrap">
     <div class="hero">
-      <div class="logoBox" onclick="BHM.openLogoModal(event)">
-        <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo"/>
-      </div>
-      <h1 class="htitle">Baharagora Market</h1>
-      <p class="hsub">Baharagora ka pehla apna hyperlocal online market — jahan poore Baharagora ki saari bharosemand dukaanen ab ek hi jagah aa rahi hain.</p>
+      <div class="lbox" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
+      <h1 style="font-size:24px;font-weight:800">Baharagora Market</h1>
+      <p style="font-size:12.5px;color:#6EE7B7;font-weight:700;margin-top:3px">BG Market is now online live</p>
     </div>
 
-    <div class="card">
-      <span class="secTag">Why Baharagora Market</span>
-      <h2 class="ctitle">Poore Baharagora Ka Bazaar Ab Aapke Phone Mein</h2>
-      <p class="cdesc">Apne mohalle aur main road ki pasandeeda dukaanon se seedha ghar baithe order karein.</p>
-
+    <!-- STEP 1: GOOGLE SIGN IN -->
+    <div class="card" id="stepGoogle">
+      <h2 style="font-size:17px;font-weight:800;margin-bottom:4px">Poore Baharagora Ka Apna Online Market</h2>
+      <p style="font-size:12.5px;color:var(--mut)">Ghar baithe Baharagora ki bharosemand dukaanon se ration, bakery, paani aur zaroori saman mangwayein.</p>
       <div class="fgrid">
-        <div class="fitem">
-          <div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-          <div><div class="ftt">25 Mins Fast Delivery</div><div class="fds">Baharagora ke har area mein tez doorstep delivery.</div></div>
-        </div>
-        <div class="fitem">
-          <div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
-          <div><div class="ftt">Local Bazaar Rates</div><div class="fds">Asli dukaan ke daam par ration, bakery, paani aur dawaiyan.</div></div>
-        </div>
-        <div class="fitem">
-          <div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-          <div><div class="ftt">All Local Shops Together</div><div class="fds">General store, sweets, electronics aur daily essentials ek app par.</div></div>
-        </div>
-        <div class="fitem">
-          <div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-          <div><div class="ftt">Flat Rs. 20 Delivery &amp; COD</div><div class="fds">Sirf Rs. 20 delivery charge, Cash on Delivery aur UPI suvidha.</div></div>
-        </div>
+        <div class="fitem"><div class="ftt">25 Mins Delivery</div><div class="fds">Baharagora ke har area mein fast delivery.</div></div>
+        <div class="fitem"><div class="ftt">Local Bazaar Rate</div><div class="fds">Dukaan ke asli daam par saman.</div></div>
+        <div class="fitem"><div class="ftt">All Local Shops</div><div class="fds">Saari dukaanen ek hi app mein.</div></div>
+        <div class="fitem"><div class="ftt">Flat Rs. 20 Delivery</div><div class="fds">COD aur UPI dono suvidha.</div></div>
       </div>
-
-      <button type="button" class="gbtn" id="googleLoginBtn">
-        <span class="gico">
-          <svg width="16" height="16" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l4.01-3.14z"/>
-            <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/>
-          </svg>
-        </span>
+      <button type="button" class="gbtn" onclick="startGoogleLogin()">
+        <span class="gico"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/></svg></span>
         <span>Continue with Google</span>
       </button>
-
       <div class="st" id="loginStatus"></div>
+    </div>
+
+    <!-- STEP 2: FIRST-TIME CUSTOMER KYC / DETAILS FORM -->
+    <div class="card" id="stepKyc" style="display:none">
+      <span style="display:inline-block;font-size:11px;font-weight:800;color:var(--em);background:var(--emt);padding:3px 9px;border-radius:6px;margin-bottom:6px">Customer Verification (One-Time)</span>
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:4px">Apni Delivery Details Bharein</h2>
+      <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px">Yeh jaankari sirf ek baar bharni hai taaki aapka order sahi pate par pahunch sake.</p>
+      <form onsubmit="saveKycDetails(event)">
+        <div class="fg"><label class="fl">Full Name</label><input id="kName" class="finp" required/></div>
+        <div class="fg"><label class="fl">Mobile Number (10 Digits)</label><input id="kPhone" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" placeholder="10 digit mobile number" required/></div>
+        <div class="fg"><label class="fl">Delivery Address in Baharagora</label><input id="kAddr" class="finp" placeholder="House / Landmark / Area" required/></div>
+        <div class="chips">
+          <button type="button" class="chip" onclick="kAddr.value='Patpur, Baharagora'">Patpur</button>
+          <button type="button" class="chip" onclick="kAddr.value='Main Road, Baharagora'">Main Road</button>
+          <button type="button" class="chip" onclick="kAddr.value='Hospital Chowk, Baharagora'">Hospital Chowk</button>
+          <button type="button" class="chip" onclick="kAddr.value='Station Road, Baharagora'">Station Road</button>
+        </div>
+        <button type="submit" class="pbtn" id="kycBtn">Save &amp; Start Shopping</button>
+      </form>
     </div>
   </main>
 
@@ -97,6 +86,63 @@ a{text-decoration:none;color:inherit}
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=5"></script>
+  <script>
+    const nextUrl = new URLSearchParams(location.search).get("next") || "index.html";
+
+    async function startGoogleLogin() {
+      loginStatus.textContent = "Connecting to Google...";
+      try {
+        await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      } catch (e) {
+        loginStatus.textContent = e.message || "Login cancelled";
+      }
+    }
+
+    // Called automatically by main.js when Google Auth finishes
+    window.onAuthReady = function(u) {
+      if (!u) return;
+      if (u.kycDone) {
+        // Purana user -> seedha website par bhejo
+        location.href = nextUrl;
+      } else {
+        // Naya user -> KYC details form dikhao
+        stepGoogle.style.display = "none";
+        stepKyc.style.display = "block";
+        kName.value = u.name || "";
+        kPhone.value = u.phone || "";
+        kAddr.value = (u.address && u.address !== "Baharagora") ? u.address : "";
+      }
+    };
+
+    async function saveKycDetails(e) {
+      e.preventDefault();
+      const fbUser = auth.currentUser;
+      if (!fbUser) return;
+      kycBtn.disabled = true;
+      kycBtn.textContent = "Saving...";
+
+      const updatedUser = {
+        uid: fbUser.uid,
+        name: kName.value.trim(),
+        email: String(fbUser.email || ""),
+        photo: String(fbUser.photoURL || ""),
+        phone: kPhone.value.trim(),
+        address: kAddr.value.trim(),
+        kycDone: true,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        await db.collection("users").doc(fbUser.uid).set(updatedUser, { merge: true });
+        localStorage.setItem("bhm_user", JSON.stringify({ ...updatedUser, updatedAt: null }));
+        location.href = nextUrl;
+      } catch (err) {
+        kycBtn.disabled = false;
+        kycBtn.textContent = "Save & Start Shopping";
+        alert("Error: " + err.message);
+      }
+    }
+  </script>
 </body>
 </html>
