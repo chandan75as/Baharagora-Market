@@ -85,6 +85,21 @@ a{text-decoration:none;color:inherit}
 <script>
   let storeQ = "";
 
+  function esc(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  function cleanBrokenCards(container) {
+    if (!container) return;
+    container.querySelectorAll(".pcard").forEach(card => {
+      card.childNodes.forEach(node => {
+        if (node.nodeType === 3 && node.textContent.includes("/>")) {
+          node.textContent = "";
+        }
+      });
+    });
+  }
+
   sqInp.oninput = e => {
     storeQ = e.target.value;
     sClrBtn.classList.toggle("v", storeQ.length > 0);
@@ -108,8 +123,14 @@ a{text-decoration:none;color:inherit}
 
     const minOrd = Number(store.minOrder || 0);
     heroBox.innerHTML = `<div class="hero">
-      <div><h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${store.name}</h2><p style="font-size:12.5px;color:rgba(255,255,255,.85)">${store.area || "Baharagora"} • ${store.time || "25 mins"}${minOrd > 0 ? ` • Min Order: Rs. ${minOrd}` : ""}</p></div>
-      <div class="bart" style="background:${store.bg}">${store.logo ? `<img src="${store.logo}" alt="${store.name}"/>` : (store.svg || "")}</div>
+      <div>
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${esc(store.name)}</h2>
+        <p style="font-size:12.5px;color:rgba(255,255,255,.85)">${esc(store.area || "Baharagora")} • ${esc(store.time || "25 mins")}${minOrd > 0 ? ` • Min Order: Rs. ${minOrd}` : ""}</p>
+      </div>
+      <div class="bart" style="background:${esc(store.bg || "#064E3B")}">
+        ${store.logo ? `<img src="${esc(store.logo)}" alt="${esc(store.name)}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>` : ""}
+        <div style="display:${store.logo ? "none" : "flex"};width:100%;height:100%;align-items:center;justify-content:center">${store.svg || ""}</div>
+      </div>
     </div>`;
 
     const allProds = store.products || [];
@@ -127,9 +148,10 @@ a{text-decoration:none;color:inherit}
     if (!allProds.length) {
       pWrap.innerHTML = '<div class="emp">No products listed yet</div>';
     } else if (!filteredProds.length) {
-      pWrap.innerHTML = `<div class="emp">No products matching "${storeQ.replace(/</g, "&lt;")}" in ${store.name}</div>`;
+      pWrap.innerHTML = `<div class="emp">No products matching "${esc(storeQ)}" in ${esc(store.name)}</div>`;
     } else {
       pWrap.innerHTML = `<div class="pgrid">${filteredProds.map(p => BHM.cardHTML(p, false)).join("")}</div>`;
+      cleanBrokenCards(pWrap);
     }
   };
 </script>
