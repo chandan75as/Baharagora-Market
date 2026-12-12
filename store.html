@@ -85,19 +85,26 @@ a{text-decoration:none;color:inherit}
 <script>
   let storeQ = "";
 
-  function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  // Clean broken onerror attributes from BHM.cardHTML so zero symbols show beside product images
+  function safeCardHTML(p, showStore) {
+    if (!window.BHM || typeof BHM.cardHTML !== "function") return "";
+    const raw = BHM.cardHTML(p, showStore);
+    return raw.replace(/onerror="this\.outerHTML='[\s\S]*?'"/g, 'onerror="this.style.display=\'none\'"');
   }
 
-  function cleanBrokenCards(container) {
-    if (!container) return;
-    container.querySelectorAll(".pcard").forEach(card => {
-      card.childNodes.forEach(node => {
-        if (node.nodeType === 3 && node.textContent.includes("/>")) {
-          node.textContent = "";
-        }
-      });
-    });
+  // Load cached stores & products immediately (0ms instant load)
+  try {
+    const cachedStores = localStorage.getItem("bhm_stores_cache");
+    if (cachedStores && window.BHM && (!Array.isArray(BHM.stores) || !BHM.stores.length)) {
+      const parsed = JSON.parse(cachedStores);
+      if (Array.isArray(parsed) && parsed.length) {
+        BHM.stores = parsed;
+      }
+    }
+  } catch (e) {}
+
+  function esc(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
   sqInp.oninput = e => {
@@ -115,6 +122,11 @@ a{text-decoration:none;color:inherit}
   };
 
   window.onPageRender = function() {
+    // Save latest stores & products to local database for instant loading next time
+    if (window.BHM && Array.isArray(BHM.stores) && BHM.stores.length > 0) {
+      try { localStorage.setItem("bhm_stores_cache", JSON.stringify(BHM.stores)); } catch (e) {}
+    }
+
     const sid = new URLSearchParams(location.search).get("id");
     const store = BHM.stores.find(s => s.id === sid) || BHM.stores[0];
     if (!store) return;
@@ -150,10 +162,14 @@ a{text-decoration:none;color:inherit}
     } else if (!filteredProds.length) {
       pWrap.innerHTML = `<div class="emp">No products matching "${esc(storeQ)}" in ${esc(store.name)}</div>`;
     } else {
-      pWrap.innerHTML = `<div class="pgrid">${filteredProds.map(p => BHM.cardHTML(p, false)).join("")}</div>`;
-      cleanBrokenCards(pWrap);
+      pWrap.innerHTML = `<div class="pgrid">${filteredProds.map(p => safeCardHTML(p, false)).join("")}</div>`;
     }
   };
+
+  // Render immediately from localStorage cache before Firebase finishes
+  if (window.BHM && Array.isArray(BHM.stores) && BHM.stores.length > 0) {
+    window.onPageRender();
+  }
 </script>
 </body>
 </html>
