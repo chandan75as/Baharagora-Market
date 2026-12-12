@@ -28,22 +28,31 @@ a{text-decoration:none;color:inherit}
 .clr{background:#E2E8F0;border:none;color:#475569;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer}.clr.v{display:flex}
 .ct{max-width:1200px;margin:0 auto;padding:14px 12px 24px}
 @media(min-width:768px){.ct{padding:22px 24px 36px}}
-.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:16px;background:var(--obs)}
-.btr{display:flex;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.bsl{min-width:100%;padding:20px 18px;color:var(--w);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#064E3B,#047857 55%,#0B111E)}
+
+/* 16:9 RATIO BANNER CAROUSEL */
+.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:16px;background:var(--obs);aspect-ratio:16/9;max-height:380px;width:100%}
+.btr{display:flex;height:100%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bsl{min-width:100%;height:100%;position:relative;color:var(--w);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;background:linear-gradient(135deg,#064E3B,#047857 55%,#0B111E);overflow:hidden}
 .bsl.b2{background:linear-gradient(135deg,#0B111E,#1E293B 60%,#065F46)}
-@media(min-width:768px){.bsl{padding:30px 40px}}
-.btag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.14);margin-bottom:8px}
-.btt{font-size:17px;font-weight:800;margin-bottom:5px}@media(min-width:768px){.btt{font-size:25px}}
-.bdsc{font-size:12px;color:rgba(255,255,255,.86);margin-bottom:12px}
-.bbtn{display:inline-flex;background:var(--w);color:var(--obs);font-size:12px;font-weight:800;padding:8px 14px;border-radius:9px}
-.bart{width:68px;height:68px;border-radius:18px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dots{position:absolute;bottom:10px;right:16px;display:flex;gap:5px}
-.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.35);border:none;cursor:pointer}.dot.a{width:18px;background:var(--w)}
+.bsl.img-slide{padding:0;display:block}
+.bsl.img-slide img.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bsl-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,30,.05) 35%,rgba(11,17,30,.82) 100%);padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+@media(min-width:768px){.bsl{padding:30px 40px}.bsl-ov{padding:26px 36px}}
+.btag{display:inline-block;width:fit-content;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);margin-bottom:6px}
+.btt{font-size:17px;font-weight:800;margin-bottom:4px;line-height:1.2}@media(min-width:768px){.btt{font-size:25px}}
+.bdsc{font-size:12px;color:rgba(255,255,255,.9);margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bbtn{display:inline-flex;width:fit-content;background:var(--w);color:var(--obs);font-size:11.5px;font-weight:800;padding:7px 13px;border-radius:9px}
+.bart{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dots{position:absolute;bottom:10px;right:14px;display:flex;gap:5px;z-index:10}
+.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45);border:none;cursor:pointer}.dot.a{width:18px;background:var(--w)}
+
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 .pill{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--w);border:1px solid var(--bd);font-size:12.5px;font-weight:600;cursor:pointer}.pill.a{background:var(--obs);color:var(--w);border-color:var(--obs)}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.stt{font-size:16px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
+.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.stt{font-size:16px;font-weight:800}
+.shd-right{display:flex;align-items:center;gap:8px}
+.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
+.vall-link{font-size:12px;font-weight:700;color:var(--obs);text-decoration:underline}
 .sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}@media(min-width:640px){.sg4{gap:14px}}
 .stile{background:var(--w);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
 .spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}@media(min-width:768px){.spic{aspect-ratio:16/10}}
@@ -103,7 +112,7 @@ a{text-decoration:none;color:inherit}
         <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
       </div>
     </div>
-    <div class="dots"><button class="dot a" onclick="goSl(0)"></button><button class="dot" onclick="goSl(1)"></button></div>
+    <div class="dots" id="bDots"><button class="dot a" onclick="goSl(0)"></button><button class="dot" onclick="goSl(1)"></button></div>
   </div>
 
   <div class="cats" id="catBar">
@@ -118,7 +127,13 @@ a{text-decoration:none;color:inherit}
 
   <div class="psec" id="pSec"><div class="shd"><h2 class="stt">Matching Products</h2><span class="scnt" id="pCnt">0</span></div><div class="pgrid" id="pGrid"></div></div>
 
-  <div class="shd"><h2 class="stt">Stores in Baharagora</h2><span class="scnt" id="sCnt">0</span></div>
+  <div class="shd">
+    <h2 class="stt" id="sSecTitle">Popular Stores in Baharagora</h2>
+    <div class="shd-right">
+      <span class="scnt" id="sCnt">0</span>
+      <a href="stores.html" class="vall-link">All Stores</a>
+    </div>
+  </div>
   <div class="sg4" id="sGrid"></div>
   <div class="emp" id="empBox"><strong>No stores or products found</strong></div>
 </main>
@@ -138,13 +153,87 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="main.js?v=5"></script>
 <script>
-  let cat = "All", q = "", sl = 0;
+  let cat = "All", q = "", sl = 0, slideCount = 2;
+  let adminHomeCfg = { banners: [], popularStoreIds: [] };
+
+  try {
+    const cachedHome = localStorage.getItem("bhm_home_cfg");
+    if (cachedHome) adminHomeCfg = JSON.parse(cachedHome);
+  } catch (e) {}
+
+  function escHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
   function goSl(i) {
-    sl = (i + 2) % 2;
+    if (slideCount <= 0) return;
+    sl = (i + slideCount) % slideCount;
     bTrk.style.transform = `translateX(-${sl * 100}%)`;
     document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("a", idx === sl));
   }
-  setInterval(() => goSl(sl + 1), 3000);
+  setInterval(() => goSl(sl + 1), 3500);
+
+  function renderBanners() {
+    const list = Array.isArray(adminHomeCfg.banners) ? adminHomeCfg.banners : [];
+    if (!list.length) {
+      slideCount = 2;
+      bTrk.innerHTML = `
+        <div class="bsl">
+          <div><span class="btag">Baharagora Express</span><h2 class="btt">Flat Rs. 20 Doorstep Delivery</h2><p class="bdsc">Fast doorstep delivery across Baharagora.</p><a class="bbtn" href="stores.html">Explore Stores</a></div>
+          <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.9"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        </div>
+        <div class="bsl b2">
+          <div><span class="btag">Bazaar Rate</span><h2 class="btt">Local Baharagora Stores</h2><p class="bdsc">Order daily essentials directly from nearby partner shops.</p><a class="bbtn" href="stores.html">View All</a></div>
+          <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
+        </div>
+      `;
+      bDots.innerHTML = `<button class="dot a" onclick="goSl(0)"></button><button class="dot" onclick="goSl(1)"></button>`;
+      sl = 0;
+      bTrk.style.transform = "translateX(0%)";
+      return;
+    }
+
+    slideCount = list.length;
+    bTrk.innerHTML = list.map(b => {
+      const hasText = b.tag || b.title || b.sub;
+      return `
+        <a class="bsl img-slide" href="${escHtml(b.link || "stores.html")}">
+          <img class="bg-img" src="${escHtml(b.image)}" alt="${escHtml(b.title || "Baharagora Market Offer")}"/>
+          ${hasText ? `
+            <div class="bsl-ov">
+              ${b.tag ? `<span class="btag">${escHtml(b.tag)}</span>` : ""}
+              ${b.title ? `<h2 class="btt">${escHtml(b.title)}</h2>` : ""}
+              ${b.sub ? `<p class="bdsc">${escHtml(b.sub)}</p>` : ""}
+            </div>
+          ` : ""}
+        </a>
+      `;
+    }).join("");
+
+    bDots.innerHTML = list.length > 1
+      ? list.map((_, idx) => `<button class="dot ${idx === 0 ? "a" : ""}" onclick="goSl(${idx})"></button>`).join("")
+      : "";
+    sl = 0;
+    bTrk.style.transform = "translateX(0%)";
+  }
+
+  renderBanners();
+
+  // Sync live banner & popular stores config from Firestore
+  if (typeof firebase !== "undefined" && firebase.firestore) {
+    firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc => {
+      if (doc.exists) {
+        const d = doc.data();
+        adminHomeCfg = {
+          banners: Array.isArray(d.banners) ? d.banners : [],
+          popularStoreIds: Array.isArray(d.popularStoreIds) ? d.popularStoreIds : []
+        };
+        try { localStorage.setItem("bhm_home_cfg", JSON.stringify(adminHomeCfg)); } catch (e) {}
+        renderBanners();
+        if (typeof window.onPageRender === "function") window.onPageRender();
+      }
+    });
+  }
 
   qInp.oninput = e => { q = e.target.value; clrBtn.classList.toggle("v", q.length > 0); window.onPageRender(); };
   clrBtn.onclick = () => { q = ""; qInp.value = ""; clrBtn.classList.remove("v"); window.onPageRender(); };
@@ -158,18 +247,35 @@ a{text-decoration:none;color:inherit}
   };
 
   window.onPageRender = function() {
+    const activeStores = (BHM.stores || []).filter(s => !s.isSuspended);
     const ql = q.trim().toLowerCase();
+
     if (ql) {
       const m = [];
-      BHM.stores.forEach(s => (s.products || []).forEach(p => {
+      activeStores.forEach(s => (s.products || []).forEach(p => {
         if (p.name.toLowerCase().includes(ql) || s.name.toLowerCase().includes(ql)) m.push({ ...p, sn: s.name, sid: s.id });
       }));
       pSec.classList.toggle("v", m.length > 0);
       pCnt.textContent = m.length + " items";
       pGrid.innerHTML = m.map(p => BHM.cardHTML(p, true)).join("");
-    } else pSec.classList.remove("v");
+    } else {
+      pSec.classList.remove("v");
+    }
 
-    const fl = BHM.stores.filter(s => (cat === "All" || s.category === cat) && (!ql || s.name.toLowerCase().includes(ql) || (s.products || []).some(p => p.name.toLowerCase().includes(ql))));
+    const popIds = Array.isArray(adminHomeCfg.popularStoreIds) ? adminHomeCfg.popularStoreIds : [];
+    let fl = [];
+
+    if (cat === "All" && !ql && popIds.length > 0) {
+      sSecTitle.textContent = "Popular Stores in Baharagora";
+      fl = popIds.map(id => activeStores.find(s => (s.id === id || s.uid === id))).filter(Boolean);
+    } else {
+      sSecTitle.textContent = cat === "All" && !ql ? "Popular Stores in Baharagora" : `${cat === "All" ? "Matching" : cat} Stores in Baharagora`;
+      fl = activeStores.filter(s =>
+        (cat === "All" || s.category === cat) &&
+        (!ql || s.name.toLowerCase().includes(ql) || (s.products || []).some(p => p.name.toLowerCase().includes(ql)))
+      );
+    }
+
     sCnt.textContent = fl.length + " Stores";
     empBox.classList.toggle("v", fl.length === 0);
     sGrid.innerHTML = fl.map(s => `<a class="stile" href="store.html?id=${s.id}">
