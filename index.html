@@ -17,8 +17,10 @@ a{text-decoration:none;color:inherit}
 .logo img,.nhi img{width:100%;height:100%;object-fit:contain;display:block}
 .bt{font-size:18.5px;font-weight:800;letter-spacing:-.3px}
 .bsub{font-size:11px;font-weight:700;color:#6EE7B7;margin-top:1px}
-.abtn{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.4);color:#6EE7B7;font-size:12px;font-weight:700;padding:8px 13px;border-radius:10px;white-space:nowrap}
-.abtn.in{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--w)}
+.abtn{display:inline-flex;align-items:center;gap:7px;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.4);color:#6EE7B7;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;max-width:190px}
+.abtn.in{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:var(--w);padding:5px 11px 5px 6px}
+.uavt{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--eml);flex-shrink:0;background:var(--obs2);display:block}
+.utxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:860px){.mo{display:none}}
 .do{display:none}@media(min-width:860px){.do{display:flex}}
 .sb{display:flex;align-items:center;background:var(--w);border-radius:13px;padding:0 13px;height:44px;width:100%;border:2px solid transparent}
@@ -78,6 +80,31 @@ a{text-decoration:none;color:inherit}
 .nhi{width:24px;height:24px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* FREE FIRE STYLE ANNOUNCEMENT POPUP MODAL */
+.ff-ov{position:fixed;inset:0;background:rgba(11,17,30,.82);backdrop-filter:blur(4px);z-index:450;display:none;align-items:center;justify-content:center;padding:18px}
+.ff-ov.open{display:flex}
+.ff-box{position:relative;width:100%;max-width:400px;background:var(--w);border-radius:20px;overflow:visible;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1.5px solid rgba(16,185,129,.45);animation:popIn .24s cubic-bezier(.22,1,.36,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.ff-close{position:absolute;top:-14px;right:-10px;width:36px;height:36px;border-radius:50%;background:var(--obs);color:var(--w);border:2.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.ff-inner{border-radius:19px;overflow:hidden;background:var(--w)}
+.ff-banner{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--obs),var(--emd));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ff-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.ff-hero-art{padding:20px;text-align:center;color:var(--w)}
+.ff-hero-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;background:rgba(16,185,129,.22);border:1px solid rgba(16,185,129,.5);color:#6EE7B7;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.ff-hero-big{font-size:19px;font-weight:800;line-height:1.25}
+.ff-body{padding:16px 18px 14px}
+.ff-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--em);background:var(--emt);padding:3px 9px;border-radius:6px;margin-bottom:6px}
+.ff-title{font-size:17px;font-weight:800;color:var(--txt);line-height:1.3;margin-bottom:7px}
+.ff-desc{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:14px;word-break:break-word}
+.ff-desc a{color:var(--em);font-weight:700;text-decoration:underline}
+.ff-btns{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.ff-cta{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 14px;border-radius:11px;font-size:13px;font-weight:800;text-align:center;background:var(--em);color:var(--w)}
+.ff-cta.sec{background:var(--obs);color:var(--w)}
+.ff-foot{padding:10px 18px 13px;background:var(--bg);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ff-chk-lbl{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--txt);cursor:pointer;user-select:none}
+.ff-chk-lbl input{width:17px;height:17px;accent-color:var(--em);cursor:pointer}
+.ff-step{font-size:11px;font-weight:700;color:var(--mut)}
 </style>
 </head>
 <body data-page="home">
@@ -90,14 +117,14 @@ a{text-decoration:none;color:inherit}
         <div class="bsub">BG Market is now online live</div>
       </a>
     </div>
-    <a class="abtn mo" id="mAuth" href="login.html"><span id="mAuthTxt">Login</span></a>
+    <a class="abtn mo" id="mAuth" href="login.html"><span class="utxt" id="mAuthTxt">Login</span></a>
   </div>
   <div class="sb">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/>
     <button class="clr" id="clrBtn">X</button>
   </div>
-  <div class="do"><a class="abtn" id="dAuth" href="login.html"><span id="dAuthTxt">Login to Purchase</span></a></div>
+  <div class="do"><a class="abtn" id="dAuth" href="login.html"><span class="utxt" id="dAuthTxt">Login to Purchase</span></a></div>
 </div></header>
 
 <main class="ct">
@@ -138,6 +165,31 @@ a{text-decoration:none;color:inherit}
   <div class="emp" id="empBox"><strong>No stores or products found</strong></div>
 </main>
 
+<!-- FREE FIRE STYLE MULTI-POPUP MODAL -->
+<div class="ff-ov" id="ffPopupModal">
+  <div class="ff-box">
+    <button type="button" class="ff-close" onclick="closeCurrentPopup()" aria-label="Close">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="ff-inner">
+      <div class="ff-banner" id="ffPopBanner"></div>
+      <div class="ff-body">
+        <span class="ff-tag" id="ffPopTag">BAHARAGORA MARKET UPDATE</span>
+        <h3 class="ff-title" id="ffPopTitle">Partner &amp; Delivery Registration</h3>
+        <p class="ff-desc" id="ffPopDesc"></p>
+        <div class="ff-btns" id="ffPopBtns"></div>
+      </div>
+      <div class="ff-foot">
+        <label class="ff-chk-lbl">
+          <input type="checkbox" id="ffDontShowChk" />
+          <span>Don't show for today</span>
+        </label>
+        <span class="ff-step" id="ffPopCounter">1 / 1</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <nav class="bnav"><div class="bni">
@@ -154,7 +206,22 @@ a{text-decoration:none;color:inherit}
 <script src="main.js?v=5"></script>
 <script>
   let cat = "All", q = "", sl = 0, slideCount = 2;
-  let adminHomeCfg = { banners: [], popularStoreIds: [] };
+  let adminHomeCfg = { banners: [], popularStoreIds: [], popups: null };
+
+  const DEFAULT_POPUPS = [
+    {
+      id: "DEFAULT_RECRUIT_2026",
+      active: true,
+      image: "",
+      tag: "BAHARAGORA MARKET PARTNER PORTAL",
+      title: "Register Your Store or Join Delivery Team",
+      body: "To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",
+      btn1Text: "Register Store (baharagora-online-stores.onrender.com)",
+      btn1Url: "https://baharagora-online-stores.onrender.com",
+      btn2Text: "Delivery Job (baharagora-delivery-patner.onrender.com)",
+      btn2Url: "https://baharagora-delivery-patner.onrender.com"
+    }
+  ];
 
   try {
     const cachedHome = localStorage.getItem("bhm_home_cfg");
@@ -165,13 +232,48 @@ a{text-decoration:none;color:inherit}
     return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
+  function linkifyText(text) {
+    const safe = escHtml(text);
+    return safe.replace(/(https?:\/\/[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+\.onrender\.com[^\s<]*)/gi, (match) => {
+      const href = match.startsWith("http") ? match : "https://" + match;
+      return `<a href="${href}" target="_blank" rel="noopener">${match}</a>`;
+    });
+  }
+
+  /* 1. SHOW GOOGLE USER PHOTO IN TOP-RIGHT HEADER */
+  function applyHeaderAvatar(user) {
+    const photo = (user && user.photoURL) || (window.BHM && BHM.user && BHM.user.photo) || "";
+    const isLoggedIn = Boolean(user || (window.BHM && BHM.user && BHM.user.uid));
+    [document.getElementById("mAuth"), document.getElementById("dAuth")].forEach(el => {
+      if (!el) return;
+      const oldImg = el.querySelector(".uavt");
+      if (oldImg) oldImg.remove();
+      if (isLoggedIn && photo) {
+        el.classList.add("in");
+        const img = document.createElement("img");
+        img.className = "uavt";
+        img.src = photo;
+        img.alt = "User";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = function() { this.remove(); };
+        el.insertBefore(img, el.firstChild);
+      }
+    });
+  }
+
+  if (typeof firebase !== "undefined" && firebase.auth) {
+    firebase.auth().onAuthStateChanged(user => applyHeaderAvatar(user));
+  }
+  setTimeout(() => applyHeaderAvatar(null), 150);
+
+  /* 2. 4-SECOND BANNER CAROUSEL */
   function goSl(i) {
     if (slideCount <= 0) return;
     sl = (i + slideCount) % slideCount;
     bTrk.style.transform = `translateX(-${sl * 100}%)`;
     document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("a", idx === sl));
   }
-  setInterval(() => goSl(sl + 1), 3500);
+  setInterval(() => goSl(sl + 1), 4000);
 
   function renderBanners() {
     const list = Array.isArray(adminHomeCfg.banners) ? adminHomeCfg.banners : [];
@@ -217,19 +319,124 @@ a{text-decoration:none;color:inherit}
     bTrk.style.transform = "translateX(0%)";
   }
 
-  renderBanners();
+  /* 3. FREE FIRE STYLE MULTI-POPUP QUEUE */
+  let popupQueue = [];
+  let popupIndex = 0;
+  let popupSessionStarted = false;
 
-  // Sync live banner & popular stores config from Firestore
+  function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function getHiddenPopupsMap() {
+    try {
+      return JSON.parse(localStorage.getItem("bhm_hidden_popups") || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function setPopupHiddenToday(popId) {
+    try {
+      const map = getHiddenPopupsMap();
+      map[popId] = getTodayKey();
+      localStorage.setItem("bhm_hidden_popups", JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function initPopupQueue(forceCheckNew) {
+    const rawList = Array.isArray(adminHomeCfg.popups) ? adminHomeCfg.popups : DEFAULT_POPUPS;
+    const today = getTodayKey();
+    const hiddenMap = getHiddenPopupsMap();
+
+    const eligible = rawList.filter(p => p && p.active !== false && hiddenMap[p.id] !== today);
+
+    if (!popupSessionStarted) {
+      popupSessionStarted = true;
+      popupQueue = eligible;
+      popupIndex = 0;
+      if (popupQueue.length > 0) renderCurrentPopup();
+    } else if (forceCheckNew) {
+      // If admin pushed a brand new popup while user is on page, show it if modal is closed
+      const modalOpen = document.getElementById("ffPopupModal").classList.contains("open");
+      if (!modalOpen && eligible.length > 0 && popupQueue.length === 0) {
+        popupQueue = eligible;
+        popupIndex = 0;
+        renderCurrentPopup();
+      }
+    }
+  }
+
+  function renderCurrentPopup() {
+    const modal = document.getElementById("ffPopupModal");
+    if (popupIndex >= popupQueue.length) {
+      modal.classList.remove("open");
+      return;
+    }
+
+    const p = popupQueue[popupIndex];
+    const bannerEl = document.getElementById("ffPopBanner");
+    if (p.image) {
+      bannerEl.innerHTML = `<img src="${escHtml(p.image)}" alt="Update Banner" onerror="this.parentNode.innerHTML='<div class=ff-hero-art><div class=ff-hero-badge>BAHARAGORA MARKET</div><div class=ff-hero-big>Official Announcement</div></div>'" />`;
+    } else {
+      bannerEl.innerHTML = `
+        <div class="ff-hero-art">
+          <div class="ff-hero-badge">BAHARAGORA MARKET</div>
+          <div class="ff-hero-big">${escHtml(p.title || "Official Announcement")}</div>
+        </div>
+      `;
+    }
+
+    const tagEl = document.getElementById("ffPopTag");
+    tagEl.style.display = p.tag ? "inline-block" : "none";
+    tagEl.textContent = p.tag || "";
+
+    document.getElementById("ffPopTitle").textContent = p.title || "";
+    document.getElementById("ffPopDesc").innerHTML = linkifyText(p.body || "");
+
+    let btnsHtml = "";
+    if (p.btn1Text && p.btn1Url) {
+      const u1 = p.btn1Url.startsWith("http") ? p.btn1Url : "https://" + p.btn1Url;
+      btnsHtml += `<a class="ff-cta" href="${escHtml(u1)}" target="_blank" rel="noopener">${escHtml(p.btn1Text)}</a>`;
+    }
+    if (p.btn2Text && p.btn2Url) {
+      const u2 = p.btn2Url.startsWith("http") ? p.btn2Url : "https://" + p.btn2Url;
+      btnsHtml += `<a class="ff-cta sec" href="${escHtml(u2)}" target="_blank" rel="noopener">${escHtml(p.btn2Text)}</a>`;
+    }
+    document.getElementById("ffPopBtns").innerHTML = btnsHtml;
+
+    document.getElementById("ffDontShowChk").checked = false;
+    document.getElementById("ffPopCounter").textContent = `${popupIndex + 1} / ${popupQueue.length}`;
+    modal.classList.add("open");
+  }
+
+  function closeCurrentPopup() {
+    const p = popupQueue[popupIndex];
+    const dontShow = document.getElementById("ffDontShowChk").checked;
+    if (p && dontShow) {
+      setPopupHiddenToday(p.id);
+    }
+    popupIndex++;
+    renderCurrentPopup();
+  }
+
+  renderBanners();
+  initPopupQueue(false);
+
+  // Sync live banner, popular stores & popups config from Firestore
   if (typeof firebase !== "undefined" && firebase.firestore) {
     firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc => {
       if (doc.exists) {
         const d = doc.data();
         adminHomeCfg = {
           banners: Array.isArray(d.banners) ? d.banners : [],
-          popularStoreIds: Array.isArray(d.popularStoreIds) ? d.popularStoreIds : []
+          popularStoreIds: Array.isArray(d.popularStoreIds) ? d.popularStoreIds : [],
+          popups: Array.isArray(d.popups) ? d.popups : DEFAULT_POPUPS
         };
         try { localStorage.setItem("bhm_home_cfg", JSON.stringify(adminHomeCfg)); } catch (e) {}
         renderBanners();
+        initPopupQueue(true);
         if (typeof window.onPageRender === "function") window.onPageRender();
       }
     });
@@ -247,6 +454,7 @@ a{text-decoration:none;color:inherit}
   };
 
   window.onPageRender = function() {
+    applyHeaderAvatar(firebase.auth ? firebase.auth().currentUser : null);
     const activeStores = (BHM.stores || []).filter(s => !s.isSuspended);
     const ql = q.trim().toLowerCase();
 
