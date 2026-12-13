@@ -1,126 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
 <title>Baharagora Market</title>
 <style>
-:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--gold:#D97706;--goldl:#FEF3C7;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 8px rgba(11,17,30,.05);--sh2:0 8px 24px rgba(11,17,30,.08)}
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#F59E0B;--goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07);--sh2:0 8px 24px rgba(30,124,224,.12)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:82px;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 6px 20px rgba(11,17,30,.22)}
-.hdi{max-width:1200px;margin:0 auto;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
-@media(min-width:860px){.hdi{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 24px;gap:20px}}
+.hd{position:sticky;top:0;z-index:120;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 15px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 8px 24px rgba(30,124,224,.22)}
+.hdi{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:11px}
+@media(min-width:860px){.hdi{flex-direction:row;align-items:center;justify-content:space-between;padding:2px 10px;gap:20px}}
 .br{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bl{display:flex;align-items:center;gap:11px}
-.logo{height:52px;width:52px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(16,185,129,.5);padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;cursor:pointer}
-.logo img,.nhi img{width:100%;height:100%;object-fit:contain;display:block}
-.bt{font-size:18.5px;font-weight:800;letter-spacing:-.3px}
-.bsub{font-size:11px;font-weight:700;color:#6EE7B7;margin-top:1px}
-.abtn{display:inline-flex;align-items:center;gap:7px;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.4);color:#6EE7B7;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;max-width:190px}
-.abtn.in{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:var(--w);padding:5px 11px 5px 6px}
-.uavt{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--eml);flex-shrink:0;background:var(--obs2);display:block}
+.logo{height:48px;width:48px;border-radius:50%;background:var(--w);border:2px solid rgba(255,255,255,.85);padding:0;display:block;overflow:hidden;flex-shrink:0;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.bt{font-size:19.5px;font-weight:800;letter-spacing:-.3px;line-height:1.15}
+.bsub{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.9);margin-top:2px}
+.abtn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.45);color:var(--w);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap;max-width:185px}
+.abtn.in{background:var(--w);border-color:var(--w);color:var(--sky1);padding:4px 11px 4px 5px}
+.uavt{width:25px;height:25px;border-radius:50%;object-fit:cover;border:1.5px solid var(--sky1);flex-shrink:0;background:var(--skyl);display:block}
 .utxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:860px){.mo{display:none}}
 .do{display:none}@media(min-width:860px){.do{display:flex}}
-.sb{display:flex;align-items:center;background:var(--w);border-radius:13px;padding:0 13px;height:44px;width:100%;border:2px solid transparent}
+.sb{display:flex;align-items:center;background:var(--w);border-radius:14px;padding:0 13px;height:44px;width:100%;border:2px solid transparent;box-shadow:0 6px 18px rgba(15,23,42,.1)}
 @media(min-width:860px){.sb{max-width:500px;height:46px}}
-.sb:focus-within{border-color:var(--eml)}
+.sb:focus-within{border-color:#BAE6FD}
 .sinp{width:100%;border:none;outline:none;font-size:13.5px;color:var(--txt);margin-left:9px;background:transparent}
-.clr{background:#E2E8F0;border:none;color:#475569;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer}.clr.v{display:flex}
+.clr{background:#E2E8F0;border:none;color:#475569;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:11px;font-weight:800}.clr.v{display:flex}
 .ct{max-width:1200px;margin:0 auto;padding:14px 12px 24px}
-@media(min-width:768px){.ct{padding:22px 24px 36px}}
+@media(min-width:768px){.ct{padding:20px 24px 36px}}
 
-/* 16:9 RATIO BANNER CAROUSEL */
-.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:16px;background:var(--obs);aspect-ratio:16/9;max-height:380px;width:100%}
+/* 16:9 Banner Carousel (Only shown when real admin banners exist) */
+.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:15px;background:var(--sky1);aspect-ratio:16/9;max-height:380px;width:100%;display:none}
+.bw.v{display:block}
 .btr{display:flex;height:100%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.bsl{min-width:100%;height:100%;position:relative;color:var(--w);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;background:linear-gradient(135deg,#064E3B,#047857 55%,#0B111E);overflow:hidden}
-.bsl.b2{background:linear-gradient(135deg,#0B111E,#1E293B 60%,#065F46)}
-.bsl.img-slide{padding:0;display:block}
-.bsl.img-slide img.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.bsl-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,30,.05) 35%,rgba(11,17,30,.82) 100%);padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end}
-@media(min-width:768px){.bsl{padding:30px 40px}.bsl-ov{padding:26px 36px}}
-.btag{display:inline-block;width:fit-content;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);margin-bottom:6px}
-.btt{font-size:17px;font-weight:800;margin-bottom:4px;line-height:1.2}@media(min-width:768px){.btt{font-size:25px}}
-.bdsc{font-size:12px;color:rgba(255,255,255,.9);margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bbtn{display:inline-flex;width:fit-content;background:var(--w);color:var(--obs);font-size:11.5px;font-weight:800;padding:7px 13px;border-radius:9px}
-.bart{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bsl{min-width:100%;height:100%;position:relative;color:var(--w);display:block;overflow:hidden}
+.bsl img.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bsl-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.04) 40%,rgba(15,23,42,.8) 100%);padding:15px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+@media(min-width:768px){.bsl-ov{padding:26px 36px}}
+.btag{display:inline-block;width:fit-content;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:3px 9px;border-radius:6px;background:rgba(30,124,224,.85);margin-bottom:5px}
+.btt{font-size:17px;font-weight:800;margin-bottom:3px;line-height:1.2}@media(min-width:768px){.btt{font-size:24px}}
+.bdsc{font-size:12px;color:rgba(255,255,255,.92);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dots{position:absolute;bottom:10px;right:14px;display:flex;gap:5px;z-index:10}
-.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45);border:none;cursor:pointer}.dot.a{width:18px;background:var(--w)}
+.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.5);border:none;cursor:pointer}.dot.a{width:18px;background:var(--w)}
 
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
-.pill{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--w);border:1px solid var(--bd);font-size:12.5px;font-weight:600;cursor:pointer}.pill.a{background:var(--obs);color:var(--w);border-color:var(--obs)}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
-.stt{font-size:16px;font-weight:800}
-.shd-right{display:flex;align-items:center;gap:8px}
-.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
-.vall-link{font-size:12px;font-weight:700;color:var(--obs);text-decoration:underline}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:15px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--w);border:1px solid var(--bd);color:var(--txt);font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.03)}.pill.a{background:var(--sky1);color:var(--w);border-color:var(--sky1)}
+
+.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:7px 11px;background:var(--w);border:1px solid var(--bd);border-left:4px solid var(--sky1);border-radius:12px;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+.stt{font-size:15.5px;font-weight:800;color:var(--txt)}
+.scnt{font-size:11.5px;font-weight:700;color:var(--sky1);background:var(--skyl);padding:3px 10px;border-radius:999px}
+.vall-link{font-size:12px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:4px 11px;border-radius:999px}
+
 .sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}@media(min-width:640px){.sg4{gap:14px}}
-.stile{background:var(--w);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.stile{background:var(--w);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:transform .15s}
+.stile:active{transform:scale(.98)}
 .spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}@media(min-width:768px){.spic{aspect-ratio:16/10}}
-.spic svg{width:56%;height:56%;max-width:80px;max-height:80px}
+.spic svg{width:54%;height:54%;max-width:76px;max-height:76px}
 .spic img{width:100%;height:100%;object-fit:cover;display:block}
-.sbod{padding:7px 6px 8px;text-align:center}@media(min-width:768px){.sbod{padding:12px;text-align:left}}
-.snm{font-size:11px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media(min-width:768px){.snm{font-size:14.5px}}
-.stm{font-size:9.5px;font-weight:700;color:var(--em);margin-top:3px;display:block}
-.psec{margin-bottom:22px;display:none}.psec.v{display:block}
+.sbod{padding:7px 6px 9px;text-align:center}@media(min-width:768px){.sbod{padding:12px;text-align:left}}
+.snm{font-size:11px;font-weight:800;color:var(--txt);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media(min-width:768px){.snm{font-size:14.5px}}
+.stm{font-size:9.5px;font-weight:700;color:var(--sky1);margin-top:3px;display:block}
+
+.psec{margin-bottom:20px;display:none}.psec.v{display:block}
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr);gap:14px}}@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr);gap:16px}}
-.pcard{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh)}
-.pstag{font-size:10.5px;font-weight:700;color:var(--em);margin-bottom:3px}.pnm{font-size:13.5px;font-weight:700;margin-bottom:2px}.pun{font-size:11.5px;color:var(--mut);margin-bottom:10px}
+.pcard{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh)}
+.pstag{font-size:10.5px;font-weight:800;color:var(--sky1);margin-bottom:3px}.pnm{font-size:13.5px;font-weight:700;margin-bottom:2px}.pun{font-size:11.5px;color:var(--mut);margin-bottom:10px}
 .pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}.ppr{font-size:14px;font-weight:800}
-.bbdg{font-size:9.5px;font-weight:700;color:var(--gold);background:var(--goldl);padding:1px 5px;border-radius:4px;display:inline-block;margin-top:2px}
-.addb{background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.28);font-size:12px;font-weight:800;padding:6px 13px;border-radius:9px;cursor:pointer}
-.qtyc{display:inline-flex;align-items:center;background:var(--em);color:var(--w);border-radius:9px;overflow:hidden}
+.bbdg{font-size:9.5px;font-weight:700;color:#B45309;background:var(--goldl);padding:1px 5px;border-radius:4px;display:inline-block;margin-top:2px}
+.addb{background:var(--grn);color:var(--w);border:none;font-size:12px;font-weight:800;padding:7px 13px;border-radius:9px;cursor:pointer}
+.qtyc{display:inline-flex;align-items:center;background:var(--grnd);color:var(--w);border-radius:9px;overflow:hidden}
 .qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px;cursor:pointer}.qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
-.emp{text-align:center;padding:38px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;display:none}.emp.v{display:block}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.emp{text-align:center;padding:36px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;color:var(--mut);display:none}.emp.v{display:block}
+
+/* Liquid Morphing Blob / Gooey Dots Loader */
+.loader-wrap{display:none;flex-direction:column;align-items:center;justify-content:center;padding:38px 16px;gap:6px}
+.loader-wrap.v{display:flex}
+.gooey-container{position:relative;width:140px;height:64px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}
+.gooey-dot{position:absolute;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#34d399,#06b6d4);will-change:transform}
+.gooey-dot-center{width:26px;height:26px;background:linear-gradient(135deg,#10b981,#0284c7);animation:gooeyCenterPulse 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.gooey-dot-left{animation:gooeyMoveLeft 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.gooey-dot-right{animation:gooeyMoveRight 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes gooeyCenterPulse{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}
+@keyframes gooeyMoveLeft{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}
+@keyframes gooeyMoveRight{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}
+
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(30,124,224,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
-.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
-.nhi{width:24px;height:24px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}
+.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* MULTI-POPUP MODAL */
-.ff-ov{position:fixed;inset:0;background:rgba(11,17,30,.82);backdrop-filter:blur(4px);z-index:450;display:none;align-items:center;justify-content:center;padding:18px}
+/* Multi-Popup Modal */
+.ff-ov{position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(4px);z-index:450;display:none;align-items:center;justify-content:center;padding:18px}
 .ff-ov.open{display:flex}
-.ff-box{position:relative;width:100%;max-width:400px;background:var(--w);border-radius:20px;overflow:visible;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1.5px solid rgba(16,185,129,.45);animation:popIn .24s cubic-bezier(.22,1,.36,1)}
-@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-.ff-close{position:absolute;top:-14px;right:-10px;width:36px;height:36px;border-radius:50%;background:var(--obs);color:var(--w);border:2.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.ff-inner{border-radius:19px;overflow:hidden;background:var(--w)}
-.ff-banner{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--obs),var(--emd));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ff-box{position:relative;width:100%;max-width:400px;background:var(--w);border-radius:20px;overflow:visible;box-shadow:0 20px 50px rgba(0,0,0,.4);border:2px solid var(--sky2)}
+.ff-close{position:absolute;top:-14px;right:-10px;width:36px;height:36px;border-radius:50%;background:#0F172A;color:var(--w);border:2.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
+.ff-inner{border-radius:18px;overflow:hidden;background:var(--w)}
+.ff-banner{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--sky1),var(--sky2));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .ff-banner img{width:100%;height:100%;object-fit:cover;display:block}
 .ff-hero-art{padding:20px;text-align:center;color:var(--w)}
-.ff-hero-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;background:rgba(16,185,129,.22);border:1px solid rgba(16,185,129,.5);color:#6EE7B7;padding:4px 10px;border-radius:999px;margin-bottom:8px}
-.ff-hero-big{font-size:19px;font-weight:800;line-height:1.25}
+.ff-hero-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:var(--w);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.ff-hero-big{font-size:18.5px;font-weight:800;line-height:1.25}
 .ff-body{padding:16px 18px 14px}
-.ff-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--em);background:var(--emt);padding:3px 9px;border-radius:6px;margin-bottom:6px}
+.ff-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--sky1);background:var(--skyl);padding:3px 9px;border-radius:6px;margin-bottom:6px}
 .ff-title{font-size:17px;font-weight:800;color:var(--txt);line-height:1.3;margin-bottom:7px}
 .ff-desc{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:14px;word-break:break-word}
-.ff-desc a{color:var(--em);font-weight:700;text-decoration:underline}
-.ff-btns{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.ff-cta{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 14px;border-radius:11px;font-size:13px;font-weight:800;text-align:center;background:var(--em);color:var(--w)}
-.ff-cta.sec{background:var(--obs);color:var(--w)}
+.ff-desc a{color:var(--sky1);font-weight:700;text-decoration:underline}
+.ff-btns{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.ff-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:11px 14px;border-radius:11px;font-size:13px;font-weight:800;text-align:center;background:var(--grn);color:var(--w)}
+.ff-cta.sec{background:var(--sky1);color:var(--w)}
 .ff-foot{padding:10px 18px 13px;background:var(--bg);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ff-chk-lbl{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--txt);cursor:pointer;user-select:none}
-.ff-chk-lbl input{width:17px;height:17px;accent-color:var(--em);cursor:pointer}
+.ff-chk-lbl input{width:17px;height:17px;accent-color:var(--sky1);cursor:pointer}
 .ff-step{font-size:11px;font-weight:700;color:var(--mut)}
 </style>
 </head>
 <body data-page="home">
+<svg style="display:none" aria-hidden="true"><defs><filter id="gooey-effect"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>
+
 <header class="hd"><div class="hdi">
   <div class="br">
     <div class="bl">
       <div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
-      <a href="index.html">
-        <div class="bt">Baharagora Market</div>
-        <div class="bsub">BG Market is now online live</div>
-      </a>
+      <a href="index.html"><div class="bt">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a>
     </div>
     <a class="abtn mo" id="mAuth" href="login.html"><span class="utxt" id="mAuthTxt">Login</span></a>
   </div>
   <div class="sb">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/>
     <button class="clr" id="clrBtn">X</button>
   </div>
@@ -128,18 +139,9 @@ a{text-decoration:none;color:inherit}
 </div></header>
 
 <main class="ct">
-  <div class="bw">
-    <div class="btr" id="bTrk">
-      <div class="bsl">
-        <div><span class="btag">Baharagora Express</span><h2 class="btt">Flat Rs. 20 Doorstep Delivery</h2><p class="bdsc">Fast doorstep delivery across Baharagora.</p><a class="bbtn" href="stores.html">Explore Stores</a></div>
-        <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.9"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-      </div>
-      <div class="bsl b2">
-        <div><span class="btag">Bazaar Rate</span><h2 class="btt">Local Baharagora Stores</h2><p class="bdsc">Order daily essentials directly from nearby partner shops.</p><a class="bbtn" href="stores.html">View All</a></div>
-        <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
-      </div>
-    </div>
-    <div class="dots" id="bDots"><button class="dot a" onclick="goSl(0)"></button><button class="dot" onclick="goSl(1)"></button></div>
+  <div class="bw" id="bannerWrap">
+    <div class="btr" id="bTrk"></div>
+    <div class="dots" id="bDots"></div>
   </div>
 
   <div class="cats" id="catBar">
@@ -156,16 +158,21 @@ a{text-decoration:none;color:inherit}
 
   <div class="shd">
     <h2 class="stt" id="sSecTitle">Popular Stores in Baharagora</h2>
-    <div class="shd-right">
-      <span class="scnt" id="sCnt">0</span>
-      <a href="stores.html" class="vall-link">All Stores</a>
+    <a href="stores.html" class="vall-link">All Stores</a>
+  </div>
+
+  <div class="loader-wrap" id="homeLoader">
+    <div class="gooey-container" role="status" aria-label="Loading">
+      <div class="gooey-dot gooey-dot-left"></div>
+      <div class="gooey-dot gooey-dot-center"></div>
+      <div class="gooey-dot gooey-dot-right"></div>
     </div>
   </div>
+
   <div class="sg4" id="sGrid"></div>
   <div class="emp" id="empBox"><strong>No stores or products found</strong></div>
 </main>
 
-<!-- MULTI-POPUP MODAL -->
 <div class="ff-ov" id="ffPopupModal">
   <div class="ff-box">
     <button type="button" class="ff-close" onclick="closeCurrentPopup()" aria-label="Close">
@@ -174,16 +181,13 @@ a{text-decoration:none;color:inherit}
     <div class="ff-inner">
       <div class="ff-banner" id="ffPopBanner"></div>
       <div class="ff-body">
-        <span class="ff-tag" id="ffPopTag">BAHARAGORA MARKET UPDATE</span>
-        <h3 class="ff-title" id="ffPopTitle">Partner &amp; Delivery Registration</h3>
+        <span class="ff-tag" id="ffPopTag"></span>
+        <h3 class="ff-title" id="ffPopTitle"></h3>
         <p class="ff-desc" id="ffPopDesc"></p>
         <div class="ff-btns" id="ffPopBtns"></div>
       </div>
       <div class="ff-foot">
-        <label class="ff-chk-lbl">
-          <input type="checkbox" id="ffDontShowChk" />
-          <span>Don't show for today</span>
-        </label>
+        <label class="ff-chk-lbl"><input type="checkbox" id="ffDontShowChk"/><span>Don't show for today</span></label>
         <span class="ff-step" id="ffPopCounter">1 / 1</span>
       </div>
     </div>
@@ -205,318 +209,154 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="main.js?v=5"></script>
 <script>
-  let cat = "All", q = "", sl = 0, slideCount = 2;
-  let adminHomeCfg = { banners: [], popularStoreIds: [], popups: null };
+let cat="All",q="",sl=0,slideCount=0,initialSyncDone=false;
+let adminHomeCfg={banners:[],popularStoreIds:[],popups:null};
+const DEFAULT_POPUPS=[{id:"DEFAULT_RECRUIT_2026",active:true,image:"",tag:"BAHARAGORA MARKET PARTNER PORTAL",title:"Register Your Store or Join Delivery Team",body:"To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",btn1Text:"Register Store (baharagora-online-stores.onrender.com)",btn1Url:"https://baharagora-online-stores.onrender.com",btn2Text:"Delivery Job (baharagora-delivery-patner.onrender.com)",btn2Url:"https://baharagora-delivery-patner.onrender.com"}];
 
-  const DEFAULT_POPUPS = [
-    {
-      id: "DEFAULT_RECRUIT_2026",
-      active: true,
-      image: "",
-      tag: "BAHARAGORA MARKET PARTNER PORTAL",
-      title: "Register Your Store or Join Delivery Team",
-      body: "To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",
-      btn1Text: "Register Store (baharagora-online-stores.onrender.com)",
-      btn1Url: "https://baharagora-online-stores.onrender.com",
-      btn2Text: "Delivery Job (baharagora-delivery-patner.onrender.com)",
-      btn2Url: "https://baharagora-delivery-patner.onrender.com"
+try{const c=localStorage.getItem("bhm_home_cfg");if(c)adminHomeCfg=JSON.parse(c);}catch(e){}
+
+// Cache store logos & banners into browser Cache API for instant offline/slow-network load
+function warmImageCache(urls){
+  if(!("caches" in window)||!Array.isArray(urls)||!urls.length)return;
+  caches.open("bhm-img-v1").then(cache=>{
+    urls.forEach(u=>{if(u&&u.startsWith("http"))cache.match(u).then(m=>{if(!m)cache.add(u).catch(()=>{});});});
+  }).catch(()=>{});
+}
+
+function safeCardHTML(p,showStore){
+  if(!window.BHM||typeof BHM.cardHTML!=="function")return"";
+  return BHM.cardHTML(p,showStore).replace(/onerror="this\.outerHTML='[\s\S]*?'"/g,'onerror="this.style.display=\'none\'"');
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+\.onrender\.com[^\s<]*)/gi,m=>`<a href="${m.startsWith("http")?m:"https://"+m}" target="_blank" rel="noopener">${m}</a>`);}
+
+function applyAvatar(user){
+  const photo=(user&&user.photoURL)||(window.BHM&&BHM.user&&BHM.user.photo)||"";
+  const ok=Boolean(user||(window.BHM&&BHM.user&&BHM.user.uid));
+  [mAuth,dAuth].forEach(el=>{
+    if(!el)return;
+    const old=el.querySelector(".uavt");if(old)old.remove();
+    if(ok&&photo){
+      el.classList.add("in");
+      const img=document.createElement("img");
+      img.className="uavt";img.src=photo;img.alt="";img.referrerPolicy="no-referrer";
+      img.onerror=function(){this.remove();};
+      el.insertBefore(img,el.firstChild);
     }
-  ];
+  });
+}
+if(firebase.auth)firebase.auth().onAuthStateChanged(u=>applyAvatar(u));
 
-  // Clean broken onerror attributes from BHM.cardHTML so zero symbols ever show beside images
-  function safeCardHTML(p, showStore) {
-    if (!window.BHM || typeof BHM.cardHTML !== "function") return "";
-    const raw = BHM.cardHTML(p, showStore);
-    return raw.replace(/onerror="this\.outerHTML='[\s\S]*?'"/g, 'onerror="this.style.display=\'none\'"');
-  }
+function goSl(i){
+  if(slideCount<=0)return;
+  sl=(i+slideCount)%slideCount;
+  bTrk.style.transform=`translateX(-${sl*100}%)`;
+  document.querySelectorAll(".dot").forEach((d,idx)=>d.classList.toggle("a",idx===sl));
+}
+setInterval(()=>goSl(sl+1),4000);
 
-  // Load cached home config & stores immediately (0ms instant load)
-  try {
-    const cachedHome = localStorage.getItem("bhm_home_cfg");
-    if (cachedHome) adminHomeCfg = JSON.parse(cachedHome);
-  } catch (e) {}
+function renderBanners(){
+  const list=Array.isArray(adminHomeCfg.banners)?adminHomeCfg.banners.filter(b=>b&&b.image):[];
+  if(!list.length){bannerWrap.classList.remove("v");slideCount=0;return;}
+  bannerWrap.classList.add("v");
+  slideCount=list.length;
+  warmImageCache(list.map(b=>b.image));
+  bTrk.innerHTML=list.map(b=>{
+    const txt=b.tag||b.title||b.sub;
+    return`<a class="bsl" href="${esc(b.link||"stores.html")}"><img class="bg-img" loading="eager" decoding="async" src="${esc(b.image)}" alt=""/>${txt?`<div class="bsl-ov">${b.tag?`<span class="btag">${esc(b.tag)}</span>`:""}${b.title?`<h2 class="btt">${esc(b.title)}</h2>`:""}${b.sub?`<p class="bdsc">${esc(b.sub)}</p>`:""}</div>`:""}</a>`;
+  }).join("");
+  bDots.innerHTML=list.length>1?list.map((_,i)=>`<button class="dot ${i===0?"a":""}" onclick="goSl(${i})"></button>`).join(""):"";
+  sl=0;bTrk.style.transform="translateX(0%)";
+}
 
-  try {
-    const cachedStores = localStorage.getItem("bhm_stores_cache");
-    if (cachedStores && window.BHM && (!Array.isArray(BHM.stores) || !BHM.stores.length)) {
-      const parsed = JSON.parse(cachedStores);
-      if (Array.isArray(parsed) && parsed.length) {
-        BHM.stores = parsed;
-      }
+let popupQueue=[],popupIndex=0,popupStarted=false;
+function todayKey(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function getHiddenMap(){try{return JSON.parse(localStorage.getItem("bhm_hidden_popups")||"{}");}catch(e){return{};}}
+function initPopups(checkNew){
+  const raw=Array.isArray(adminHomeCfg.popups)?adminHomeCfg.popups:DEFAULT_POPUPS;
+  const td=todayKey(),hm=getHiddenMap();
+  const elg=raw.filter(p=>p&&p.active!==false&&hm[p.id]!==td);
+  if(!popupStarted){popupStarted=true;popupQueue=elg;popupIndex=0;if(popupQueue.length)showPopup();}
+  else if(checkNew&&!ffPopupModal.classList.contains("open")&&elg.length&&!popupQueue.length){popupQueue=elg;popupIndex=0;showPopup();}
+}
+function showPopup(){
+  if(popupIndex>=popupQueue.length){ffPopupModal.classList.remove("open");return;}
+  const p=popupQueue[popupIndex];
+  ffPopBanner.innerHTML=p.image?`<img src="${esc(p.image)}" alt="" onerror="this.parentNode.innerHTML='<div class=ff-hero-art><div class=ff-hero-badge>BAHARAGORA MARKET</div><div class=ff-hero-big>Announcement</div></div>'"/>`:`<div class="ff-hero-art"><div class="ff-hero-badge">BAHARAGORA MARKET</div><div class="ff-hero-big">${esc(p.title||"Announcement")}</div></div>`;
+  ffPopTag.style.display=p.tag?"inline-block":"none";ffPopTag.textContent=p.tag||"";
+  ffPopTitle.textContent=p.title||"";ffPopDesc.innerHTML=linkify(p.body||"");
+  let bh="";
+  if(p.btn1Text&&p.btn1Url)bh+=`<a class="ff-cta" href="${esc(p.btn1Url.startsWith("http")?p.btn1Url:"https://"+p.btn1Url)}" target="_blank" rel="noopener">${esc(p.btn1Text)}</a>`;
+  if(p.btn2Text&&p.btn2Url)bh+=`<a class="ff-cta sec" href="${esc(p.btn2Url.startsWith("http")?p.btn2Url:"https://"+p.btn2Url)}" target="_blank" rel="noopener">${esc(p.btn2Text)}</a>`;
+  ffPopBtns.innerHTML=bh;ffDontShowChk.checked=false;
+  ffPopCounter.textContent=`${popupIndex+1} / ${popupQueue.length}`;
+  ffPopupModal.classList.add("open");
+}
+function closeCurrentPopup(){
+  const p=popupQueue[popupIndex];
+  if(p&&ffDontShowChk.checked){try{const m=getHiddenMap();m[p.id]=todayKey();localStorage.setItem("bhm_hidden_popups",JSON.stringify(m));}catch(e){}}
+  popupIndex++;showPopup();
+}
+
+renderBanners();
+initPopups(false);
+
+if(firebase.firestore){
+  firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc=>{
+    if(doc.exists){
+      const d=doc.data();
+      adminHomeCfg={banners:Array.isArray(d.banners)?d.banners:[],popularStoreIds:Array.isArray(d.popularStoreIds)?d.popularStoreIds:[],popups:Array.isArray(d.popups)?d.popups:DEFAULT_POPUPS};
+      try{localStorage.setItem("bhm_home_cfg",JSON.stringify(adminHomeCfg));}catch(e){}
+      renderBanners();initPopups(true);
+      if(window.onPageRender)window.onPageRender();
     }
-  } catch (e) {}
+  });
+}
 
-  function escHtml(str) {
-    return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+qInp.oninput=e=>{q=e.target.value;clrBtn.classList.toggle("v",q.length>0);window.onPageRender();};
+clrBtn.onclick=()=>{q="";qInp.value="";clrBtn.classList.remove("v");window.onPageRender();};
+catBar.onclick=e=>{
+  const b=e.target.closest(".pill");if(!b)return;
+  document.querySelectorAll(".pill").forEach(x=>x.classList.remove("a"));
+  b.classList.add("a");cat=b.dataset.c;window.onPageRender();
+};
+
+window.onPageRender=function(){
+  applyAvatar(firebase.auth?firebase.auth().currentUser:null);
+  const allStores=(window.BHM&&Array.isArray(BHM.stores))?BHM.stores:[];
+  if(allStores.length>0){
+    initialSyncDone=true;
+    warmImageCache(allStores.map(s=>s.logo).filter(Boolean));
+  }
+  homeLoader.classList.toggle("v",!initialSyncDone&&allStores.length===0);
+
+  const active=allStores.filter(s=>!s.isSuspended);
+  const ql=q.trim().toLowerCase();
+
+  if(ql){
+    const m=[];
+    active.forEach(s=>(s.products||[]).forEach(p=>{if((p.name||"").toLowerCase().includes(ql)||(s.name||"").toLowerCase().includes(ql))m.push({...p,sn:s.name,sid:s.id});}));
+    pSec.classList.toggle("v",m.length>0);pCnt.textContent=m.length+" items";
+    pGrid.innerHTML=m.map(p=>safeCardHTML(p,true)).join("");
+  }else pSec.classList.remove("v");
+
+  const popIds=Array.isArray(adminHomeCfg.popularStoreIds)?adminHomeCfg.popularStoreIds:[];
+  let fl=[];
+  if(cat==="All"&&!ql&&popIds.length>0){
+    sSecTitle.textContent="Popular Stores in Baharagora";
+    fl=popIds.map(id=>active.find(s=>s.id===id||s.uid===id)).filter(Boolean);
+    if(!fl.length)fl=active;
+  }else{
+    sSecTitle.textContent=cat==="All"&&!ql?"Popular Stores in Baharagora":`${cat==="All"?"Matching":cat} Stores in Baharagora`;
+    fl=active.filter(s=>(cat==="All"||s.category===cat)&&(!ql||(s.name||"").toLowerCase().includes(ql)||(s.products||[]).some(p=>(p.name||"").toLowerCase().includes(ql))));
   }
 
-  function linkifyText(text) {
-    const safe = escHtml(text);
-    return safe.replace(/(https?:\/\/[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+\.onrender\.com[^\s<]*)/gi, (match) => {
-      const href = match.startsWith("http") ? match : "https://" + match;
-      return `<a href="${href}" target="_blank" rel="noopener">${match}</a>`;
-    });
-  }
+  empBox.classList.toggle("v",initialSyncDone&&fl.length===0);
+  sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${esc(s.id)}"><div class="spic" style="background:${esc(s.bg||"#1E7CE0")}">${s.logo?`<img loading="eager" decoding="async" src="${esc(s.logo)}" alt="${esc(s.name)}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>`:""}<div style="display:${s.logo?"none":"flex"};width:100%;height:100%;align-items:center;justify-content:center">${s.svg||""}</div></div><div class="sbod"><h3 class="snm">${esc(s.name)}</h3><span class="stm">${esc(s.time||"25 mins")}</span></div></a>`).join("");
+};
 
-  function applyHeaderAvatar(user) {
-    const photo = (user && user.photoURL) || (window.BHM && BHM.user && BHM.user.photo) || "";
-    const isLoggedIn = Boolean(user || (window.BHM && BHM.user && BHM.user.uid));
-    [document.getElementById("mAuth"), document.getElementById("dAuth")].forEach(el => {
-      if (!el) return;
-      const oldImg = el.querySelector(".uavt");
-      if (oldImg) oldImg.remove();
-      if (isLoggedIn && photo) {
-        el.classList.add("in");
-        const img = document.createElement("img");
-        img.className = "uavt";
-        img.src = photo;
-        img.alt = "User";
-        img.referrerPolicy = "no-referrer";
-        img.onerror = function() { this.remove(); };
-        el.insertBefore(img, el.firstChild);
-      }
-    });
-  }
-
-  if (typeof firebase !== "undefined" && firebase.auth) {
-    firebase.auth().onAuthStateChanged(user => applyHeaderAvatar(user));
-  }
-  setTimeout(() => applyHeaderAvatar(null), 150);
-
-  function goSl(i) {
-    if (slideCount <= 0) return;
-    sl = (i + slideCount) % slideCount;
-    bTrk.style.transform = `translateX(-${sl * 100}%)`;
-    document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("a", idx === sl));
-  }
-  setInterval(() => goSl(sl + 1), 4000);
-
-  function renderBanners() {
-    const list = Array.isArray(adminHomeCfg.banners) ? adminHomeCfg.banners : [];
-    if (!list.length) {
-      slideCount = 2;
-      bTrk.innerHTML = `
-        <div class="bsl">
-          <div><span class="btag">Baharagora Express</span><h2 class="btt">Flat Rs. 20 Doorstep Delivery</h2><p class="bdsc">Fast doorstep delivery across Baharagora.</p><a class="bbtn" href="stores.html">Explore Stores</a></div>
-          <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.9"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        </div>
-        <div class="bsl b2">
-          <div><span class="btag">Bazaar Rate</span><h2 class="btt">Local Baharagora Stores</h2><p class="bdsc">Order daily essentials directly from nearby partner shops.</p><a class="bbtn" href="stores.html">View All</a></div>
-          <div class="bart"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
-        </div>
-      `;
-      bDots.innerHTML = `<button class="dot a" onclick="goSl(0)"></button><button class="dot" onclick="goSl(1)"></button>`;
-      sl = 0;
-      bTrk.style.transform = "translateX(0%)";
-      return;
-    }
-
-    slideCount = list.length;
-    bTrk.innerHTML = list.map(b => {
-      const hasText = b.tag || b.title || b.sub;
-      return `
-        <a class="bsl img-slide" href="${escHtml(b.link || "stores.html")}">
-          <img class="bg-img" src="${escHtml(b.image)}" alt="${escHtml(b.title || "Baharagora Market Offer")}"/>
-          ${hasText ? `
-            <div class="bsl-ov">
-              ${b.tag ? `<span class="btag">${escHtml(b.tag)}</span>` : ""}
-              ${b.title ? `<h2 class="btt">${escHtml(b.title)}</h2>` : ""}
-              ${b.sub ? `<p class="bdsc">${escHtml(b.sub)}</p>` : ""}
-            </div>
-          ` : ""}
-        </a>
-      `;
-    }).join("");
-
-    bDots.innerHTML = list.length > 1
-      ? list.map((_, idx) => `<button class="dot ${idx === 0 ? "a" : ""}" onclick="goSl(${idx})"></button>`).join("")
-      : "";
-    sl = 0;
-    bTrk.style.transform = "translateX(0%)";
-  }
-
-  let popupQueue = [];
-  let popupIndex = 0;
-  let popupSessionStarted = false;
-
-  function getTodayKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
-
-  function getHiddenPopupsMap() {
-    try {
-      return JSON.parse(localStorage.getItem("bhm_hidden_popups") || "{}");
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function setPopupHiddenToday(popId) {
-    try {
-      const map = getHiddenPopupsMap();
-      map[popId] = getTodayKey();
-      localStorage.setItem("bhm_hidden_popups", JSON.stringify(map));
-    } catch (e) {}
-  }
-
-  function initPopupQueue(forceCheckNew) {
-    const rawList = Array.isArray(adminHomeCfg.popups) ? adminHomeCfg.popups : DEFAULT_POPUPS;
-    const today = getTodayKey();
-    const hiddenMap = getHiddenPopupsMap();
-    const eligible = rawList.filter(p => p && p.active !== false && hiddenMap[p.id] !== today);
-
-    if (!popupSessionStarted) {
-      popupSessionStarted = true;
-      popupQueue = eligible;
-      popupIndex = 0;
-      if (popupQueue.length > 0) renderCurrentPopup();
-    } else if (forceCheckNew) {
-      const modalOpen = document.getElementById("ffPopupModal").classList.contains("open");
-      if (!modalOpen && eligible.length > 0 && popupQueue.length === 0) {
-        popupQueue = eligible;
-        popupIndex = 0;
-        renderCurrentPopup();
-      }
-    }
-  }
-
-  function renderCurrentPopup() {
-    const modal = document.getElementById("ffPopupModal");
-    if (popupIndex >= popupQueue.length) {
-      modal.classList.remove("open");
-      return;
-    }
-
-    const p = popupQueue[popupIndex];
-    const bannerEl = document.getElementById("ffPopBanner");
-    if (p.image) {
-      bannerEl.innerHTML = `<img src="${escHtml(p.image)}" alt="Update Banner" onerror="this.parentNode.innerHTML='<div class=ff-hero-art><div class=ff-hero-badge>BAHARAGORA MARKET</div><div class=ff-hero-big>Official Announcement</div></div>'" />`;
-    } else {
-      bannerEl.innerHTML = `
-        <div class="ff-hero-art">
-          <div class="ff-hero-badge">BAHARAGORA MARKET</div>
-          <div class="ff-hero-big">${escHtml(p.title || "Official Announcement")}</div>
-        </div>
-      `;
-    }
-
-    const tagEl = document.getElementById("ffPopTag");
-    tagEl.style.display = p.tag ? "inline-block" : "none";
-    tagEl.textContent = p.tag || "";
-
-    document.getElementById("ffPopTitle").textContent = p.title || "";
-    document.getElementById("ffPopDesc").innerHTML = linkifyText(p.body || "");
-
-    let btnsHtml = "";
-    if (p.btn1Text && p.btn1Url) {
-      const u1 = p.btn1Url.startsWith("http") ? p.btn1Url : "https://" + p.btn1Url;
-      btnsHtml += `<a class="ff-cta" href="${escHtml(u1)}" target="_blank" rel="noopener">${escHtml(p.btn1Text)}</a>`;
-    }
-    if (p.btn2Text && p.btn2Url) {
-      const u2 = p.btn2Url.startsWith("http") ? p.btn2Url : "https://" + p.btn2Url;
-      btnsHtml += `<a class="ff-cta sec" href="${escHtml(u2)}" target="_blank" rel="noopener">${escHtml(p.btn2Text)}</a>`;
-    }
-    document.getElementById("ffPopBtns").innerHTML = btnsHtml;
-
-    document.getElementById("ffDontShowChk").checked = false;
-    document.getElementById("ffPopCounter").textContent = `${popupIndex + 1} / ${popupQueue.length}`;
-    modal.classList.add("open");
-  }
-
-  function closeCurrentPopup() {
-    const p = popupQueue[popupIndex];
-    const dontShow = document.getElementById("ffDontShowChk").checked;
-    if (p && dontShow) {
-      setPopupHiddenToday(p.id);
-    }
-    popupIndex++;
-    renderCurrentPopup();
-  }
-
-  renderBanners();
-  initPopupQueue(false);
-
-  if (typeof firebase !== "undefined" && firebase.firestore) {
-    firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc => {
-      if (doc.exists) {
-        const d = doc.data();
-        adminHomeCfg = {
-          banners: Array.isArray(d.banners) ? d.banners : [],
-          popularStoreIds: Array.isArray(d.popularStoreIds) ? d.popularStoreIds : [],
-          popups: Array.isArray(d.popups) ? d.popups : DEFAULT_POPUPS
-        };
-        try { localStorage.setItem("bhm_home_cfg", JSON.stringify(adminHomeCfg)); } catch (e) {}
-        renderBanners();
-        initPopupQueue(true);
-        if (typeof window.onPageRender === "function") window.onPageRender();
-      }
-    });
-  }
-
-  qInp.oninput = e => { q = e.target.value; clrBtn.classList.toggle("v", q.length > 0); window.onPageRender(); };
-  clrBtn.onclick = () => { q = ""; qInp.value = ""; clrBtn.classList.remove("v"); window.onPageRender(); };
-  catBar.onclick = e => {
-    const b = e.target.closest(".pill");
-    if (!b) return;
-    document.querySelectorAll(".pill").forEach(x => x.classList.remove("a"));
-    b.classList.add("a");
-    cat = b.dataset.c;
-    window.onPageRender();
-  };
-
-  window.onPageRender = function() {
-    applyHeaderAvatar(firebase.auth ? firebase.auth().currentUser : null);
-
-    // Save latest stores & products to local database for instant loading next time
-    if (window.BHM && Array.isArray(BHM.stores) && BHM.stores.length > 0) {
-      try { localStorage.setItem("bhm_stores_cache", JSON.stringify(BHM.stores)); } catch (e) {}
-    }
-
-    const activeStores = (BHM.stores || []).filter(s => !s.isSuspended);
-    const ql = q.trim().toLowerCase();
-
-    if (ql) {
-      const m = [];
-      activeStores.forEach(s => (s.products || []).forEach(p => {
-        if (p.name.toLowerCase().includes(ql) || s.name.toLowerCase().includes(ql)) m.push({ ...p, sn: s.name, sid: s.id });
-      }));
-      pSec.classList.toggle("v", m.length > 0);
-      pCnt.textContent = m.length + " items";
-      pGrid.innerHTML = m.map(p => safeCardHTML(p, true)).join("");
-    } else {
-      pSec.classList.remove("v");
-    }
-
-    const popIds = Array.isArray(adminHomeCfg.popularStoreIds) ? adminHomeCfg.popularStoreIds : [];
-    let fl = [];
-
-    if (cat === "All" && !ql && popIds.length > 0) {
-      sSecTitle.textContent = "Popular Stores in Baharagora";
-      fl = popIds.map(id => activeStores.find(s => (s.id === id || s.uid === id))).filter(Boolean);
-    } else {
-      sSecTitle.textContent = cat === "All" && !ql ? "Popular Stores in Baharagora" : `${cat === "All" ? "Matching" : cat} Stores in Baharagora`;
-      fl = activeStores.filter(s =>
-        (cat === "All" || s.category === cat) &&
-        (!ql || s.name.toLowerCase().includes(ql) || (s.products || []).some(p => p.name.toLowerCase().includes(ql)))
-      );
-    }
-
-    sCnt.textContent = fl.length + " Stores";
-    empBox.classList.toggle("v", fl.length === 0);
-    sGrid.innerHTML = fl.map(s => `<a class="stile" href="store.html?id=${escHtml(s.id)}">
-      <div class="spic" style="background:${escHtml(s.bg || "#064E3B")}">
-        ${s.logo ? `<img src="${escHtml(s.logo)}" alt="${escHtml(s.name)}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>` : ""}
-        <div style="display:${s.logo ? "none" : "flex"};width:100%;height:100%;align-items:center;justify-content:center">${s.svg || ""}</div>
-      </div>
-      <div class="sbod"><h3 class="snm">${escHtml(s.name)}</h3><span class="stm">${escHtml(s.time || "25 mins")}</span></div>
-    </a>`).join("");
-  };
-
-  // Render immediately from localStorage cache before Firebase finishes
-  if (window.BHM && Array.isArray(BHM.stores) && BHM.stores.length > 0) {
-    window.onPageRender();
-  }
+setTimeout(()=>{if(!initialSyncDone){initialSyncDone=true;if(window.onPageRender)window.onPageRender();}},3500);
+if(window.BHM&&Array.isArray(BHM.stores)&&BHM.stores.length>0)window.onPageRender();
 </script>
 </body>
 </html>
