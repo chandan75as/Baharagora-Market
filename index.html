@@ -8,7 +8,7 @@
 <style>
 :root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#F59E0B;--goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07);--sh2:0 8px 24px rgba(30,124,224,.12)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 .hd{position:sticky;top:0;z-index:120;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 15px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 8px 24px rgba(30,124,224,.22)}
 .hdi{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:11px}
@@ -43,7 +43,6 @@ a{text-decoration:none;color:inherit}
 .inst-sb{font-size:11px;font-weight:600;color:var(--mut);margin-top:2px}
 .inst-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .inst-btn{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);border:none;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(30,124,224,.28)}
-.inst-btn:active{transform:scale(.96)}
 .inst-x{width:28px;height:28px;border-radius:50%;border:none;background:#F1F5F9;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
 /* 16:9 Banner Carousel */
@@ -109,7 +108,7 @@ a{text-decoration:none;color:inherit}
 .nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* Multi-Popup & iOS Install Modal */
+/* Multi-Popup & iOS Install Modal (With Speaker + HI/EN Translator) */
 .ff-ov{position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(4px);z-index:450;display:none;align-items:center;justify-content:center;padding:18px}
 .ff-ov.open{display:flex}
 .ff-box{position:relative;width:100%;max-width:400px;background:var(--w);border-radius:20px;overflow:visible;box-shadow:0 20px 50px rgba(0,0,0,.4);border:2px solid var(--sky2)}
@@ -120,8 +119,12 @@ a{text-decoration:none;color:inherit}
 .ff-hero-art{padding:20px;text-align:center;color:var(--w)}
 .ff-hero-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:var(--w);padding:4px 10px;border-radius:999px;margin-bottom:8px}
 .ff-hero-big{font-size:18.5px;font-weight:800;line-height:1.25}
-.ff-body{padding:16px 18px 14px}
-.ff-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--sky1);background:var(--skyl);padding:3px 9px;border-radius:6px;margin-bottom:6px}
+.ff-body{padding:14px 18px 14px}
+.ff-top-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ff-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--sky1);background:var(--skyl);padding:3px 9px;border-radius:6px}
+.ff-audio-row{display:flex;align-items:center;gap:6px;margin-left:auto}
+.ff-tool-btn{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #BFDBFE;background:var(--skyl);color:var(--sky1);font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;cursor:pointer}
+.ff-tool-btn.speaking{background:var(--grn);border-color:var(--grn);color:var(--w)}
 .ff-title{font-size:17px;font-weight:800;color:var(--txt);line-height:1.3;margin-bottom:7px}
 .ff-desc{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:14px;word-break:break-word}
 .ff-desc a{color:var(--sky1);font-weight:700;text-decoration:underline}
@@ -154,7 +157,6 @@ a{text-decoration:none;color:inherit}
 </div></header>
 
 <main class="ct">
-  <!-- INSTANT INSTALL APP BANNER WITH LOGO -->
   <div class="inst-card" id="installBanner">
     <div class="inst-l">
       <div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market App"/></div>
@@ -164,7 +166,7 @@ a{text-decoration:none;color:inherit}
       </div>
     </div>
     <div class="inst-act">
-      <button type="button" class="inst-btn" id="installAppBtn" onclick="triggerPwaInstall()">
+      <button type="button" class="inst-btn" onclick="triggerPwaInstall()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Install App</span>
       </button>
@@ -222,7 +224,7 @@ a{text-decoration:none;color:inherit}
   </div>
 </div>
 
-<!-- Admin Announcement Multi-Popup Modal -->
+<!-- Admin Announcement Multi-Popup Modal (With Speaker + HI/EN Translator) -->
 <div class="ff-ov" id="ffPopupModal">
   <div class="ff-box">
     <button type="button" class="ff-close" onclick="closeCurrentPopup()" aria-label="Close">
@@ -231,13 +233,22 @@ a{text-decoration:none;color:inherit}
     <div class="ff-inner">
       <div class="ff-banner" id="ffPopBanner"></div>
       <div class="ff-body">
-        <span class="ff-tag" id="ffPopTag"></span>
+        <div class="ff-top-tools">
+          <span class="ff-tag" id="ffPopTag"></span>
+          <div class="ff-audio-row">
+            <button type="button" class="ff-tool-btn" id="ffPopSpeakBtn" onclick="speakCurrentPopup()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span id="ffPopSpeakTxt">सुनें</span>
+            </button>
+            <button type="button" class="ff-tool-btn" id="ffPopLangBtn" onclick="togglePopupLang()">English</button>
+          </div>
+        </div>
         <h3 class="ff-title" id="ffPopTitle"></h3>
         <p class="ff-desc" id="ffPopDesc"></p>
         <div class="ff-btns" id="ffPopBtns"></div>
       </div>
       <div class="ff-foot">
-        <label class="ff-chk-lbl"><input type="checkbox" id="ffDontShowChk"/><span>Don't show for today</span></label>
+        <label class="ff-chk-lbl"><input type="checkbox" id="ffDontShowChk"/><span id="ffDontShowTxt">आज फिर न दिखाएं</span></label>
         <span class="ff-step" id="ffPopCounter">1 / 1</span>
       </div>
     </div>
@@ -259,59 +270,38 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="main.js?v=5"></script>
 <script>
-// PWA Service Worker & Instant Install Prompt Logic
 let deferredPrompt=null;
 const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
-}
-
-if(!isStandalone&&sessionStorage.getItem("bhm_inst_dismissed")!=="1"){
-  installBanner.classList.add("v");
-}
-
-window.addEventListener("beforeinstallprompt",(e)=>{
-  e.preventDefault();
-  deferredPrompt=e;
-  if(!isStandalone)installBanner.classList.add("v");
-});
-
-window.addEventListener("appinstalled",()=>{
-  deferredPrompt=null;
-  installBanner.classList.remove("v");
-  if(window.BHM)BHM.toast("Baharagora Market App Installed!");
-});
-
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!isStandalone&&sessionStorage.getItem("bhm_inst_dismissed")!=="1")installBanner.classList.add("v");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;if(!isStandalone)installBanner.classList.add("v");});
+window.addEventListener("appinstalled",()=>{deferredPrompt=null;installBanner.classList.remove("v");if(window.BHM)BHM.toast("Baharagora Market App Installed!");});
 async function triggerPwaInstall(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    const {outcome}=await deferredPrompt.userChoice;
-    deferredPrompt=null;
-    if(outcome==="accepted")installBanner.classList.remove("v");
-  }else{
-    iosInstallModal.classList.add("open");
-  }
+  if(deferredPrompt){deferredPrompt.prompt();const{outcome}=await deferredPrompt.userChoice;deferredPrompt=null;if(outcome==="accepted")installBanner.classList.remove("v");}
+  else iosInstallModal.classList.add("open");
 }
+function dismissInstallBanner(){installBanner.classList.remove("v");sessionStorage.setItem("bhm_inst_dismissed","1");}
 
-function dismissInstallBanner(){
-  installBanner.classList.remove("v");
-  sessionStorage.setItem("bhm_inst_dismissed","1");
-}
-
-let cat="All",q="",sl=0,slideCount=0,initialSyncDone=false;
+let cat="All",q="",sl=0,slideCount=0,initialSyncDone=false,popLang=localStorage.getItem("bhm_pop_lang")||"hi";
 let adminHomeCfg={banners:[],popularStoreIds:[],popups:null};
-const DEFAULT_POPUPS=[{id:"DEFAULT_RECRUIT_2026",active:true,image:"",tag:"BAHARAGORA MARKET PARTNER PORTAL",title:"Register Your Store or Join Delivery Team",body:"To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",btn1Text:"Register Store (baharagora-online-stores.onrender.com)",btn1Url:"https://baharagora-online-stores.onrender.com",btn2Text:"Delivery Job (baharagora-delivery-patner.onrender.com)",btn2Url:"https://baharagora-delivery-patner.onrender.com"}];
+const DEFAULT_POPUPS=[{
+  id:"DEFAULT_RECRUIT_2026",active:true,image:"",
+  tag:"BAHARAGORA MARKET",tagHi:"बहरागोड़ा मार्केट अपडेट",
+  title:"Register Your Store or Join Delivery Team",titleHi:"अपनी दुकान रजिस्टर करें या डिलीवरी टीम से जुड़ें",
+  body:"To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",
+  bodyHi:"अपनी दुकान को ऑनलाइन जोड़ने या डिलीवरी बॉय के रूप में काम करने के लिए नीचे दिए गए बटन पर क्लिक करें।",
+  buttons:[
+    {text:"Register Your Store",textHi:"अपनी दुकान रजिस्टर करें",url:"https://baharagora-online-stores.onrender.com"},
+    {text:"Join Delivery Partner",textHi:"डिलीवरी पार्टनर बनें",url:"https://baharagora-delivery-patner.onrender.com"}
+  ]
+}];
 
 try{const c=localStorage.getItem("bhm_home_cfg");if(c)adminHomeCfg=JSON.parse(c);}catch(e){}
 
 function warmImageCache(urls){
   if(!("caches" in window)||!Array.isArray(urls)||!urls.length)return;
-  caches.open("bhm-img-v1").then(cache=>{
-    urls.forEach(u=>{if(u&&u.startsWith("http"))cache.match(u).then(m=>{if(!m)cache.add(u).catch(()=>{});});});
-  }).catch(()=>{});
+  caches.open("bhm-img-v1").then(cache=>{urls.forEach(u=>{if(u&&u.startsWith("http"))cache.match(u).then(m=>{if(!m)cache.add(u).catch(()=>{});});});}).catch(()=>{});
 }
-
 function safeCardHTML(p,showStore){
   if(!window.BHM||typeof BHM.cardHTML!=="function")return"";
   return BHM.cardHTML(p,showStore).replace(/onerror="this\.outerHTML='[\s\S]*?'"/g,'onerror="this.style.display=\'none\'"');
@@ -327,10 +317,8 @@ function applyAvatar(user){
     const old=el.querySelector(".uavt");if(old)old.remove();
     if(ok&&photo){
       el.classList.add("in");
-      const img=document.createElement("img");
-      img.className="uavt";img.src=photo;img.alt="";img.referrerPolicy="no-referrer";
-      img.onerror=function(){this.remove();};
-      el.insertBefore(img,el.firstChild);
+      const img=document.createElement("img");img.className="uavt";img.src=photo;img.alt="";img.referrerPolicy="no-referrer";
+      img.onerror=function(){this.remove();};el.insertBefore(img,el.firstChild);
     }
   });
 }
@@ -347,8 +335,7 @@ setInterval(()=>goSl(sl+1),4000);
 function renderBanners(){
   const list=Array.isArray(adminHomeCfg.banners)?adminHomeCfg.banners.filter(b=>b&&b.image):[];
   if(!list.length){bannerWrap.classList.remove("v");slideCount=0;return;}
-  bannerWrap.classList.add("v");
-  slideCount=list.length;
+  bannerWrap.classList.add("v");slideCount=list.length;
   warmImageCache(list.map(b=>b.image));
   bTrk.innerHTML=list.map(b=>{
     const txt=b.tag||b.title||b.sub;
@@ -361,6 +348,35 @@ function renderBanners(){
 let popupQueue=[],popupIndex=0,popupStarted=false;
 function todayKey(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 function getHiddenMap(){try{return JSON.parse(localStorage.getItem("bhm_hidden_popups")||"{}");}catch(e){return{};}}
+
+function stopPopupSpeech(){
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  ffPopSpeakBtn.classList.remove("speaking");
+  ffPopSpeakTxt.textContent=popLang==="hi"?"सुनें":"Listen";
+}
+
+function togglePopupLang(){
+  stopPopupSpeech();
+  popLang=popLang==="hi"?"en":"hi";
+  localStorage.setItem("bhm_pop_lang",popLang);
+  showPopup();
+}
+
+function speakCurrentPopup(){
+  if(!("speechSynthesis" in window)){if(window.BHM)BHM.toast("Audio not supported");return;}
+  if(window.speechSynthesis.speaking){stopPopupSpeech();return;}
+  const p=popupQueue[popupIndex];if(!p)return;
+  const title=popLang==="hi"?(p.titleHi||p.title||""):(p.title||p.titleHi||"");
+  const body=popLang==="hi"?(p.bodyHi||p.body||""):(p.body||p.bodyHi||"");
+  const cleanSpoken=(title+". "+body).replace(/https?:\/\/\S+/g,"");
+  const u=new SpeechSynthesisUtterance(cleanSpoken);
+  u.lang=popLang==="hi"?"hi-IN":"en-IN";
+  u.rate=0.95;
+  u.onstart=()=>{ffPopSpeakBtn.classList.add("speaking");ffPopSpeakTxt.textContent=popLang==="hi"?"रोकें":"Stop";};
+  u.onend=u.onerror=()=>stopPopupSpeech();
+  window.speechSynthesis.speak(u);
+}
+
 function initPopups(checkNew){
   const raw=Array.isArray(adminHomeCfg.popups)?adminHomeCfg.popups:DEFAULT_POPUPS;
   const td=todayKey(),hm=getHiddenMap();
@@ -368,20 +384,44 @@ function initPopups(checkNew){
   if(!popupStarted){popupStarted=true;popupQueue=elg;popupIndex=0;if(popupQueue.length)showPopup();}
   else if(checkNew&&!ffPopupModal.classList.contains("open")&&elg.length&&!popupQueue.length){popupQueue=elg;popupIndex=0;showPopup();}
 }
+
 function showPopup(){
+  stopPopupSpeech();
   if(popupIndex>=popupQueue.length){ffPopupModal.classList.remove("open");return;}
   const p=popupQueue[popupIndex];
-  ffPopBanner.innerHTML=p.image?`<img src="${esc(p.image)}" alt="" onerror="this.parentNode.innerHTML='<div class=ff-hero-art><div class=ff-hero-badge>BAHARAGORA MARKET</div><div class=ff-hero-big>Announcement</div></div>'"/>`:`<div class="ff-hero-art"><div class="ff-hero-badge">BAHARAGORA MARKET</div><div class="ff-hero-big">${esc(p.title||"Announcement")}</div></div>`;
-  ffPopTag.style.display=p.tag?"inline-block":"none";ffPopTag.textContent=p.tag||"";
-  ffPopTitle.textContent=p.title||"";ffPopDesc.innerHTML=linkify(p.body||"");
-  let bh="";
-  if(p.btn1Text&&p.btn1Url)bh+=`<a class="ff-cta" href="${esc(p.btn1Url.startsWith("http")?p.btn1Url:"https://"+p.btn1Url)}" target="_blank" rel="noopener">${esc(p.btn1Text)}</a>`;
-  if(p.btn2Text&&p.btn2Url)bh+=`<a class="ff-cta sec" href="${esc(p.btn2Url.startsWith("http")?p.btn2Url:"https://"+p.btn2Url)}" target="_blank" rel="noopener">${esc(p.btn2Text)}</a>`;
-  ffPopBtns.innerHTML=bh;ffDontShowChk.checked=false;
+  const isHi=popLang==="hi";
+  ffPopLangBtn.textContent=isHi?"English":"हिंदी";
+  ffPopSpeakTxt.textContent=isHi?"सुनें":"Listen";
+  ffDontShowTxt.textContent=isHi?"आज फिर न दिखाएं":"Don't show for today";
+
+  ffPopBanner.innerHTML=p.image?`<img src="${esc(p.image)}" alt="" onerror="this.parentNode.innerHTML='<div class=ff-hero-art><div class=ff-hero-badge>BAHARAGORA MARKET</div><div class=ff-hero-big>Announcement</div></div>'"/>`:`<div class="ff-hero-art"><div class="ff-hero-badge">BAHARAGORA MARKET</div><div class="ff-hero-big">${esc(isHi?(p.titleHi||p.title||"Announcement"):(p.title||p.titleHi||"Announcement"))}</div></div>`;
+
+  const tagVal=isHi?(p.tagHi||p.tag||""):(p.tag||p.tagHi||"");
+  ffPopTag.style.display=tagVal?"inline-block":"none";
+  ffPopTag.textContent=tagVal;
+
+  ffPopTitle.textContent=isHi?(p.titleHi||p.title||""):(p.title||p.titleHi||"");
+  ffPopDesc.innerHTML=linkify(isHi?(p.bodyHi||p.body||""):(p.body||p.bodyHi||""));
+
+  // Support both new dynamic buttons array and legacy btn1/btn2 fields
+  let btns=Array.isArray(p.buttons)?p.buttons:[];
+  if(!btns.length){
+    if(p.btn1Text&&p.btn1Url)btns.push({text:p.btn1Text,textHi:p.btn1TextHi||p.btn1Text,url:p.btn1Url});
+    if(p.btn2Text&&p.btn2Url)btns.push({text:p.btn2Text,textHi:p.btn2TextHi||p.btn2Text,url:p.btn2Url});
+  }
+  ffPopBtns.innerHTML=btns.filter(b=>b&&(b.text||b.textHi)&&b.url).map((b,idx)=>{
+    const lbl=isHi?(b.textHi||b.text):(b.text||b.textHi);
+    const href=b.url.startsWith("http")?b.url:"https://"+b.url;
+    return`<a class="ff-cta ${idx%2===1?"sec":""}" href="${esc(href)}" target="_blank" rel="noopener">${esc(lbl)}</a>`;
+  }).join("");
+
+  ffDontShowChk.checked=false;
   ffPopCounter.textContent=`${popupIndex+1} / ${popupQueue.length}`;
   ffPopupModal.classList.add("open");
 }
+
 function closeCurrentPopup(){
+  stopPopupSpeech();
   const p=popupQueue[popupIndex];
   if(p&&ffDontShowChk.checked){try{const m=getHiddenMap();m[p.id]=todayKey();localStorage.setItem("bhm_hidden_popups",JSON.stringify(m));}catch(e){}}
   popupIndex++;showPopup();
@@ -413,10 +453,7 @@ catBar.onclick=e=>{
 window.onPageRender=function(){
   applyAvatar(firebase.auth?firebase.auth().currentUser:null);
   const allStores=(window.BHM&&Array.isArray(BHM.stores))?BHM.stores:[];
-  if(allStores.length>0){
-    initialSyncDone=true;
-    warmImageCache(allStores.map(s=>s.logo).filter(Boolean));
-  }
+  if(allStores.length>0){initialSyncDone=true;warmImageCache(allStores.map(s=>s.logo).filter(Boolean));}
   homeLoader.classList.toggle("v",!initialSyncDone&&allStores.length===0);
 
   const active=allStores.filter(s=>!s.isSuspended);
