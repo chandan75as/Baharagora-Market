@@ -1,0 +1,25 @@
+{
+  "name": "Baharagora Market",
+  "short_name": "BG Market",
+  "description": "Fast local shopping & doorstep delivery in Baharagora",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FB",
+  "theme_color": "#1E7CE0",
+  "icons": [
+    {
+      "src": "https://iili.io/oIW0Ilj.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://iili.io/oIW0Ilj.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
