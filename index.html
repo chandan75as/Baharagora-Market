@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
 <title>Baharagora Market</title>
 <style>
 :root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#F59E0B;--goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07);--sh2:0 8px 24px rgba(30,124,224,.12)}
@@ -31,7 +33,20 @@ a{text-decoration:none;color:inherit}
 .ct{max-width:1200px;margin:0 auto;padding:14px 12px 24px}
 @media(min-width:768px){.ct{padding:20px 24px 36px}}
 
-/* 16:9 Banner Carousel (Only shown when real admin banners exist) */
+/* PWA Install App Banner */
+.inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--w);border:1.5px solid #BFDBFE;border-radius:18px;padding:11px 13px;margin-bottom:14px;box-shadow:0 6px 20px rgba(30,124,224,.12)}
+.inst-card.v{display:flex}
+.inst-l{display:flex;align-items:center;gap:10px;min-width:0}
+.inst-ico{width:46px;height:46px;border-radius:13px;overflow:hidden;border:1.5px solid var(--skyl);flex-shrink:0;background:var(--w)}
+.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-nm{font-size:13.5px;font-weight:800;color:var(--txt);line-height:1.2}
+.inst-sb{font-size:11px;font-weight:600;color:var(--mut);margin-top:2px}
+.inst-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.inst-btn{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);border:none;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(30,124,224,.28)}
+.inst-btn:active{transform:scale(.96)}
+.inst-x{width:28px;height:28px;border-radius:50%;border:none;background:#F1F5F9;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* 16:9 Banner Carousel */
 .bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:15px;background:var(--sky1);aspect-ratio:16/9;max-height:380px;width:100%;display:none}
 .bw.v{display:block}
 .btr{display:flex;height:100%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
@@ -94,7 +109,7 @@ a{text-decoration:none;color:inherit}
 .nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* Multi-Popup Modal */
+/* Multi-Popup & iOS Install Modal */
 .ff-ov{position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(4px);z-index:450;display:none;align-items:center;justify-content:center;padding:18px}
 .ff-ov.open{display:flex}
 .ff-box{position:relative;width:100%;max-width:400px;background:var(--w);border-radius:20px;overflow:visible;box-shadow:0 20px 50px rgba(0,0,0,.4);border:2px solid var(--sky2)}
@@ -139,6 +154,24 @@ a{text-decoration:none;color:inherit}
 </div></header>
 
 <main class="ct">
+  <!-- INSTANT INSTALL APP BANNER WITH LOGO -->
+  <div class="inst-card" id="installBanner">
+    <div class="inst-l">
+      <div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market App"/></div>
+      <div style="min-width:0">
+        <div class="inst-nm">Baharagora Market App</div>
+        <div class="inst-sb">Fast ordering &amp; live tracking on Home Screen</div>
+      </div>
+    </div>
+    <div class="inst-act">
+      <button type="button" class="inst-btn" id="installAppBtn" onclick="triggerPwaInstall()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Install App</span>
+      </button>
+      <button type="button" class="inst-x" onclick="dismissInstallBanner()" aria-label="Close">X</button>
+    </div>
+  </div>
+
   <div class="bw" id="bannerWrap">
     <div class="btr" id="bTrk"></div>
     <div class="dots" id="bDots"></div>
@@ -173,6 +206,23 @@ a{text-decoration:none;color:inherit}
   <div class="emp" id="empBox"><strong>No stores or products found</strong></div>
 </main>
 
+<!-- iOS / Manual Install Guide Modal -->
+<div class="ff-ov" id="iosInstallModal" onclick="this.classList.remove('open')">
+  <div class="ff-box" onclick="event.stopPropagation()">
+    <button type="button" class="ff-close" onclick="iosInstallModal.classList.remove('open')" aria-label="Close">X</button>
+    <div class="ff-inner">
+      <div class="ff-body" style="text-align:center;padding:22px 18px">
+        <img src="https://iili.io/oIW0Ilj.png" alt="Logo" style="width:64px;height:64px;border-radius:16px;margin:0 auto 10px;display:block;border:2px solid var(--skyl)"/>
+        <h3 class="ff-title">Install Baharagora Market</h3>
+        <p class="ff-desc" style="margin-bottom:0">
+          Tap your browser's <strong>Menu (⋮)</strong> or <strong>Share</strong> button and select <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong> to download the app icon onto your phone.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Announcement Multi-Popup Modal -->
 <div class="ff-ov" id="ffPopupModal">
   <div class="ff-box">
     <button type="button" class="ff-close" onclick="closeCurrentPopup()" aria-label="Close">
@@ -209,13 +259,52 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="main.js?v=5"></script>
 <script>
+// PWA Service Worker & Instant Install Prompt Logic
+let deferredPrompt=null;
+const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+if(!isStandalone&&sessionStorage.getItem("bhm_inst_dismissed")!=="1"){
+  installBanner.classList.add("v");
+}
+
+window.addEventListener("beforeinstallprompt",(e)=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  if(!isStandalone)installBanner.classList.add("v");
+});
+
+window.addEventListener("appinstalled",()=>{
+  deferredPrompt=null;
+  installBanner.classList.remove("v");
+  if(window.BHM)BHM.toast("Baharagora Market App Installed!");
+});
+
+async function triggerPwaInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const {outcome}=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(outcome==="accepted")installBanner.classList.remove("v");
+  }else{
+    iosInstallModal.classList.add("open");
+  }
+}
+
+function dismissInstallBanner(){
+  installBanner.classList.remove("v");
+  sessionStorage.setItem("bhm_inst_dismissed","1");
+}
+
 let cat="All",q="",sl=0,slideCount=0,initialSyncDone=false;
 let adminHomeCfg={banners:[],popularStoreIds:[],popups:null};
 const DEFAULT_POPUPS=[{id:"DEFAULT_RECRUIT_2026",active:true,image:"",tag:"BAHARAGORA MARKET PARTNER PORTAL",title:"Register Your Store or Join Delivery Team",body:"To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",btn1Text:"Register Store (baharagora-online-stores.onrender.com)",btn1Url:"https://baharagora-online-stores.onrender.com",btn2Text:"Delivery Job (baharagora-delivery-patner.onrender.com)",btn2Url:"https://baharagora-delivery-patner.onrender.com"}];
 
 try{const c=localStorage.getItem("bhm_home_cfg");if(c)adminHomeCfg=JSON.parse(c);}catch(e){}
 
-// Cache store logos & banners into browser Cache API for instant offline/slow-network load
 function warmImageCache(urls){
   if(!("caches" in window)||!Array.isArray(urls)||!urls.length)return;
   caches.open("bhm-img-v1").then(cache=>{
