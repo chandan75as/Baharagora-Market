@@ -1,97 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
 <title>My Orders - Baharagora Market</title>
 <style>
-:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 8px rgba(11,17,30,.05)}
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:84px}
 a{text-decoration:none;color:inherit}
-.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);padding:12px 16px;box-shadow:0 6px 20px rgba(11,17,30,.22)}
-.hdi{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:11px}
-.bl{display:flex;align-items:center;gap:11px}
-.logo{height:50px;width:50px;border-radius:13px;background:rgba(255,255,255,.07);border:1.5px solid rgba(16,185,129,.5);padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex-shrink:0}
-.logo img,.nhi img{width:100%;height:100%;object-fit:contain;display:block}
-.bsub{font-size:11px;font-weight:700;color:#6EE7B7}
-.ct{max-width:760px;margin:0 auto;padding:16px 12px 24px}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.stt{font-size:16.5px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
-
-.ocard{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
-.otop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.oid{font-size:13.5px;font-weight:800;color:var(--obs)}
-.ost{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--goldl);color:var(--gold)}
-.ost.done{background:var(--emt);color:var(--emd)}
-.ost.canc{background:var(--dngt);color:var(--dng)}
-.ometa{font-size:12px;color:var(--mut);margin-bottom:7px;line-height:1.45}
-.oitems{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--txt);margin-bottom:9px;line-height:1.45}
-.obot{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:800;color:var(--emd)}
-
-.emp{text-align:center;padding:38px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;color:var(--mut);font-size:13.5px}
-.pbtn{display:inline-block;margin-top:14px;background:var(--em);color:var(--w);padding:11px 18px;border-radius:11px;font-size:13.5px;font-weight:800}
-
-/* Liquid Morphing Blob / Gooey Dots Loader */
-.loader-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:46px 16px;gap:8px}
-.gooey-container{position:relative;width:140px;height:64px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}
-.gooey-dot{position:absolute;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#34d399,#06b6d4);will-change:transform}
-.gooey-dot-center{width:26px;height:26px;background:linear-gradient(135deg,#10b981,#0284c7);animation:gooeyCenterPulse 1.8s cubic-bezier(0.45,0,0.55,1) infinite}
-.gooey-dot-left{animation:gooeyMoveLeft 1.8s cubic-bezier(0.65,0,0.35,1) infinite}
-.gooey-dot-right{animation:gooeyMoveRight 1.8s cubic-bezier(0.65,0,0.35,1) infinite}
-@keyframes gooeyCenterPulse{0%,100%{transform:scale(1.15)}50%{transform:scale(0.85)}}
-@keyframes gooeyMoveLeft{0%,100%{transform:translateX(0px) scale(0.9)}50%{transform:translateX(-34px) scale(1)}}
-@keyframes gooeyMoveRight{0%,100%{transform:translateX(0px) scale(0.9)}50%{transform:translateX(34px) scale(1)}}
-
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
-.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}.nhi{width:24px;height:24px;border-radius:6px;overflow:hidden}
-.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--obs);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+.hd{position:sticky;top:0;z-index:120;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 15px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 8px 24px rgba(30,124,224,.22)}
+.hdi{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}.btitle{font-size:20px;font-weight:800}.bsub{font-size:11.5px;color:rgba(255,255,255,.9)}
+.logo{height:48px;width:48px;border-radius:50%;background:var(--w);border:2px solid rgba(255,255,255,.85);overflow:hidden;cursor:pointer}.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.ct{max-width:760px;margin:0 auto;padding:16px 12px 24px}.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:7px 12px;background:var(--w);border:1px solid var(--bd);border-left:4px solid var(--sky1);border-radius:12px}.stt{font-size:16px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--sky1);background:var(--skyl);padding:3px 10px;border-radius:999px}
+.ocard{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}.otop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.oid{font-size:13.5px;font-weight:800}.ost{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--goldl);color:#B45309}.ost.done{background:var(--grnl);color:var(--grnd)}.ost.canc{background:var(--dngt);color:var(--dng)}
+.ometa{font-size:12px;color:var(--mut);margin-bottom:8px;line-height:1.45}.oitems{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px;font-size:12.5px;margin-bottom:8px}.obot{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;color:var(--sky1)}
+.emp{text-align:center;padding:38px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;color:var(--mut)}.pbtn{display:inline-block;margin-top:12px;background:var(--sky1);color:var(--w);padding:10px 18px;border-radius:11px;font-size:13px;font-weight:800}
+.loader-wrap{display:flex;align-items:center;justify-content:center;padding:46px 16px}.gooey-container{position:relative;width:140px;height:64px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}.gooey-dot{position:absolute;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#34d399,#06b6d4)}.gooey-dot-center{width:26px;height:26px;background:linear-gradient(135deg,#10b981,#0284c7);animation:gooeyCenterPulse 1.8s infinite}.gooey-dot-left{animation:gooeyMoveLeft 1.8s infinite}.gooey-dot-right{animation:gooeyMoveRight 1.8s infinite}@keyframes gooeyCenterPulse{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}@keyframes gooeyMoveLeft{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}@keyframes gooeyMoveRight{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:.25s;z-index:300}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body data-page="orders">
-<!-- Liquid Morphing Blob / Gooey Dots Filter -->
-<svg style="display:none;" aria-hidden="true">
-  <defs>
-    <filter id="gooey-effect">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-      <feColorMatrix in="blur" mode="matrix" values="
-        1 0 0 0 0  
-        0 1 0 0 0  
-        0 0 1 0 0  
-        0 0 0 19 -9" result="gooey" />
-      <feComposite in="SourceGraphic" in2="gooey" operator="atop" />
-    </filter>
-  </defs>
-</svg>
-
-<header class="hd"><div class="hdi">
-  <div class="bl">
-    <div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
-    <a href="index.html"><div style="font-size:18px;font-weight:800">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a>
-  </div>
-</div></header>
-
+<svg style="display:none"><defs><filter id="gooey-effect"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>
+<header class="hd"><div class="hdi"><a href="index.html"><div class="btitle">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a><div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div></div></header>
 <main class="ct">
-  <div class="shd">
-    <h1 class="stt">My Orders</h1>
-    <span class="scnt" id="ordCnt">Syncing...</span>
-  </div>
-  <div id="ordersWrap">
-    <div class="loader-wrap">
-      <div class="gooey-container" role="status" aria-label="Loading">
-        <div class="gooey-dot gooey-dot-left"></div>
-        <div class="gooey-dot gooey-dot-center"></div>
-        <div class="gooey-dot gooey-dot-right"></div>
-      </div>
-      <div style="font-size:12px;font-weight:700;color:var(--mut)">Syncing orders across devices...</div>
-    </div>
-  </div>
+  <div class="shd"><h1 class="stt">My Orders</h1><span class="scnt" id="ordCnt">Syncing...</span></div>
+  <div id="ordersWrap"><div class="loader-wrap"><div class="gooey-container"><div class="gooey-dot gooey-dot-left"></div><div class="gooey-dot gooey-dot-center"></div><div class="gooey-dot gooey-dot-right"></div></div></div></div>
 </main>
-
 <div class="toast" id="toast"></div>
-
 <nav class="bnav"><div class="bni">
   <a class="nbtn" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
   <a class="nbtn" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
@@ -99,110 +35,18 @@ a{text-decoration:none;color:inherit}
   <a class="nbtn" href="cart.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
   <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
-
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="main.js?v=5"></script>
 <script>
-  let syncedOrders = null;
-  let unsubUserOrders = null;
-
-  function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-  }
-
-  function formatOrderDateTime(o) {
-    const ms = o.ts || (o.createdAt && o.createdAt.seconds ? o.createdAt.seconds * 1000 : 0);
-    if (!ms) return o.date || "";
-    const d = new Date(ms);
-    return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) +
-      " • " + d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
-  }
-
-  function renderCleanOrdersList(list) {
-    const wrap = document.getElementById("ordersWrap");
-    const cnt = document.getElementById("ordCnt");
-    cnt.textContent = `${list.length} ${list.length === 1 ? "Order" : "Orders"}`;
-
-    if (!list.length) {
-      wrap.innerHTML = `<div class="emp">
-        <strong>No Orders Found</strong><br/>
-        <span style="font-size:12.5px">You have no active or past orders on your account right now.</span><br/>
-        <a class="pbtn" href="stores.html">Explore Stores</a>
-      </div>`;
-      return;
-    }
-
-    wrap.innerHTML = list.map(o => {
-      const st = o.status || "Confirmed • Out in 25 mins";
-      const isDone = st.toLowerCase().includes("delivered");
-      const isCanc = st.toLowerCase().includes("cancel");
-      const itemsStr = Array.isArray(o.items) ? o.items.join(", ") : "";
-      const storeLabel = o.pickupStoreName || (Array.isArray(o.itemsDetailed) && o.itemsDetailed[0] ? o.itemsDetailed[0].storeName : "Baharagora Store");
-
-      return `
-        <div class="ocard">
-          <div class="otop">
-            <span class="oid">Order #${esc(o.id)}</span>
-            <span class="ost ${isDone ? "done" : (isCanc ? "canc" : "")}">${esc(st)}</span>
-          </div>
-          <div class="ometa">
-            <strong>Store:</strong> ${esc(storeLabel)}<br/>
-            <strong>Placed:</strong> ${esc(formatOrderDateTime(o))}<br/>
-            <strong>Deliver To:</strong> ${esc(o.address || "Baharagora")}
-            ${o.riderName ? `<br/><strong>Delivery Partner:</strong> ${esc(o.riderName)} (${esc(o.riderPhone || "")})` : ""}
-          </div>
-          <div class="oitems">${esc(itemsStr)}</div>
-          <div class="obot">
-            <span>Total Paid / COD</span>
-            <span>Rs. ${Number(o.total || 0)}</span>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  // Strictly listen to Firestore orders for this exact UID and overwrite stale localStorage
-  firebase.auth().onAuthStateChanged(fbUser => {
-    if (unsubUserOrders) { unsubUserOrders(); unsubUserOrders = null; }
-
-    if (!fbUser) {
-      localStorage.removeItem("bhm_orders");
-      if (window.BHM) BHM.orders = [];
-      document.getElementById("ordCnt").textContent = "Login Required";
-      document.getElementById("ordersWrap").innerHTML = `<div class="emp">
-        <strong>Sign in to view your orders</strong><br/>
-        <a class="pbtn" href="login.html?next=orders.html">Login with Google</a>
-      </div>`;
-      return;
-    }
-
-    unsubUserOrders = firebase.firestore().collection("orders")
-      .where("uid", "==", fbUser.uid)
-      .onSnapshot(snap => {
-        const fresh = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        fresh.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-
-        // Force overwrite localStorage (even when 0 orders exist in Firestore)
-        syncedOrders = fresh;
-        try {
-          localStorage.setItem("bhm_orders", JSON.stringify(fresh));
-          localStorage.setItem("bhm_orders_" + fbUser.uid, JSON.stringify(fresh));
-        } catch (e) {}
-
-        if (window.BHM) BHM.orders = fresh;
-        renderCleanOrdersList(fresh);
-      }, err => {
-        document.getElementById("ordCnt").textContent = "Sync Error";
-      });
-  });
-
-  window.onPageRender = function() {
-    if (syncedOrders !== null) {
-      renderCleanOrdersList(syncedOrders);
-    }
-  };
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmtTime=o=>{const ms=o.ts||(o.createdAt&&o.createdAt.seconds?o.createdAt.seconds*1000:0);if(!ms)return o.date||"";const d=new Date(ms);return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+" • "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true});};
+window.onPageRender=function(){
+  if(!BHM.user||!BHM.user.uid){ordCnt.textContent="Login Required";ordersWrap.innerHTML='<div class="emp"><strong>Sign in to view your orders</strong><br/><a class="pbtn" href="login.html?next=orders.html">Login with Google</a></div>';return;}
+  const list=BHM.orders||[];ordCnt.textContent=`${list.length} Orders`;
+  ordersWrap.innerHTML=list.length?list.map(o=>{const st=o.status||"Confirmed",done=st.toLowerCase().includes("delivered"),canc=st.toLowerCase().includes("cancel");return`<div class="ocard"><div class="otop"><span class="oid">#${esc(o.id)}</span><span class="ost ${done?"done":(canc?"canc":"")}">${esc(st)}</span></div><div class="ometa"><strong>Placed:</strong> ${esc(fmtTime(o))}<br/><strong>Address:</strong> ${esc(o.address||"Baharagora")}${o.riderName?`<br/><strong>Rider:</strong> ${esc(o.riderName)} (${esc(o.riderPhone||"")})`:""}</div><div class="oitems">${esc(Array.isArray(o.items)?o.items.join(", "):"")}</div><div class="obot"><span>Total</span><span>Rs. ${Number(o.total||0)}</span></div></div>`;}).join(""):'<div class="emp"><strong>No Orders Found</strong><br/><a class="pbtn" href="stores.html">Explore Stores</a></div>';
+};
 </script>
 </body>
 </html>
