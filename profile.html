@@ -4,138 +4,25 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
 <title>Profile - Baharagora Market</title>
 <style>
-:root{
-  --sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--skym:#93C5FD;
-  --grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;
-  --gold:#D97706;--goldl:#FEF3C7;
-  --dng:#DC2626;--dngt:#FEF2F2;
-  --bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;
-  --sh:0 4px 14px rgba(30,124,224,.07)
-}
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:88px;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:88px}
 a{text-decoration:none;color:inherit}
-
-/* Sky-Blue Curved Top Header */
-.hd{
-  position:sticky;top:0;z-index:120;
-  background:linear-gradient(135deg,var(--sky1),var(--sky2));
-  color:var(--w);padding:13px 15px 18px;
-  border-bottom-left-radius:24px;border-bottom-right-radius:24px;
-  box-shadow:0 8px 24px rgba(30,124,224,.22)
-}
-.hdi{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.btitle{font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.15;color:var(--w)}
-.bsub{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.9);margin-top:2px}
-.logo{
-  height:48px;width:48px;border-radius:50%;
-  background:var(--w);border:2px solid rgba(255,255,255,.85);
-  padding:0;display:block;overflow:hidden;cursor:pointer;flex-shrink:0;
-  box-shadow:0 4px 12px rgba(0,0,0,.15)
-}
-.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-
-.ct{max-width:720px;margin:0 auto;padding:16px 12px 24px}
-
-.pban{
-  background:linear-gradient(135deg,var(--sky1),var(--sky2));
-  color:var(--w);border-radius:20px;padding:18px;
-  display:flex;align-items:center;gap:14px;margin-bottom:14px;
-  box-shadow:0 8px 22px rgba(30,124,224,.2)
-}
-.avt{
-  width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.22);
-  display:flex;align-items:center;justify-content:center;
-  font-size:20px;font-weight:800;color:var(--w);flex-shrink:0;
-  overflow:hidden;border:2.5px solid rgba(255,255,255,.8)
-}
-.vbadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-top:6px}
-.vbadge.ok{background:var(--grn);color:var(--w);border:1px solid rgba(255,255,255,.4)}
-.vbadge.no{background:var(--goldl);color:#92400E;border:1px solid #FDE68A}
-
-.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.qcard{background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:13px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
-.qico{width:38px;height:38px;border-radius:11px;background:var(--skyl);color:var(--sky1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.qtt{font-size:13px;font-weight:800;color:var(--txt)}
-.qsub{font-size:11px;color:var(--mut);margin-top:1px}
-
-.box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
-.sec-h{font-size:14.5px;font-weight:800;color:var(--txt);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
-.fg{margin-bottom:11px}
-.fl{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:5px}
-.finp{width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid var(--bd);font-size:13.5px;background:var(--bg);color:var(--txt);outline:none}
-.finp:focus{border-color:var(--sky1);background:var(--w)}
-.finp[readonly]{background:#F1F5F9;color:#475569}
-
-.ph-row{display:flex;gap:8px;align-items:stretch}
-.otp-req-btn{background:var(--sky1);color:var(--w);border:none;border-radius:11px;padding:0 14px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.otp-req-btn.chg{background:var(--goldl);color:var(--gold);border:1px solid #FDE68A}
-.otp-req-btn:disabled{opacity:.6;cursor:not-allowed}
-
-.otp-box{background:var(--skyl);border:1.5px solid var(--skym);border-radius:13px;padding:12px;margin-bottom:12px;display:none}
-.otp-box.open{display:block}
-.otp-hint{font-size:12px;font-weight:700;color:var(--sky1);margin-bottom:8px;line-height:1.4}
-.otp-row{display:flex;gap:8px}
-.otp-inp{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--sky1);background:var(--w);font-size:16px;font-weight:800;letter-spacing:4px;text-align:center;outline:none}
-.otp-ver-btn{background:var(--grn);color:var(--w);border:none;border-radius:10px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
-
-.pbtn{width:100%;background:var(--grn);color:var(--w);border:none;padding:12.5px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;display:inline-block;text-align:center;box-shadow:0 4px 12px rgba(61,184,104,.26)}
-.pbtn.sky{background:var(--sky1);box-shadow:0 4px 12px rgba(30,124,224,.24)}
-.pbtn:disabled{opacity:.6;cursor:not-allowed}
-.dbtn{width:100%;background:var(--dngt);color:var(--dng);border:1px solid rgba(220,38,38,.25);padding:11.5px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer}
-
-.menu-list{display:flex;flex-direction:column}
-.mitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--bd);cursor:pointer;background:transparent;border-top:none;border-left:none;border-right:none;width:100%;text-align:left}
-.mitem:last-child{border-bottom:none;padding-bottom:2px}
-.mitem:first-child{padding-top:2px}
-.mleft{display:flex;align-items:center;gap:10px}
-.mico{width:36px;height:36px;border-radius:10px;background:var(--skyl);border:1px solid #BFDBFE;color:var(--sky1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.mtt{font-size:13.5px;font-weight:700;color:var(--txt)}
-.msub{font-size:11.5px;color:var(--mut)}
-
-.im-ov{position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(3px);z-index:350;display:none;align-items:center;justify-content:center;padding:18px}
-.im-ov.open{display:flex}
-.im-box{width:100%;max-width:420px;background:var(--w);border-radius:20px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.3);border:2px solid var(--sky2)}
-.im-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.im-title{font-size:16px;font-weight:800;color:var(--txt)}
-.im-x{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);font-weight:800;cursor:pointer}
-.im-body{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:14px}
-.im-btns{display:flex;flex-direction:column;gap:8px}
-.im-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border-radius:11px;font-size:13px;font-weight:800;background:var(--grn);color:var(--w);border:none;cursor:pointer}
-.im-btn.dark{background:var(--sky1);color:var(--w)}
-
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(30,124,224,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}
-.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}
-.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:400;white-space:nowrap}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+.hd{position:sticky;top:0;z-index:120;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 15px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}.hdi{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}.btitle{font-size:20px;font-weight:800}.bsub{font-size:11.5px;color:rgba(255,255,255,.9)}.logo{height:48px;width:48px;border-radius:50%;background:var(--w);border:2px solid rgba(255,255,255,.85);overflow:hidden;cursor:pointer}.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.ct{max-width:720px;margin:0 auto;padding:16px 12px 24px}.pban{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:14px}.avt{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;overflow:hidden;border:2px solid #FFF;flex-shrink:0}.vbadge{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-top:5px}.vbadge.ok{background:var(--grn);color:var(--w)}.vbadge.no{background:var(--goldl);color:#92400E}
+.box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}.sec-h{font-size:14.5px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between}.fg{margin-bottom:11px}.fl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid var(--bd);font-size:13.5px;background:var(--bg)}.finp[readonly]{background:#F1F5F9}
+.ph-row{display:flex;gap:8px}.otp-req-btn{background:var(--sky1);color:var(--w);border:none;border-radius:11px;padding:0 14px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}.otp-req-btn.chg{background:var(--goldl);color:var(--gold)}.otp-box{background:var(--skyl);border:1.5px solid #93C5FD;border-radius:12px;padding:12px;margin-bottom:12px;display:none}.otp-box.open{display:block}.otp-row{display:flex;gap:8px;margin-top:8px}.otp-inp{width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--sky1);text-align:center;font-weight:800;letter-spacing:4px}.otp-ver-btn{background:var(--grn);color:var(--w);border:none;border-radius:10px;padding:0 16px;font-weight:800}
+.pbtn{width:100%;background:var(--grn);color:var(--w);border:none;padding:12.5px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;display:block;text-align:center}.pbtn.sky{background:var(--sky1)}.dbtn{width:100%;background:var(--dngt);color:var(--dng);border:1px solid #FECACA;padding:11px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer}
+.loader-wrap{display:flex;align-items:center;justify-content:center;padding:42px 16px}.gooey-container{position:relative;width:140px;height:64px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}.gooey-dot{position:absolute;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#34d399,#06b6d4)}.gooey-dot-center{width:26px;height:26px;background:linear-gradient(135deg,#10b981,#0284c7);animation:gooeyCenterPulse 1.8s infinite}.gooey-dot-left{animation:gooeyMoveLeft 1.8s infinite}.gooey-dot-right{animation:gooeyMoveRight 1.8s infinite}@keyframes gooeyCenterPulse{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}@keyframes gooeyMoveLeft{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}@keyframes gooeyMoveRight{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:.25s;z-index:400}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body data-page="profile">
-<header class="hd"><div class="hdi">
-  <a href="index.html">
-    <div class="btitle">Baharagora Market</div>
-    <div class="bsub">BG Market is now online live</div>
-  </a>
-  <div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
-</div></header>
-
-<main class="ct" id="pMain"></main>
-
-<div class="im-ov" id="infoModal" onclick="closeInfoModal()">
-  <div class="im-box" onclick="event.stopPropagation()">
-    <div class="im-top">
-      <div class="im-title" id="imTitle">Help &amp; Support</div>
-      <button type="button" class="im-x" onclick="closeInfoModal()">X</button>
-    </div>
-    <div class="im-body" id="imBody"></div>
-    <div class="im-btns" id="imBtns"></div>
-  </div>
-</div>
-
+<svg style="display:none"><defs><filter id="gooey-effect"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>
+<header class="hd"><div class="hdi"><a href="index.html"><div class="btitle">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a><div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div></div></header>
+<main class="ct" id="pMain"><div class="loader-wrap"><div class="gooey-container"><div class="gooey-dot gooey-dot-left"></div><div class="gooey-dot gooey-dot-center"></div><div class="gooey-dot gooey-dot-right"></div></div></div></main>
 <div class="toast" id="toast"></div>
-
 <nav class="bnav"><div class="bni">
   <a class="nbtn" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
   <a class="nbtn" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
@@ -143,383 +30,37 @@ a{text-decoration:none;color:inherit}
   <a class="nbtn" href="cart.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
   <a class="nbtn a" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
-
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="main.js?v=5"></script>
 <script>
-  let editingPhoneMode = false;
-  let liveUserListener = null;
-  let liveUserDoc = null;
-
-  function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-  }
-
-  function getMergedUser() {
-    const base = (window.BHM && BHM.user) ? BHM.user : null;
-    if (!base && !liveUserDoc) return null;
-    const uid = (liveUserDoc && liveUserDoc.uid) || (base && base.uid) || "";
-    const cachedVerifiedPhone = uid ? localStorage.getItem("bhm_pv_" + uid) : "";
-    const merged = { ...(base || {}), ...(liveUserDoc || {}) };
-    if (cachedVerifiedPhone && merged.phone === cachedVerifiedPhone) {
-      merged.phoneVerified = true;
-    }
-    if (liveUserDoc && liveUserDoc.phoneVerified === true && liveUserDoc.phone) {
-      merged.phoneVerified = true;
-      localStorage.setItem("bhm_pv_" + uid, String(liveUserDoc.phone));
-    }
-    return merged;
-  }
-
-  function startUserSync() {
-    if (liveUserListener) return;
-    if (typeof auth !== "undefined" && auth.onAuthStateChanged) {
-      auth.onAuthStateChanged(fbUser => {
-        if (!fbUser) {
-          liveUserDoc = null;
-          return;
-        }
-        if (liveUserListener) liveUserListener();
-        liveUserListener = db.collection("users").doc(fbUser.uid).onSnapshot(doc => {
-          if (doc.exists) {
-            const d = doc.data();
-            liveUserDoc = { uid: fbUser.uid, ...d };
-            if (d.phoneVerified === true && d.phone) {
-              localStorage.setItem("bhm_pv_" + fbUser.uid, String(d.phone));
-            }
-            BHM.user = { ...(BHM.user || {}), ...liveUserDoc };
-            localStorage.setItem("bhm_user", JSON.stringify(BHM.user));
-            if (typeof window.onPageRender === "function") window.onPageRender();
-          }
-        });
-      });
-    }
-  }
-  startUserSync();
-
-  window.onPageRender = function() {
-    const u = getMergedUser();
-    if (!u || !u.uid) {
-      pMain.innerHTML = `<div class="box" style="text-align:center;padding:28px 18px"><h2 style="font-size:18px;font-weight:800;margin-bottom:6px">Baharagora Market Account</h2><p style="font-size:13px;color:var(--mut);margin-bottom:16px">Sign in with Google to verify your mobile number and manage orders.</p><a class="pbtn sky" href="login.html?next=profile.html">Login with Google</a></div>`;
-      return;
-    }
-
-    const ini = (u.name || "BM").split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2);
-    const isVerified = Boolean(u.phoneVerified === true && u.phone);
-    const hasPendingOtp = Boolean(u.pendingOtp && u.pendingPhone);
-    const lockInput = isVerified && !editingPhoneMode;
-    const displayPhone = (hasPendingOtp && !isVerified) ? u.pendingPhone : (editingPhoneMode && hasPendingOtp ? u.pendingPhone : (u.phone || ""));
-
-    pMain.innerHTML = `
-      <div class="pban">
-        <div class="avt">${u.photo ? `<img src="${esc(u.photo)}" style="width:100%;height:100%;object-fit:cover"/>` : ini}</div>
-        <div style="min-width:0;">
-          <h2 style="font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name)}</h2>
-          <p style="font-size:12px;color:rgba(255,255,255,.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.email)}</p>
-          <p style="font-size:12px;color:rgba(255,255,255,.85);margin-top:2px">+91 ${esc(u.phone || "Not Verified")}</p>
-          ${isVerified
-            ? `<span class="vbadge ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg> Verified Customer</span>`
-            : `<span class="vbadge no">Mobile Verification Pending</span>`
-          }
-        </div>
-      </div>
-
-      <div class="qgrid">
-        <a class="qcard" href="orders.html">
-          <div class="qico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-          <div><div class="qtt">My Orders (${BHM.orders.length})</div><div class="qsub">Track live &amp; past</div></div>
-        </a>
-        <a class="qcard" href="cart.html">
-          <div class="qico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
-          <div><div class="qtt">Saved Cart</div><div class="qsub">Checkout items</div></div>
-        </a>
-      </div>
-
-      <div class="box">
-        <div class="sec-h">
-          <span>Account &amp; Mobile Verification</span>
-          ${isVerified ? `<span style="font-size:11px;font-weight:800;color:var(--grnd);background:var(--grnl);padding:2px 8px;border-radius:999px;">OTP Verified</span>` : ""}
-        </div>
-        <form onsubmit="saveProf(event)">
-          <div class="fg">
-            <label class="fl">Full Name</label>
-            <input id="pNm" class="finp" value="${esc(u.name)}" required/>
-          </div>
-
-          <div class="fg">
-            <label class="fl">
-              <span>Mobile Number (10 Digits)</span>
-              ${isVerified ? `<span style="color:var(--grnd);">Verified</span>` : `<span style="color:var(--gold);">OTP Required</span>`}
-            </label>
-            <div class="ph-row">
-              <input id="pPh" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" value="${esc(displayPhone)}" ${lockInput ? "readonly" : ""} placeholder="Enter 10-digit WhatsApp number" required/>
-              ${lockInput
-                ? `<button type="button" class="otp-req-btn chg" onclick="enableChangePhone()">Change</button>`
-                : `<button type="button" class="otp-req-btn" id="reqOtpBtn" onclick="requestManualOtp()">${hasPendingOtp ? "Resend OTP" : "Get OTP"}</button>`
-              }
-            </div>
-          </div>
-
-          <div class="otp-box ${(!lockInput && hasPendingOtp) ? "open" : ""}" id="otpBox">
-            <div class="otp-hint">
-              OTP requested for <strong>+91 ${esc(u.pendingPhone || "")}</strong>. Our Baharagora Market team will send your 4-digit OTP on WhatsApp shortly. Enter it below to verify permanently:
-            </div>
-            <div class="otp-row">
-              <input id="otpInput" type="tel" maxlength="4" pattern="[0-9]{4}" class="otp-inp" placeholder="4-Digit OTP" />
-              <button type="button" class="otp-ver-btn" id="verOtpBtn" onclick="verifyManualOtp()">Verify OTP</button>
-            </div>
-          </div>
-
-          <div class="fg">
-            <label class="fl">Baharagora Delivery Address</label>
-            <input id="pAd" class="finp" value="${esc(u.address || "")}" placeholder="Village / Mohalla / Landmark in Baharagora" required/>
-          </div>
-
-          <button type="submit" class="pbtn">Save Name &amp; Address</button>
-        </form>
-      </div>
-
-      <div class="box">
-        <div class="sec-h"><span>Help, Support &amp; Information</span></div>
-        <div class="menu-list">
-          <button type="button" class="mitem" onclick="openSupportModal('contact')">
-            <div class="mleft">
-              <div class="mico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-              <div><div class="mtt">Contact Us &amp; WhatsApp Help</div><div class="msub">Order support, OTP help &amp; complaints</div></div>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-
-          <button type="button" class="mitem" onclick="openSupportModal('delivery')">
-            <div class="mleft">
-              <div class="mico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
-              <div><div class="mtt">Delivery Charges &amp; Timing</div><div class="msub">45 mins delivery &amp; First 3 deliveries free</div></div>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-
-          <a class="mitem" href="https://baharagora-online-stores.onrender.com" target="_blank" rel="noopener">
-            <div class="mleft">
-              <div class="mico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-              <div><div class="mtt">Register Your Store on BG Market</div><div class="msub">Open your online shop in Baharagora</div></div>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-
-          <a class="mitem" href="https://baharagora-delivery-patner.onrender.com" target="_blank" rel="noopener">
-            <div class="mleft">
-              <div class="mico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-              <div><div class="mtt">Join as Delivery Partner</div><div class="msub">Earn Rs. 20 per delivery in Baharagora</div></div>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-
-          <button type="button" class="mitem" onclick="openSupportModal('terms')">
-            <div class="mleft">
-              <div class="mico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-              <div><div class="mtt">Terms, Cancellation &amp; Privacy</div><div class="msub">Customer safety &amp; order rules</div></div>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <button type="button" class="dbtn" onclick="signOutUser()">Sign Out</button>
-    `;
-  };
-
-  function enableChangePhone() {
-    editingPhoneMode = true;
-    window.onPageRender();
-    setTimeout(() => {
-      const inp = document.getElementById("pPh");
-      if (inp) { inp.focus(); inp.select(); }
-    }, 50);
-  }
-
-  async function requestManualOtp() {
-    const fbUser = auth.currentUser;
-    if (!fbUser) return;
-    const rawPhone = (document.getElementById("pPh").value || "").trim();
-    if (!/^[0-9]{10}$/.test(rawPhone)) {
-      alert("Please enter a valid 10-digit mobile number first.");
-      return;
-    }
-
-    const btn = document.getElementById("reqOtpBtn");
-    btn.disabled = true;
-    try {
-      const dupSnap = await db.collection("users").where("phone", "==", rawPhone).get();
-      let alreadyUsed = false;
-      dupSnap.forEach(doc => {
-        const d = doc.data();
-        if (doc.id !== fbUser.uid && d.phoneVerified === true) {
-          alreadyUsed = true;
-        }
-      });
-
-      if (alreadyUsed) {
-        alert("This mobile number is already registered and verified with another Baharagora Market account. Please use a different number.");
-        btn.disabled = false;
-        return;
-      }
-
-      const curU = getMergedUser() || {};
-      const otpCode = (curU.pendingPhone === rawPhone && curU.pendingOtp)
-        ? String(curU.pendingOtp)
-        : String(Math.floor(1000 + Math.random() * 9000));
-
-      await db.collection("users").doc(fbUser.uid).set({
-        pendingPhone: rawPhone,
-        pendingOtp: otpCode,
-        otpRequestedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true });
-
-      liveUserDoc = { ...(liveUserDoc || {}), uid: fbUser.uid, pendingPhone: rawPhone, pendingOtp: otpCode };
-      BHM.user = { ...(BHM.user || {}), pendingPhone: rawPhone, pendingOtp: otpCode };
-      localStorage.setItem("bhm_user", JSON.stringify(BHM.user));
-      editingPhoneMode = true;
-      window.onPageRender();
-      BHM.toast("OTP requested! Check WhatsApp shortly.");
-    } catch (err) {
-      alert(err.message || "Could not request OTP.");
-      btn.disabled = false;
-    }
-  }
-
-  async function verifyManualOtp() {
-    const fbUser = auth.currentUser;
-    if (!fbUser) return;
-    const entered = (document.getElementById("otpInput").value || "").trim();
-    if (!/^[0-9]{4}$/.test(entered)) {
-      alert("Please enter the 4-digit OTP sent to your WhatsApp.");
-      return;
-    }
-
-    const btn = document.getElementById("verOtpBtn");
-    btn.disabled = true;
-    try {
-      const snap = await db.collection("users").doc(fbUser.uid).get();
-      const fresh = snap.exists ? snap.data() : (getMergedUser() || {});
-      if (!fresh.pendingOtp || String(fresh.pendingOtp) !== entered) {
-        alert("Invalid 4-digit OTP. Please check the OTP sent by Baharagora Market Admin on WhatsApp.");
-        btn.disabled = false;
-        return;
-      }
-
-      const verifiedPhone = fresh.pendingPhone || (document.getElementById("pPh").value || "").trim();
-      const currentName = (document.getElementById("pNm").value || fresh.name || "").trim();
-      const currentAddr = (document.getElementById("pAd").value || fresh.address || "").trim();
-
-      await db.collection("users").doc(fbUser.uid).set({
-        name: currentName,
-        address: currentAddr,
-        phone: verifiedPhone,
-        phoneVerified: true,
-        kycDone: Boolean(currentName && currentAddr && verifiedPhone),
-        pendingOtp: firebase.firestore.FieldValue.delete(),
-        pendingPhone: firebase.firestore.FieldValue.delete(),
-        verifiedAt: firebase.firestore.FieldValue.serverTimestamp(),
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true });
-
-      // Persist verified status reliably across refreshes
-      localStorage.setItem("bhm_pv_" + fbUser.uid, String(verifiedPhone));
-      liveUserDoc = {
-        ...(liveUserDoc || {}),
-        uid: fbUser.uid,
-        name: currentName,
-        address: currentAddr,
-        phone: verifiedPhone,
-        phoneVerified: true
-      };
-      delete liveUserDoc.pendingOtp;
-      delete liveUserDoc.pendingPhone;
-
-      BHM.user = { ...(BHM.user || {}), ...liveUserDoc };
-      delete BHM.user.pendingOtp;
-      delete BHM.user.pendingPhone;
-      localStorage.setItem("bhm_user", JSON.stringify(BHM.user));
-
-      editingPhoneMode = false;
-      window.onPageRender();
-      BHM.toast("Mobile Number Verified!");
-    } catch (err) {
-      alert(err.message || "OTP verification failed.");
-      btn.disabled = false;
-    }
-  }
-
-  async function saveProf(e) {
-    e.preventDefault();
-    const fbUser = auth.currentUser;
-    if (!fbUser) return;
-    const u = getMergedUser() || {};
-    const nameVal = pNm.value.trim();
-    const addrVal = pAd.value.trim();
-    const phoneInputVal = pPh.value.trim();
-
-    if (!u.phoneVerified || u.phone !== phoneInputVal) {
-      alert("Please verify your mobile number using the Get OTP button before saving.");
-      return;
-    }
-
-    await db.collection("users").doc(fbUser.uid).set({
-      name: nameVal,
-      address: addrVal,
-      phone: phoneInputVal,
-      phoneVerified: true,
-      kycDone: true,
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
-
-    localStorage.setItem("bhm_pv_" + fbUser.uid, String(phoneInputVal));
-    liveUserDoc = { ...(liveUserDoc || {}), uid: fbUser.uid, name: nameVal, address: addrVal, phone: phoneInputVal, phoneVerified: true, kycDone: true };
-    BHM.user = { ...(BHM.user || {}), ...liveUserDoc };
-    localStorage.setItem("bhm_user", JSON.stringify(BHM.user));
-    BHM.updateHeader();
-    window.onPageRender();
-    BHM.toast("Profile saved");
-  }
-
-  function openSupportModal(type) {
-    const titleEl = document.getElementById("imTitle");
-    const bodyEl = document.getElementById("imBody");
-    const btnsEl = document.getElementById("imBtns");
-    const u = getMergedUser();
-
-    if (type === "contact") {
-      titleEl.textContent = "Contact Baharagora Market";
-      bodyEl.textContent = "Need help with your 4-digit mobile OTP verification, active delivery, or store inquiry in Baharagora? Reach out directly to our local support desk:";
-      btnsEl.innerHTML = `
-        <a class="im-btn" href="https://wa.me/919999999999?text=${encodeURIComponent("Hello Baharagora Market Support, I need help with my account (" + (u ? u.email : "") + ").")}" target="_blank" rel="noopener">Chat on WhatsApp Support</a>
-        <a class="im-btn dark" href="mailto:itschandu47@gmail.com">Email Support</a>
-      `;
-    } else if (type === "delivery") {
-      titleEl.textContent = "Delivery Fee & Timing Policy";
-      bodyEl.innerHTML = "<strong>First 3 Deliveries:</strong> Completely Free!<br/><br/><strong>Standard Delivery:</strong> 45 mins delivery, flat Rs. 20 across Baharagora town &amp; nearby areas.<br/><br/><strong>Late-Night Service (10:00 PM – 6:00 AM):</strong> +Rs. 15 late-night rider allowance applies automatically.<br/><br/><strong>Bulk Savings:</strong> Buy bulk quantities on eligible items for automatic wholesale discounts.";
-      btnsEl.innerHTML = `<button type="button" class="im-btn dark" onclick="closeInfoModal()">Got It</button>`;
-    } else {
-      titleEl.textContent = "Terms & Privacy Policy";
-      bodyEl.innerHTML = "<strong>1. Verified Accounts:</strong> One verified mobile number is linked to one customer account to prevent fake orders.<br/><br/><strong>2. Order Lock:</strong> Once a store accepts and packs your order or marks it Delivered/Cancelled, status is locked.<br/><br/><strong>3. Data Privacy:</strong> Your phone and Baharagora address are shared only with the fulfilling store and assigned delivery partner.";
-      btnsEl.innerHTML = `<button type="button" class="im-btn dark" onclick="closeInfoModal()">Close</button>`;
-    }
-    document.getElementById("infoModal").classList.add("open");
-  }
-
-  function closeInfoModal() {
-    document.getElementById("infoModal").classList.remove("open");
-  }
-
-  async function signOutUser() {
-    const fbUser = auth.currentUser;
-    if (fbUser) localStorage.removeItem("bhm_pv_" + fbUser.uid);
-    await auth.signOut();
-    localStorage.removeItem("bhm_user");
-    location.href = "index.html";
-  }
+let editingPhone=false;
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+window.onPageRender=function(){
+  const u=BHM.user;if(!u||!u.uid){pMain.innerHTML='<div class="box" style="text-align:center"><h2 style="font-size:18px;font-weight:800;margin-bottom:8px">Baharagora Market</h2><a class="pbtn sky" href="login.html?next=profile.html">Login with Google</a></div>';return;}
+  const pv=Boolean(u.phoneVerified===true&&u.phone),pend=Boolean(u.pendingOtp&&u.pendingPhone),lock=pv&&!editingPhone;
+  pMain.innerHTML=`<div class="pban"><div class="avt">${u.photo?`<img src="${esc(u.photo)}" style="width:100%;height:100%;object-fit:cover"/>`:esc((u.name||"BM")[0])}</div><div><h2 style="font-size:17px;font-weight:800">${esc(u.name)}</h2><p style="font-size:12px">${esc(u.email)}</p><span class="vbadge ${pv?"ok":"no"}">${pv?"Verified Customer":"OTP Verification Pending"}</span></div></div><div class="box"><div class="sec-h"><span>Account &amp; OTP Verification</span></div><form onsubmit="saveProf(event)"><div class="fg"><label class="fl">Full Name</label><input id="pNm" class="finp" value="${esc(u.name)}" required/></div><div class="fg"><label class="fl"><span>Mobile (10 Digits)</span><span>${pv?"Verified":"OTP Needed"}</span></label><div class="ph-row"><input id="pPh" type="tel" maxlength="10" class="finp" value="${esc(pend&&!pv?u.pendingPhone:u.phone)}" ${lock?"readonly":""} required/>${lock?`<button type="button" class="otp-req-btn chg" onclick="editingPhone=true;window.onPageRender()">Change</button>`:`<button type="button" class="otp-req-btn" onclick="reqOtp()">${pend?"Resend":"Get OTP"}</button>`}</div></div><div class="otp-box ${!lock&&pend?"open":""}"><div style="font-size:12px;font-weight:700;color:var(--sky1)">Enter 4-digit OTP sent on WhatsApp for +91 ${esc(u.pendingPhone||"")}:</div><div class="otp-row"><input id="otpInput" maxlength="4" class="otp-inp" placeholder="4-Digit OTP"/><button type="button" class="otp-ver-btn" onclick="verOtp()">Verify</button></div></div><div class="fg"><label class="fl">Delivery Address</label><input id="pAd" class="finp" value="${esc(u.address)}" required/></div><button type="submit" class="pbtn">Save Profile</button></form></div><button type="button" class="dbtn" onclick="auth.signOut().then(()=>{localStorage.removeItem('bhm_user');location.href='index.html';})">Sign Out</button>`;
+};
+async function reqOtp(){
+  const fb=auth.currentUser,ph=pPh.value.trim();if(!fb||!/^[0-9]{10}$/.test(ph))return alert("Enter valid 10-digit number");
+  const code=(BHM.user.pendingPhone===ph&&BHM.user.pendingOtp)?BHM.user.pendingOtp:String(Math.floor(1000+Math.random()*9000));
+  await db.collection("users").doc(fb.uid).set({pendingPhone:ph,pendingOtp:code,otpRequestedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  BHM.user={...BHM.user,pendingPhone:ph,pendingOtp:code};localStorage.setItem("bhm_user",JSON.stringify(BHM.user));editingPhone=true;window.onPageRender();BHM.toast("OTP Requested!");
+}
+async function verOtp(){
+  const fb=auth.currentUser,val=otpInput.value.trim();if(!fb||!/^[0-9]{4}$/.test(val))return alert("Enter 4-digit OTP");
+  const snap=await db.collection("users").doc(fb.uid).get(),d=snap.exists?snap.data():{};
+  if(String(d.pendingOtp||"")!==val)return alert("Invalid OTP");
+  const ph=d.pendingPhone||pPh.value.trim();
+  await db.collection("users").doc(fb.uid).set({phone:ph,phoneVerified:true,kycDone:true,pendingOtp:firebase.firestore.FieldValue.delete(),pendingPhone:firebase.firestore.FieldValue.delete()},{merge:true});
+  localStorage.setItem("bhm_pv_"+fb.uid,ph);BHM.user={...BHM.user,phone:ph,phoneVerified:true};delete BHM.user.pendingOtp;delete BHM.user.pendingPhone;localStorage.setItem("bhm_user",JSON.stringify(BHM.user));editingPhone=false;window.onPageRender();BHM.toast("Verified!");
+}
+async function saveProf(e){
+  e.preventDefault();const fb=auth.currentUser;if(!fb||!BHM.user.phoneVerified)return alert("Verify OTP first");
+  await db.collection("users").doc(fb.uid).set({name:pNm.value.trim(),address:pAd.value.trim(),kycDone:true},{merge:true});
+  BHM.user={...BHM.user,name:pNm.value.trim(),address:pAd.value.trim()};localStorage.setItem("bhm_user",JSON.stringify(BHM.user));BHM.updateHeader();BHM.toast("Saved!");
+}
 </script>
 </body>
 </html>
