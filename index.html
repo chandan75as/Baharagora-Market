@@ -83,7 +83,7 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=6"></script>
+<script src="main.js?v=7"></script>
 <script>
 let deferredPrompt=null;
 const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
@@ -92,18 +92,28 @@ if(!isStandalone&&sessionStorage.getItem("bhm_inst_dismissed")!=="1")installBann
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;if(!isStandalone)installBanner.classList.add("v");});
 async function triggerPwaInstall(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else iosInstallModal.classList.add("open");}
 
+// Built-in YouTube ID Extractor (does not depend on main.js timing)
+function getYouTubeVideoId(url){
+  if(!url)return"";
+  const m=String(url).trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m?m[1]:(/^[a-zA-Z0-9_-]{11}$/.test(url.trim())?url.trim():"");
+}
+
 let cat="All",q="",sl=0,slideCount=0,popLang=localStorage.getItem("bhm_pop_lang")||"hi",ytPopupShown=false;
 let adminHomeCfg={banners:[],popularStoreIds:[],popups:[],ytVideoUrl:"",ytVideoRatio:"16/9"};
-try{const c=localStorage.getItem("bhm_home_cfg");if(c)adminHomeCfg=JSON.parse(c);}catch(e){}
+try{const c=localStorage.getItem("bhm_home_cfg");if(c)adminHomeCfg={...adminHomeCfg,...JSON.parse(c)};}catch(e){}
+
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const linkify=t=>esc(t).replace(/(https?:\/\/[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+\.onrender\.com[^\s<]*)/gi,m=>`<a href="${m.startsWith("http")?m:"https://"+m}" target="_blank" rel="noopener">${m}</a>`);
 const todayKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
 const getHiddenMap=()=>{try{return JSON.parse(localStorage.getItem("bhm_hidden_popups")||"{}");}catch(e){return{};}};
+
 function applyAvatar(u){const p=(u&&u.photoURL)||(window.BHM&&BHM.user&&BHM.user.photo)||"",ok=Boolean(u||(window.BHM&&BHM.user&&BHM.user.uid));[mAuth,dAuth].forEach(el=>{if(!el)return;const o=el.querySelector(".uavt");if(o)o.remove();if(ok&&p){el.classList.add("in");const i=document.createElement("img");i.className="uavt";i.src=p;i.referrerPolicy="no-referrer";i.onerror=function(){this.remove();};el.insertBefore(i,el.firstChild);}});}
 if(firebase.auth)firebase.auth().onAuthStateChanged(u=>applyAvatar(u));
 
 function goSl(i){if(!slideCount)return;sl=(i+slideCount)%slideCount;bTrk.style.transform=`translateX(-${sl*100}%)`;document.querySelectorAll(".dot").forEach((d,x)=>d.classList.toggle("a",x===sl));}
 setInterval(()=>goSl(sl+1),4000);
+
 function renderBanners(){
   const list=(adminHomeCfg.banners||[]).filter(b=>b&&b.image);
   if(!list.length){bannerWrap.classList.remove("v");slideCount=0;return;}
@@ -111,17 +121,25 @@ function renderBanners(){
   bTrk.innerHTML=list.map(b=>`<a class="bsl" href="${esc(b.link||"stores.html")}"><img class="bg-img" src="${esc(b.image)}" alt=""/>${(b.tag||b.title||b.sub)?`<div class="bsl-ov">${b.tag?`<span class="btag">${esc(b.tag)}</span>`:""}${b.title?`<h2 class="btt">${esc(b.title)}</h2>`:""}${b.sub?`<p class="bdsc">${esc(b.sub)}</p>`:""}</div>`:""}</a>`).join("");
   bDots.innerHTML=list.length>1?list.map((_,i)=>`<button class="dot ${i===0?"a":""}" onclick="goSl(${i})"></button>`).join(""):"";
 }
+
 function maybeShowYtPopup(url,ratio){
-  if(ytPopupShown||!url||!window.BHM||!BHM.extractYTId)return;
-  const id=BHM.extractYTId(url);if(!id||localStorage.getItem("bhm_yt_hide_"+id)===todayKey())return;
+  if(ytPopupShown||!url)return;
+  const id=getYouTubeVideoId(url);
+  if(!id||localStorage.getItem("bhm_yt_hide_"+id)===todayKey())return;
   ytPopupShown=true;
   const isShort=ratio==="9/16";
   ytPopupBox.style.maxWidth=isShort?"300px":"420px";
   ytFrameBox.style.aspectRatio=isShort?"9/16":"16/9";
   ytFrameBox.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  ytPopupModal.dataset.vid=id;ytPopupModal.classList.add("open");
+  ytPopupModal.dataset.vid=id;
+  ytPopupModal.classList.add("open");
 }
-function closeYtPopup(){const id=ytPopupModal.dataset.vid;if(id&&ytDontShowChk.checked)localStorage.setItem("bhm_yt_hide_"+id,todayKey());ytFrameBox.innerHTML="";ytPopupModal.classList.remove("open");}
+function closeYtPopup(){
+  const id=ytPopupModal.dataset.vid;
+  if(id&&ytDontShowChk.checked)localStorage.setItem("bhm_yt_hide_"+id,todayKey());
+  ytFrameBox.innerHTML="";
+  ytPopupModal.classList.remove("open");
+}
 
 let popupQueue=[],popupIndex=0,popupStarted=false;
 function stopPopSpeech(){if("speechSynthesis" in window)speechSynthesis.cancel();ffPopSpeakBtn.classList.remove("speaking");ffPopSpeakBtn.textContent=popLang==="hi"?"सुनें":"Listen";}
@@ -148,19 +166,30 @@ function showPopup(){
 function closeCurrentPopup(){stopPopSpeech();const p=popupQueue[popupIndex];if(p&&ffDontShowChk.checked){const m=getHiddenMap();m[p.id]=todayKey();localStorage.setItem("bhm_hidden_popups",JSON.stringify(m));}popupIndex++;showPopup();}
 
 renderBanners();
+if(adminHomeCfg.ytVideoUrl)maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio);
+
 firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc=>{
   if(doc.exists){
     const d=doc.data();
-    adminHomeCfg={banners:d.banners||[],popularStoreIds:d.popularStoreIds||[],popups:d.popups||[],ytVideoUrl:d.ytVideoUrl||"",ytVideoRatio:d.ytVideoRatio||"16/9"};
+    adminHomeCfg={
+      banners:Array.isArray(d.banners)?d.banners:[],
+      popularStoreIds:Array.isArray(d.popularStoreIds)?d.popularStoreIds:[],
+      popups:Array.isArray(d.popups)?d.popups:[],
+      ytVideoUrl:d.ytVideoUrl||"",
+      ytVideoRatio:d.ytVideoRatio||"16/9"
+    };
     try{localStorage.setItem("bhm_home_cfg",JSON.stringify(adminHomeCfg));}catch(e){}
-    renderBanners();initPopups();
+    renderBanners();
+    initPopups();
     if(adminHomeCfg.ytVideoUrl)maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio);
     if(window.onPageRender)window.onPageRender();
   }
 });
+
 qInp.oninput=e=>{q=e.target.value;clrBtn.classList.toggle("v",q.length>0);window.onPageRender();};
 clrBtn.onclick=()=>{q="";qInp.value="";clrBtn.classList.remove("v");window.onPageRender();};
 catBar.onclick=e=>{const b=e.target.closest(".pill");if(!b)return;document.querySelectorAll(".pill").forEach(x=>x.classList.remove("a"));b.classList.add("a");cat=b.dataset.c;window.onPageRender();};
+
 window.onPageRender=function(){
   applyAvatar(firebase.auth?firebase.auth().currentUser:null);
   const active=((window.BHM&&BHM.stores)||[]).filter(s=>!s.isSuspended),ql=q.trim().toLowerCase();
