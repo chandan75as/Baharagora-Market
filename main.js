@@ -3,32 +3,57 @@ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
 const LOGO_URL="https://iili.io/oIW0Ilj.png";
 const FALLBACK_SVG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>';
+const DEFAULT_SETTINGS={deliveryFee:20,lateNightFee:15,platformFee:0,minGroceryOrder:99,restaurantAdvancePct:25,upiId:""};
 
 const BHM={
   stores:JSON.parse(localStorage.getItem("bhm_stores")||"[]"),
   cart:JSON.parse(localStorage.getItem("bhm_cart")||"{}"),
   orders:JSON.parse(localStorage.getItem("bhm_orders")||"[]"),
   user:JSON.parse(localStorage.getItem("bhm_user")||"null"),
+  settings:{...DEFAULT_SETTINGS,...JSON.parse(localStorage.getItem("bhm_settings")||"{}")},
   activeModalId:null,
+
+  extractYTId(url){
+    if(!url)return"";
+    const m=String(url).trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return m?m[1]:(/^[a-zA-Z0-9_-]{11}$/.test(url.trim())?url.trim():"");
+  },
+
+  showFullLoader(){
+    if(document.getElementById("bhmFullLoader"))return;
+    const svg=document.createElement("div");
+    svg.innerHTML='<svg style="display:none" aria-hidden="true"><defs><filter id="bhm-gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>';
+    const st=document.createElement("style");
+    st.textContent=`#bhmFullLoader{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#1E7CE0,#4AA6F8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .32s ease,visibility .32s ease}#bhmFullLoader.hide{opacity:0;visibility:hidden;pointer-events:none}.bg-logo-p{width:68px;height:68px;border-radius:50%;border:2.5px solid rgba(255,255,255,.9);overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.2)}.bg-logo-p img{width:100%;height:100%;object-fit:cover;display:block}.bhm-gc{position:relative;width:140px;height:48px;display:flex;align-items:center;justify-content:center;filter:url('#bhm-gooey')}.bhm-gd{position:absolute;width:20px;height:20px;border-radius:50%;background:#FFFFFF}.bhm-gdc{width:24px;height:24px;animation:bhmP 1.4s infinite}.bhm-gdl{animation:bhmL 1.4s infinite}.bhm-gdr{animation:bhmR 1.4s infinite}@keyframes bhmP{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}@keyframes bhmL{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}@keyframes bhmR{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}`;
+    document.head.appendChild(st);
+    const el=document.createElement("div");el.id="bhmFullLoader";
+    el.innerHTML=`<div class="bg-logo-p"><img src="${LOGO_URL}" alt="Baharagora Market"/></div><div style="color:#FFF;font-size:18px;font-weight:800">Baharagora Market</div><div class="bhm-gc"><div class="bhm-gd bhm-gdl"></div><div class="bhm-gd bhm-gdc"></div><div class="bhm-gd bhm-gdr"></div></div>`;
+    document.body.appendChild(svg);document.body.appendChild(el);
+    setTimeout(()=>this.hideFullLoader(),this.stores.length>0?320:1150);
+  },
+
+  hideFullLoader(){const el=document.getElementById("bhmFullLoader");if(el)el.classList.add("hide");},
 
   init(){
     this.setupPopups();this.updateHeader();this.updateBadge();
+    if(document.body.dataset.page!=="login")this.showFullLoader();
     if(window.onPageRender)window.onPageRender();
+
+    db.collection("settings").doc("platformConfig").onSnapshot(doc=>{
+      if(doc.exists){this.settings={...DEFAULT_SETTINGS,...doc.data()};try{localStorage.setItem("bhm_settings",JSON.stringify(this.settings));}catch(e){}if(window.onPageRender)window.onPageRender();}
+    },()=>{});
 
     db.collection("stores").onSnapshot(snap=>{
       this.stores=snap.docs.map(d=>({id:d.id,...d.data(),products:Array.isArray(d.data().products)?d.data().products:[]})).filter(s=>s.name);
       try{localStorage.setItem("bhm_stores",JSON.stringify(this.stores));}catch(e){}
       if(window.onPageRender)window.onPageRender();
-    },()=>{});
+      this.hideFullLoader();
+    },()=>this.hideFullLoader());
 
     auth.onAuthStateChanged(async fbUser=>{
       if(!fbUser){
-        this.user=null;this.orders=[];
-        localStorage.removeItem("bhm_user");localStorage.removeItem("bhm_orders");
-        this.updateHeader();
-        if(window.onAuthReady)window.onAuthReady(null);
-        if(window.onPageRender)window.onPageRender();
-        return;
+        this.user=null;this.orders=[];localStorage.removeItem("bhm_user");localStorage.removeItem("bhm_orders");
+        this.updateHeader();if(window.onAuthReady)window.onAuthReady(null);if(window.onPageRender)window.onPageRender();return;
       }
       let data=(this.user&&this.user.uid===fbUser.uid)?this.user:{};
       try{const doc=await db.collection("users").doc(fbUser.uid).get();if(doc.exists)data={...data,...doc.data()};}catch(e){}
@@ -46,12 +71,10 @@ const BHM={
       const page=document.body.dataset.page;
       if(!kycDone&&page!=="login"){location.href="login.html?next="+encodeURIComponent(location.pathname.split("/").pop()||"index.html");return;}
 
-      // Always overwrite localStorage orders even if Firestore has 0 orders
       db.collection("orders").where("uid","==",fbUser.uid).onSnapshot(snap=>{
         const list=snap.docs.map(d=>({id:d.id,...d.data()}));
         list.sort((a,b)=>(b.ts||0)-(a.ts||0));
-        this.orders=list;
-        try{localStorage.setItem("bhm_orders",JSON.stringify(list));}catch(e){}
+        this.orders=list;try{localStorage.setItem("bhm_orders",JSON.stringify(list));}catch(e){}
         if(window.onPageRender)window.onPageRender();
       },()=>{});
 
@@ -71,15 +94,12 @@ const BHM={
   toast(msg){const t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),2200);},
   getUnitPrice(p,qty){const bq=Number(p.bulkQty||0),bp=Number(p.bulkPrice||0);return(bq>=2&&bp>0&&qty>=bq)?bp:Number(p.price||0);},
   findProduct(id){
-    for(const s of this.stores){
-      const p=(s.products||[]).find(x=>x.id===id);
-      if(p)return{...p,storeName:s.name,storeId:s.id,storeTime:s.time||"45 mins",storeMinOrder:Number(s.minOrder||0)};
-    }
+    for(const s of this.stores){const p=(s.products||[]).find(x=>x.id===id);if(p)return{...p,storeName:s.name,storeId:s.id,storeCategory:s.category||"Grocery",storeTime:s.time||"45 mins",storeMinOrder:Number(s.minOrder||0)};}
     return null;
   },
+  isRestaurantCategory(cat){return/hotel|restaurant|cafe|dhaba|food/i.test(String(cat||""));},
   saveCart(){
-    localStorage.setItem("bhm_cart",JSON.stringify(this.cart));
-    this.updateBadge();if(window.onPageRender)window.onPageRender();
+    localStorage.setItem("bhm_cart",JSON.stringify(this.cart));this.updateBadge();if(window.onPageRender)window.onPageRender();
     if(this.activeModalId){const slot=document.getElementById("modalQtySlot");if(slot)slot.innerHTML=this.qtyBtn(this.activeModalId);}
   },
   updateBadge(){const n=Object.values(this.cart).reduce((a,b)=>a+Number(b||0),0),b=document.getElementById("cBdg");if(b){b.textContent=n;b.classList.toggle("h",n===0);}},
@@ -100,7 +120,7 @@ const BHM={
     st.textContent=`.bhm-ovl{position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.82);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px}.bhm-ovl.open{display:flex}.bhm-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(15,23,42,.88);color:#FFF;border:2px solid #FFF;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;font-weight:800}.bhm-lbox{position:relative;background:#1E7CE0;border:2px solid #FFF;border-radius:24px;padding:22px;max-width:340px;width:100%;text-align:center}.bhm-lbox img{width:100%;max-height:260px;object-fit:contain;border-radius:14px}.bhm-pmod{position:relative;background:#FFF;border-radius:22px;max-width:390px;width:100%;overflow:hidden}.bhm-pmi{width:100%;aspect-ratio:1/1;background:#F8FAFC;display:flex;align-items:center;justify-content:center;overflow:hidden}.bhm-pmi img{width:100%;height:100%;object-fit:contain}.pimg-sq{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;margin-bottom:8px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;cursor:pointer}.pimg-sq img{width:100%;height:100%;object-fit:contain;padding:4px}`;
     document.head.appendChild(st);
     const d=document.createElement("div");d.id="bhmPopups";
-    d.innerHTML=`<div class="bhm-ovl" id="logoOvl" onclick="if(event.target===this)this.classList.remove('open')"><div class="bhm-lbox"><button type="button" class="bhm-x" onclick="logoOvl.classList.remove('open')">X</button><img src="${LOGO_URL}" alt="Logo"/><div style="color:#FFF;font-size:17px;font-weight:800;margin-top:10px">Baharagora Market</div><div style="color:#EBF5FF;font-size:12px;margin-top:2px">BG Market is now online live</div></div></div><div class="bhm-ovl" id="prodOvl" onclick="if(event.target===this)BHM.closeProd()"><div class="bhm-pmod" id="prodModBox"></div></div>`;
+    d.innerHTML=`<div class="bhm-ovl" id="logoOvl" onclick="if(event.target===this)this.classList.remove('open')"><div class="bhm-lbox"><button type="button" class="bhm-x" onclick="logoOvl.classList.remove('open')">×</button><img src="${LOGO_URL}" alt="Logo"/><div style="color:#FFF;font-size:17px;font-weight:800;margin-top:10px">Baharagora Market</div><div style="color:#EBF5FF;font-size:12px;margin-top:2px">BG Market is now online live</div></div></div><div class="bhm-ovl" id="prodOvl" onclick="if(event.target===this)BHM.closeProd()"><div class="bhm-pmod" id="prodModBox"></div></div>`;
     document.body.appendChild(d);
   },
   openLogo(e){if(e){e.preventDefault();e.stopPropagation();}document.getElementById("logoOvl").classList.add("open");},
@@ -108,7 +128,7 @@ const BHM={
     if(e){e.preventDefault();e.stopPropagation();}
     const p=this.findProduct(id);if(!p)return;this.activeModalId=id;
     const hb=Number(p.bulkQty||0)>=2&&Number(p.bulkPrice||0)>0;
-    document.getElementById("prodModBox").innerHTML=`<button type="button" class="bhm-x" onclick="BHM.closeProd()">X</button><div class="bhm-pmi">${p.image?`<img src="${p.image}" alt="" onerror="this.style.display='none'"/>`:FALLBACK_SVG}</div><div style="padding:16px"><a href="store.html?id=${p.storeId}" style="display:inline-block;font-size:11px;font-weight:800;color:#1E7CE0;background:#EBF5FF;padding:3px 8px;border-radius:6px;margin-bottom:6px">${p.storeName} • ${p.storeTime}</a><h3 style="font-size:17px;font-weight:800;margin-bottom:3px">${p.name}</h3><div style="font-size:13px;color:#64748B;margin-bottom:10px">Unit: <strong>${p.unit}</strong></div>${hb?`<div style="margin-bottom:10px"><span style="font-size:11.5px;font-weight:800;color:#2E9E55;background:#EAF9EF;padding:4px 8px;border-radius:6px">Offer: ${p.bulkQty}+ @ Rs. ${p.bulkPrice}/pc</span></div>`:""}<div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #E2E8F0"><strong style="font-size:19px">Rs. ${p.price}</strong><div id="modalQtySlot">${this.qtyBtn(p.id)}</div></div></div>`;
+    document.getElementById("prodModBox").innerHTML=`<button type="button" class="bhm-x" onclick="BHM.closeProd()">×</button><div class="bhm-pmi">${p.image?`<img src="${p.image}" alt="" onerror="this.style.display='none'"/>`:FALLBACK_SVG}</div><div style="padding:16px"><a href="store.html?id=${p.storeId}" style="display:inline-block;font-size:11px;font-weight:800;color:#1E7CE0;background:#EBF5FF;padding:3px 8px;border-radius:6px;margin-bottom:6px">${p.storeName} • ${p.storeTime}</a><h3 style="font-size:17px;font-weight:800;margin-bottom:3px">${p.name}</h3><div style="font-size:13px;color:#64748B;margin-bottom:10px">Unit: <strong>${p.unit}</strong></div>${hb?`<div style="margin-bottom:10px"><span style="font-size:11.5px;font-weight:800;color:#2E9E55;background:#EAF9EF;padding:4px 8px;border-radius:6px">Offer: ${p.bulkQty}+ @ Rs. ${p.bulkPrice}/pc</span></div>`:""}<div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #E2E8F0"><strong style="font-size:19px">Rs. ${p.price}</strong><div id="modalQtySlot">${this.qtyBtn(p.id)}</div></div></div>`;
     document.getElementById("prodOvl").classList.add("open");
   },
   closeProd(){this.activeModalId=null;document.getElementById("prodOvl").classList.remove("open");}
