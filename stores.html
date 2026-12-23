@@ -21,24 +21,23 @@ a{text-decoration:none;color:inherit}
 .sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(min-width:640px){.sg4{gap:14px}}.stile{background:var(--w);border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}.spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}.spic svg{width:54%;height:54%}.spic img{width:100%;height:100%;object-fit:cover}.sbod{padding:7px 6px;text-align:center}.snm{font-size:11px;font-weight:800}.stm{font-size:9.5px;font-weight:700;color:var(--sky1)}
 .psec{margin-bottom:20px;display:none}.psec.v{display:block}.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr)}}.pcard{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:10px;display:flex;flex-direction:column;justify-content:space-between}.pstag{font-size:10.5px;font-weight:800;color:var(--sky1)}.pnm{font-size:13.5px;font-weight:700}.pun{font-size:11.5px;color:var(--mut);margin-bottom:8px}.pbot{display:flex;align-items:center;justify-content:space-between}.ppr{font-size:14px;font-weight:800}.bbdg{font-size:9.5px;font-weight:700;color:#B45309;background:var(--goldl);padding:1px 5px;border-radius:4px}.addb{background:var(--grn);color:var(--w);border:none;font-size:12px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer}.qtyc{display:inline-flex;align-items:center;background:var(--grnd);color:var(--w);border-radius:9px;overflow:hidden}.qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px}.qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
 .emp{text-align:center;padding:36px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;color:var(--mut);display:none}.emp.v{display:block}
-.loader-wrap{display:none;flex-direction:column;align-items:center;justify-content:center;padding:42px 16px}.loader-wrap.v{display:flex}.gooey-container{position:relative;width:140px;height:64px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}.gooey-dot{position:absolute;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#34d399,#06b6d4)}.gooey-dot-center{width:26px;height:26px;background:linear-gradient(135deg,#10b981,#0284c7);animation:gooeyCenterPulse 1.8s infinite}.gooey-dot-left{animation:gooeyMoveLeft 1.8s infinite}.gooey-dot-right{animation:gooeyMoveRight 1.8s infinite}@keyframes gooeyCenterPulse{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}@keyframes gooeyMoveLeft{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}@keyframes gooeyMoveRight{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:.25s;z-index:300}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body data-page="stores">
-<svg style="display:none"><defs><filter id="gooey-effect"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>
 <header class="hd"><div class="hdi">
   <div class="br"><div class="bl"><div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div><a href="index.html"><div class="bt">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a></div><a class="abtn mo" id="mAuth" href="login.html"><span id="mAuthTxt">Login</span></a></div>
   <div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="qInp" class="sinp" placeholder="Search all stores or products..." autocomplete="off"/><button class="clr" id="clrBtn">X</button></div>
   <div class="do"><a class="abtn" id="dAuth" href="login.html"><span id="dAuthTxt">Login to Purchase</span></a></div>
 </div></header>
 <main class="ct">
-  <div class="cats" id="catBar"><button class="pill a" data-c="All">All</button><button class="pill" data-c="Grocery">Grocery</button><button class="pill" data-c="Bakery">Bakery</button><button class="pill" data-c="Beverages">Water &amp; Drinks</button><button class="pill" data-c="Pharmacy">Medical</button><button class="pill" data-c="Fresh">Fresh</button><button class="pill" data-c="Electronics">Electronics</button></div>
+  <div class="cats" id="catBar">
+    <button class="pill a" data-c="All">All</button><button class="pill" data-c="Grocery">Grocery</button><button class="pill" data-c="Restaurant">Hotel &amp; Restaurant</button><button class="pill" data-c="Bakery">Bakery</button><button class="pill" data-c="Beverages">Water &amp; Drinks</button><button class="pill" data-c="Pharmacy">Medical</button><button class="pill" data-c="Fresh">Fresh</button><button class="pill" data-c="Electronics">Electronics</button>
+  </div>
   <div class="psec" id="pSec"><div class="shd"><h2 class="stt">Matching Products</h2><span class="scnt" id="pCnt">0</span></div><div class="pgrid" id="pGrid"></div></div>
   <div class="shd"><h2 class="stt">All Stores in Baharagora</h2><span class="scnt" id="sCnt">0</span></div>
-  <div class="loader-wrap v" id="storesLoader"><div class="gooey-container"><div class="gooey-dot gooey-dot-left"></div><div class="gooey-dot gooey-dot-center"></div><div class="gooey-dot gooey-dot-right"></div></div></div>
-  <div class="sg4" id="sGrid" style="display:none"></div>
+  <div class="sg4" id="sGrid"></div>
   <div class="emp" id="empBox"><strong>No stores or products found</strong></div>
 </main>
 <div class="toast" id="toast"></div>
@@ -52,11 +51,10 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=5"></script>
+<script src="main.js?v=6"></script>
 <script>
-let cat="All",q="",loaderDone=false;
+let cat="All",q="";
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-setTimeout(()=>{loaderDone=true;storesLoader.classList.remove("v");sGrid.style.display="grid";if(window.onPageRender)window.onPageRender();},480);
 qInp.oninput=e=>{q=e.target.value;clrBtn.classList.toggle("v",q.length>0);window.onPageRender();};
 clrBtn.onclick=()=>{q="";qInp.value="";clrBtn.classList.remove("v");window.onPageRender();};
 catBar.onclick=e=>{const b=e.target.closest(".pill");if(!b)return;document.querySelectorAll(".pill").forEach(x=>x.classList.remove("a"));b.classList.add("a");cat=b.dataset.c;window.onPageRender();};
@@ -64,8 +62,7 @@ window.onPageRender=function(){
   const active=((window.BHM&&BHM.stores)||[]).filter(s=>!s.isSuspended),ql=q.trim().toLowerCase();
   if(ql){const m=[];active.forEach(s=>(s.products||[]).forEach(p=>{if((p.name||"").toLowerCase().includes(ql)||(s.name||"").toLowerCase().includes(ql))m.push({...p,sn:s.name,sid:s.id});}));pSec.classList.toggle("v",m.length>0);pCnt.textContent=m.length+" items";pGrid.innerHTML=m.map(p=>BHM.cardHTML(p,true)).join("");}else pSec.classList.remove("v");
   const fl=active.filter(s=>(cat==="All"||s.category===cat)&&(!ql||(s.name||"").toLowerCase().includes(ql)||(s.products||[]).some(p=>(p.name||"").toLowerCase().includes(ql))));
-  sCnt.textContent=fl.length+" Stores";
-  if(loaderDone){storesLoader.classList.remove("v");sGrid.style.display=fl.length?"grid":"none";empBox.classList.toggle("v",fl.length===0);}
+  sCnt.textContent=fl.length+" Stores";empBox.classList.toggle("v",fl.length===0);
   sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${esc(s.id)}"><div class="spic" style="background:${esc(s.bg||"#1E7CE0")}">${s.logo?`<img src="${esc(s.logo)}" alt="" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>`:""}<div style="display:${s.logo?"none":"flex"};width:100%;height:100%;align-items:center;justify-content:center">${s.svg||""}</div></div><div class="sbod"><h3 class="snm">${esc(s.name)}</h3><span class="stm">${esc(s.time||"45 mins")}</span></div></a>`).join("");
 };
 </script>
