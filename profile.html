@@ -35,14 +35,28 @@ a{text-decoration:none;color:inherit}
 <script>
 let editingPhone=false;
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function getInstantUser(){
+  if(window.BHM&&BHM.user&&BHM.user.uid)return BHM.user;
+  try{const r=localStorage.getItem("bhm_user");if(r){const p=JSON.parse(r);if(p&&p.uid)return p;}}catch(e){}
+  return null;
+}
 window.onPageRender=function(){
-  const u=BHM.user;if(!u||!u.uid){pMain.innerHTML='<div class="box" style="text-align:center"><h2 style="font-size:18px;font-weight:800;margin-bottom:8px">Baharagora Market</h2><a class="pbtn sky" href="login.html?next=profile.html">Login with Google</a></div>';return;}
+  const u=getInstantUser();
+  if(!u||!u.uid){
+    if(typeof auth!=="undefined"&&auth.currentUser===null&&document.readyState==="complete"){
+      pMain.innerHTML='<div class="box" style="text-align:center"><h2 style="font-size:18px;font-weight:800;margin-bottom:8px">Baharagora Market</h2><a class="pbtn sky" href="login.html?next=profile.html">Login with Google</a></div>';
+    }else{pMain.innerHTML="";}
+    return;
+  }
   const pv=Boolean(u.phoneVerified===true&&u.phone),pend=Boolean(u.pendingOtp&&u.pendingPhone),lock=pv&&!editingPhone;
   pMain.innerHTML=`<div class="pban"><div class="avt">${u.photo?`<img src="${esc(u.photo)}" style="width:100%;height:100%;object-fit:cover"/>`:esc((u.name||"BM")[0])}</div><div><h2 style="font-size:17px;font-weight:800">${esc(u.name)}</h2><p style="font-size:12px">${esc(u.email)}</p><span class="vbadge ${pv?"ok":"no"}">${pv?"Verified Customer":"OTP Verification Pending"}</span></div></div><div class="box"><div class="sec-h"><span>Account &amp; OTP Verification</span></div><form onsubmit="saveProf(event)"><div class="fg"><label class="fl">Full Name</label><input id="pNm" class="finp" value="${esc(u.name)}" required/></div><div class="fg"><label class="fl"><span>Mobile (10 Digits)</span><span>${pv?"Verified":"OTP Needed"}</span></label><div class="ph-row"><input id="pPh" type="tel" maxlength="10" class="finp" value="${esc(pend&&!pv?u.pendingPhone:u.phone)}" ${lock?"readonly":""} required/>${lock?`<button type="button" class="otp-req-btn chg" onclick="editingPhone=true;window.onPageRender()">Change</button>`:`<button type="button" class="otp-req-btn" onclick="reqOtp()">${pend?"Resend":"Get OTP"}</button>`}</div></div><div class="otp-box ${!lock&&pend?"open":""}"><div style="font-size:12px;font-weight:700;color:var(--sky1)">Enter 4-digit OTP sent on WhatsApp for +91 ${esc(u.pendingPhone||"")}:</div><div class="otp-row"><input id="otpInput" maxlength="4" class="otp-inp" placeholder="4-Digit OTP"/><button type="button" class="otp-ver-btn" onclick="verOtp()">Verify</button></div></div><div class="fg"><label class="fl">Delivery Address</label><input id="pAd" class="finp" value="${esc(u.address)}" required/></div><button type="submit" class="pbtn">Save Profile</button></form></div><button type="button" class="dbtn" onclick="auth.signOut().then(()=>{localStorage.removeItem('bhm_user');location.href='index.html';})">Sign Out</button>`;
 };
+window.onPageRender();
+
 async function reqOtp(){
   const fb=auth.currentUser,ph=pPh.value.trim();if(!fb||!/^[0-9]{10}$/.test(ph))return alert("Enter valid 10-digit number");
-  const code=(BHM.user.pendingPhone===ph&&BHM.user.pendingOtp)?BHM.user.pendingOtp:String(Math.floor(1000+Math.random()*9000));
+  const u=getInstantUser()||{};
+  const code=(u.pendingPhone===ph&&u.pendingOtp)?u.pendingOtp:String(Math.floor(1000+Math.random()*9000));
   await db.collection("users").doc(fb.uid).set({pendingPhone:ph,pendingOtp:code,otpRequestedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
   BHM.user={...BHM.user,pendingPhone:ph,pendingOtp:code};localStorage.setItem("bhm_user",JSON.stringify(BHM.user));editingPhone=true;window.onPageRender();BHM.toast("OTP Requested!");
 }
@@ -55,7 +69,7 @@ async function verOtp(){
   localStorage.setItem("bhm_pv_"+fb.uid,ph);BHM.user={...BHM.user,phone:ph,phoneVerified:true};delete BHM.user.pendingOtp;delete BHM.user.pendingPhone;localStorage.setItem("bhm_user",JSON.stringify(BHM.user));editingPhone=false;window.onPageRender();BHM.toast("Verified!");
 }
 async function saveProf(e){
-  e.preventDefault();const fb=auth.currentUser;if(!fb||!BHM.user.phoneVerified)return alert("Verify OTP first");
+  e.preventDefault();const fb=auth.currentUser,u=getInstantUser()||{};if(!fb||!u.phoneVerified)return alert("Verify OTP first");
   await db.collection("users").doc(fb.uid).set({name:pNm.value.trim(),address:pAd.value.trim(),kycDone:true},{merge:true});
   BHM.user={...BHM.user,name:pNm.value.trim(),address:pAd.value.trim()};localStorage.setItem("bhm_user",JSON.stringify(BHM.user));BHM.updateHeader();BHM.toast("Saved!");
 }
