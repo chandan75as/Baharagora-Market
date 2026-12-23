@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
 <title>Profile - Baharagora Market</title>
 <style>
-:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07)}
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:88px}
 a{text-decoration:none;color:inherit}
@@ -13,15 +13,13 @@ a{text-decoration:none;color:inherit}
 .box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}.sec-h{font-size:14.5px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between}.fg{margin-bottom:11px}.fl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid var(--bd);font-size:13.5px;background:var(--bg)}.finp[readonly]{background:#F1F5F9}
 .ph-row{display:flex;gap:8px}.otp-req-btn{background:var(--sky1);color:var(--w);border:none;border-radius:11px;padding:0 14px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}.otp-req-btn.chg{background:var(--goldl);color:var(--gold)}.otp-box{background:var(--skyl);border:1.5px solid #93C5FD;border-radius:12px;padding:12px;margin-bottom:12px;display:none}.otp-box.open{display:block}.otp-row{display:flex;gap:8px;margin-top:8px}.otp-inp{width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--sky1);text-align:center;font-weight:800;letter-spacing:4px}.otp-ver-btn{background:var(--grn);color:var(--w);border:none;border-radius:10px;padding:0 16px;font-weight:800}
 .pbtn{width:100%;background:var(--grn);color:var(--w);border:none;padding:12.5px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;display:block;text-align:center}.pbtn.sky{background:var(--sky1)}.dbtn{width:100%;background:var(--dngt);color:var(--dng);border:1px solid #FECACA;padding:11px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer}
-.loader-wrap{display:flex;align-items:center;justify-content:center;padding:42px 16px}.gooey-container{position:relative;width:140px;height:64px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}.gooey-dot{position:absolute;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#34d399,#06b6d4)}.gooey-dot-center{width:26px;height:26px;background:linear-gradient(135deg,#10b981,#0284c7);animation:gooeyCenterPulse 1.8s infinite}.gooey-dot-left{animation:gooeyMoveLeft 1.8s infinite}.gooey-dot-right{animation:gooeyMoveRight 1.8s infinite}@keyframes gooeyCenterPulse{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}@keyframes gooeyMoveLeft{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}@keyframes gooeyMoveRight{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:.25s;z-index:400}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body data-page="profile">
-<svg style="display:none"><defs><filter id="gooey-effect"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>
 <header class="hd"><div class="hdi"><a href="index.html"><div class="btitle">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a><div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div></div></header>
-<main class="ct" id="pMain"><div class="loader-wrap"><div class="gooey-container"><div class="gooey-dot gooey-dot-left"></div><div class="gooey-dot gooey-dot-center"></div><div class="gooey-dot gooey-dot-right"></div></div></div></main>
+<main class="ct" id="pMain"></main>
 <div class="toast" id="toast"></div>
 <nav class="bnav"><div class="bni">
   <a class="nbtn" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
@@ -33,7 +31,7 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=5"></script>
+<script src="main.js?v=6"></script>
 <script>
 let editingPhone=false;
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
