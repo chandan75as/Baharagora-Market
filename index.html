@@ -40,9 +40,14 @@ a{text-decoration:none;color:inherit}
 .pstag{font-size:10.5px;font-weight:800;color:var(--sky1);margin-bottom:3px}.pnm{font-size:13.5px;font-weight:700}.pun{font-size:11.5px;color:var(--mut);margin-bottom:8px}.pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}.ppr{font-size:14px;font-weight:800}.bbdg{font-size:9.5px;font-weight:700;color:#B45309;background:var(--goldl);padding:1px 5px;border-radius:4px;display:inline-block}
 .addb{background:var(--grn);color:var(--w);border:none;font-size:12px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer}.qtyc{display:inline-flex;align-items:center;background:var(--grnd);color:var(--w);border-radius:9px;overflow:hidden}.qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px;cursor:pointer}.qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
 .emp{text-align:center;padding:36px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;color:var(--mut);display:none}.emp.v{display:block}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:.25s;z-index:300}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
-.ff-ov{position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(4px);z-index:450;display:none;align-items:center;justify-content:center;padding:18px}.ff-ov.open{display:flex}.ff-box{position:relative;width:100%;max-width:400px;background:var(--w);border-radius:20px;overflow:visible;border:2px solid var(--sky2)}.ff-close{position:absolute;top:-14px;right:-10px;width:36px;height:36px;border-radius:50%;background:#0F172A;color:var(--w);border:2.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:19px;font-weight:800}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(30,124,224,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}
+.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+.ff-ov{position:fixed;inset:0;background:rgba(15,23,42,.82);backdrop-filter:blur(4px);z-index:10000;display:none;align-items:center;justify-content:center;padding:18px}.ff-ov.open{display:flex}
+.ff-box{position:relative;width:100%;max-width:400px;background:var(--w);border-radius:20px;overflow:visible;border:2px solid var(--sky2)}
+.ff-close{position:absolute;top:-14px;right:-10px;width:38px;height:38px;border-radius:50%;background:#0F172A;color:var(--w);border:2.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:20px;font-weight:800}
 .ff-inner{border-radius:18px;overflow:hidden;background:var(--w)}.ff-banner{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--sky1),var(--sky2));display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--w);text-align:center;padding:14px}.ff-banner img{width:100%;height:100%;object-fit:cover;display:block}.ff-body{padding:14px 18px}.ff-top-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.ff-tag{font-size:10px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:3px 9px;border-radius:6px}.ff-tool-btn{border:1.5px solid #BFDBFE;background:var(--skyl);color:var(--sky1);font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;cursor:pointer}.ff-tool-btn.speaking{background:var(--grn);border-color:var(--grn);color:var(--w)}.ff-title{font-size:17px;font-weight:800;margin-bottom:6px}.ff-desc{font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:12px;word-break:break-word}.ff-desc a{color:var(--sky1);font-weight:700;text-decoration:underline}.ff-btns{display:flex;flex-direction:column;gap:8px}.ff-cta{display:block;width:100%;padding:11px;border-radius:11px;font-size:13px;font-weight:800;text-align:center;background:var(--grn);color:var(--w)}.ff-cta.sec{background:var(--sky1)}.ff-foot{padding:10px 18px;background:var(--bg);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut)}
 </style>
 </head>
@@ -67,9 +72,9 @@ a{text-decoration:none;color:inherit}
 
 <div class="ff-ov" id="iosInstallModal" onclick="this.classList.remove('open')"><div class="ff-box" onclick="event.stopPropagation()"><button type="button" class="ff-close" onclick="iosInstallModal.classList.remove('open')">×</button><div class="ff-inner"><div class="ff-body" style="text-align:center"><img src="https://iili.io/oIW0Ilj.png" style="width:62px;height:62px;border-radius:15px;margin-bottom:8px"/><h3 class="ff-title">Install Baharagora Market</h3><p class="ff-desc" style="margin:0">Tap browser <strong>Menu (⋮)</strong> or <strong>Share</strong> and select <strong>"Add to Home screen"</strong>.</p></div></div></div></div>
 
-<div class="ff-ov" id="ytPopupModal" style="z-index:480"><div class="ff-box" id="ytPopupBox" style="max-width:420px;background:#0F172A;border-color:#38BDF8"><button type="button" class="ff-close" onclick="closeYtPopup()" aria-label="Close">×</button><div style="border-radius:18px;overflow:hidden;background:#000"><div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div><div style="padding:10px 14px;background:#1E293B;color:#FFF;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700"><input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#4AA6F8"/><label for="ytDontShowChk" style="cursor:pointer">Don't show for today</label></div></div></div></div>
+<div class="ff-ov" id="ytPopupModal"><div class="ff-box" id="ytPopupBox" style="max-width:420px;background:#0F172A;border-color:#38BDF8"><button type="button" class="ff-close" onclick="closeYtPopup()" aria-label="Close">×</button><div style="border-radius:18px;overflow:hidden;background:#000"><div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div><div style="padding:10px 14px;background:#1E293B;color:#FFF;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700"><input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#4AA6F8"/><label for="ytDontShowChk" style="cursor:pointer">Don't show for today</label></div></div></div></div>
 
-<div class="ff-ov" id="ffPopupModal"><div class="ff-box"><button type="button" class="ff-close" onclick="closeCurrentPopup()">×</button><div class="ff-inner"><div class="ff-banner" id="ffPopBanner"></div><div class="ff-body"><div class="ff-top-tools"><span class="ff-tag" id="ffPopTag"></span><div style="display:flex;gap:5px"><button type="button" class="ff-tool-btn" id="ffPopSpeakBtn" onclick="speakCurrentPopup()">सुनें</button><button type="button" class="ff-tool-btn" id="ffPopLangBtn" onclick="togglePopupLang()">English</button></div></div><h3 class="ff-title" id="ffPopTitle"></h3><p class="ff-desc" id="ffPopDesc"></p><div class="ff-btns" id="ffPopBtns"></div></div><div class="ff-foot"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ffDontShowChk"/><span id="ffDontShowTxt">आज फिर न दिखाएं</span></label><span id="ffPopCounter">1 / 1</span></div></div></div></div>
+<div class="ff-ov" id="ffPopupModal" style="z-index:9998"><div class="ff-box"><button type="button" class="ff-close" onclick="closeCurrentPopup()">×</button><div class="ff-inner"><div class="ff-banner" id="ffPopBanner"></div><div class="ff-body"><div class="ff-top-tools"><span class="ff-tag" id="ffPopTag"></span><div style="display:flex;gap:5px"><button type="button" class="ff-tool-btn" id="ffPopSpeakBtn" onclick="speakCurrentPopup()">सुनें</button><button type="button" class="ff-tool-btn" id="ffPopLangBtn" onclick="togglePopupLang()">English</button></div></div><h3 class="ff-title" id="ffPopTitle"></h3><p class="ff-desc" id="ffPopDesc"></p><div class="ff-btns" id="ffPopBtns"></div></div><div class="ff-foot"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ffDontShowChk"/><span id="ffDontShowTxt">आज फिर न दिखाएं</span></label><span id="ffPopCounter">1 / 1</span></div></div></div></div>
 
 <div class="toast" id="toast"></div>
 <nav class="bnav"><div class="bni">
@@ -92,7 +97,6 @@ if(!isStandalone&&sessionStorage.getItem("bhm_inst_dismissed")!=="1")installBann
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;if(!isStandalone)installBanner.classList.add("v");});
 async function triggerPwaInstall(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else iosInstallModal.classList.add("open");}
 
-// Built-in YouTube ID Extractor (does not depend on main.js timing)
 function getYouTubeVideoId(url){
   if(!url)return"";
   const m=String(url).trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
@@ -165,9 +169,10 @@ function showPopup(){
 }
 function closeCurrentPopup(){stopPopSpeech();const p=popupQueue[popupIndex];if(p&&ffDontShowChk.checked){const m=getHiddenMap();m[p.id]=todayKey();localStorage.setItem("bhm_hidden_popups",JSON.stringify(m));}popupIndex++;showPopup();}
 
+// Load cached banners immediately
 renderBanners();
-if(adminHomeCfg.ytVideoUrl)maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio);
 
+// Live Firestore sync for Banners, Popups, & YouTube Video
 firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc=>{
   if(doc.exists){
     const d=doc.data();
@@ -181,7 +186,9 @@ firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc=>{
     try{localStorage.setItem("bhm_home_cfg",JSON.stringify(adminHomeCfg));}catch(e){}
     renderBanners();
     initPopups();
-    if(adminHomeCfg.ytVideoUrl)maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio);
+    if(adminHomeCfg.ytVideoUrl){
+      setTimeout(()=>maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio),600);
+    }
     if(window.onPageRender)window.onPageRender();
   }
 });
