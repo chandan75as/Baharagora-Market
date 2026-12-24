@@ -26,12 +26,25 @@ const DEFAULT_SETTINGS = {
   upiId: ""
 };
 
+const safeParse = (k, fb) => {
+  try {
+    const raw = localStorage.getItem(k);
+    return raw ? JSON.parse(raw) : fb;
+  } catch (e) {
+    return fb;
+  }
+};
+
+const esc = s => String(s || "").replace(/[&<>"']/g, m => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[m]));
+
 const BHM = {
-  stores: JSON.parse(localStorage.getItem("bhm_stores") || "[]"),
-  cart: JSON.parse(localStorage.getItem("bhm_cart") || "{}"),
-  orders: JSON.parse(localStorage.getItem("bhm_orders") || "[]"),
-  user: JSON.parse(localStorage.getItem("bhm_user") || "null"),
-  settings: { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem("bhm_settings") || "{}") },
+  stores: safeParse("bhm_stores", []),
+  cart: safeParse("bhm_cart", {}),
+  orders: safeParse("bhm_orders", []),
+  user: safeParse("bhm_user", null),
+  settings: { ...DEFAULT_SETTINGS, ...safeParse("bhm_settings", {}) },
   activeModalId: null,
 
   extractYTId(url) {
@@ -65,7 +78,7 @@ const BHM = {
     el.innerHTML = `<div class="bg-logo-p"><img src="${LOGO_URL}" alt="Baharagora Market"/></div><div style="color:#FFF;font-size:18px;font-weight:800">Baharagora Market</div><div class="bhm-gc"><div class="bhm-gd bhm-gdl"></div><div class="bhm-gd bhm-gdc"></div><div class="bhm-gd bhm-gdr"></div></div>`;
     document.body.appendChild(svg);
     document.body.appendChild(el);
-    setTimeout(() => this.hideFullLoader(), this.stores.length > 0 ? 320 : 1150);
+    setTimeout(() => this.hideFullLoader(), this.stores.length > 0 ? 300 : 1050);
   },
 
   hideFullLoader() {
@@ -114,37 +127,66 @@ const BHM = {
         return;
       }
 
-      let data = (this.user && this.user.uid === fbUser.uid) ? this.user : {};
+      const cached = (this.user && this.user.uid === fbUser.uid) ? this.user : {};
+      let data = { ...cached };
       try {
         const doc = await db.collection("users").doc(fbUser.uid).get();
-        if (doc.exists) data = { ...data, ...doc.data() };
+        if (doc.exists) {
+          const d = doc.data() || {};
+          data = {
+            ...data,
+            ...d,
+            name: d.name || data.name || "",
+            phone: d.phone || data.phone || "",
+            pendingPhone: d.pendingPhone !== undefined ? d.pendingPhone : (data.pendingPhone || ""),
+            pendingOtp: d.pendingOtp !== undefined ? d.pendingOtp : (data.pendingOtp || ""),
+            address: d.address || data.address || "",
+            phoneVerified: d.phoneVerified !== undefined ? (d.phoneVerified === true) : (data.phoneVerified === true),
+            kycDone: d.kycDone === true || data.kycDone === true
+          };
+        }
       } catch (e) {}
 
       const pvCache = localStorage.getItem("bhm_pv_" + fbUser.uid);
-      const phone = String(data.phone || "");
-      const phoneVerified = Boolean(data.phoneVerified === true || (pvCache && phone === pvCache));
+      const kycCache = localStorage.getItem("bhm_kyc_" + fbUser.uid) === "1";
+      const phone = String(data.phone || "").trim();
+      const pendingPhone = String(data.pendingPhone || "").trim();
+      const address = String(data.address || "").trim();
+      const phoneVerified = Boolean(data.phoneVerified === true || (pvCache && phone && phone === pvCache));
       if (phoneVerified && phone) localStorage.setItem("bhm_pv_" + fbUser.uid, phone);
 
-      const kycDone = Boolean(phone && data.address && data.address !== "Baharagora");
+      // Fixed KYC check: accept explicit kycDone, pendingPhone during OTP, and "Baharagora" address
+      const kycDone = Boolean(
+        data.kycDone === true ||
+        kycCache ||
+        ((phone || pendingPhone) && address)
+      );
+      if (kycDone) localStorage.setItem("bhm_kyc_" + fbUser.uid, "1");
+
       this.user = {
         uid: fbUser.uid,
-        name: String(data.name || fbUser.displayName || ""),
-        email: String(fbUser.email || data.email || ""),
-        photo: String(fbUser.photoURL || data.photo || ""),
+        name: String(data.name || fbUser.displayName || "").trim(),
+        email: String(fbUser.email || data.email || "").trim(),
+        photo: String(fbUser.photoURL || data.photo || "").trim(),
         phone,
         phoneVerified,
-        address: String(data.address || ""),
+        address,
         pendingOtp: data.pendingOtp || "",
-        pendingPhone: data.pendingPhone || "",
+        pendingPhone,
         kycDone
       };
-      localStorage.setItem("bhm_user", JSON.stringify(this.user));
+      try { localStorage.setItem("bhm_user", JSON.stringify(this.user)); } catch (e) {}
       this.updateHeader();
 
-      const page = document.body.dataset.page;
-      if (!kycDone && page !== "login") {
-        location.href = "login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() || "index.html");
-        return;
+      // Never trap users in a redirect loop & never kick them out of profile.html
+      const page = document.body.dataset.page || "";
+      const bounceKey = "bhm_kyc_bounce_" + fbUser.uid;
+      if (!kycDone && page !== "login" && page !== "profile") {
+        if (!sessionStorage.getItem(bounceKey)) {
+          sessionStorage.setItem(bounceKey, "1");
+          location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() || "index.html"));
+          return;
+        }
       }
 
       db.collection("orders").where("uid", "==", fbUser.uid).onSnapshot(snap => {
@@ -162,17 +204,18 @@ const BHM = {
 
   updateHeader() {
     const ok = Boolean(this.user && this.user.uid);
+    const firstName = (this.user && this.user.name) ? this.user.name.split(" ")[0] : "";
     const mBtn = document.getElementById("mAuth"), mTxt = document.getElementById("mAuthTxt");
     const dBtn = document.getElementById("dAuth"), dTxt = document.getElementById("dAuthTxt");
     if (mBtn && mTxt) {
       mBtn.classList.toggle("in", ok);
       mBtn.href = ok ? "profile.html" : "login.html";
-      mTxt.textContent = ok ? (this.user.name.split(" ")[0] || "Account") : "Login";
+      mTxt.textContent = ok ? (firstName || "Account") : "Login";
     }
     if (dBtn && dTxt) {
       dBtn.classList.toggle("in", ok);
       dBtn.href = ok ? "profile.html" : "login.html";
-      dTxt.textContent = ok ? (this.user.name.split(" ")[0] + " • Account") : "Login to Purchase";
+      dTxt.textContent = ok ? ((firstName || "Account") + " • Account") : "Login to Purchase";
     }
   },
 
@@ -251,7 +294,6 @@ const BHM = {
 
   cardHTML(p, showStore = false) {
     const hb = Number(p.bulkQty || 0) >= 2 && Number(p.bulkPrice || 0) > 0;
-    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     return `<div class="pcard"><div><div class="pimg-sq" onclick="BHM.openProd('${esc(p.id)}',event)">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${FALLBACK_SVG}</div>` : FALLBACK_SVG}</div>${showStore ? `<a href="store.html?id=${esc(p.sid)}" class="pstag" style="display:block">${esc(p.sn)}</a>` : ""}<div class="pnm" onclick="BHM.openProd('${esc(p.id)}',event)" style="cursor:pointer">${esc(p.name)}</div><div class="pun">${esc(p.unit)}</div></div><div class="pbot"><div><span class="ppr">Rs. ${Number(p.price || 0)}</span>${hb ? `<div><span class="bbdg" style="background:#EAF9EF;color:#2E9E55">${p.bulkQty}+ @ Rs. ${p.bulkPrice}</span></div>` : ""}${p.bazaar ? '<div><span class="bbdg">Bazaar Rate</span></div>' : ""}</div>${this.qtyBtn(p.id)}</div></div>`;
   },
 
@@ -277,7 +319,7 @@ const BHM = {
     if (!p) return;
     this.activeModalId = id;
     const hb = Number(p.bulkQty || 0) >= 2 && Number(p.bulkPrice || 0) > 0;
-    document.getElementById("prodModBox").innerHTML = `<button type="button" class="bhm-x" onclick="BHM.closeProd()">×</button><div class="bhm-pmi">${p.image ? `<img src="${p.image}" alt="" onerror="this.style.display='none'"/>` : FALLBACK_SVG}</div><div style="padding:16px"><a href="store.html?id=${p.storeId}" style="display:inline-block;font-size:11px;font-weight:800;color:#1E7CE0;background:#EBF5FF;padding:3px 8px;border-radius:6px;margin-bottom:6px">${p.storeName} • ${p.storeTime}</a><h3 style="font-size:17px;font-weight:800;margin-bottom:3px">${p.name}</h3><div style="font-size:13px;color:#64748B;margin-bottom:10px">Unit: <strong>${p.unit}</strong></div>${hb ? `<div style="margin-bottom:10px"><span style="font-size:11.5px;font-weight:800;color:#2E9E55;background:#EAF9EF;padding:4px 8px;border-radius:6px">Offer: ${p.bulkQty}+ @ Rs. ${p.bulkPrice}/pc</span></div>` : ""}<div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #E2E8F0"><strong style="font-size:19px">Rs. ${p.price}</strong><div id="modalQtySlot">${this.qtyBtn(p.id)}</div></div></div>`;
+    document.getElementById("prodModBox").innerHTML = `<button type="button" class="bhm-x" onclick="BHM.closeProd()">×</button><div class="bhm-pmi">${p.image ? `<img src="${esc(p.image)}" alt="" onerror="this.style.display='none'"/>` : FALLBACK_SVG}</div><div style="padding:16px"><a href="store.html?id=${esc(p.storeId)}" style="display:inline-block;font-size:11px;font-weight:800;color:#1E7CE0;background:#EBF5FF;padding:3px 8px;border-radius:6px;margin-bottom:6px">${esc(p.storeName)} • ${esc(p.storeTime)}</a><h3 style="font-size:17px;font-weight:800;margin-bottom:3px">${esc(p.name)}</h3><div style="font-size:13px;color:#64748B;margin-bottom:10px">Unit: <strong>${esc(p.unit)}</strong></div>${hb ? `<div style="margin-bottom:10px"><span style="font-size:11.5px;font-weight:800;color:#2E9E55;background:#EAF9EF;padding:4px 8px;border-radius:6px">Offer: ${p.bulkQty}+ @ Rs. ${p.bulkPrice}/pc</span></div>` : ""}<div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #E2E8F0"><strong style="font-size:19px">Rs. ${Number(p.price || 0)}</strong><div id="modalQtySlot">${this.qtyBtn(p.id)}</div></div></div>`;
     document.getElementById("prodOvl").classList.add("open");
   },
 
