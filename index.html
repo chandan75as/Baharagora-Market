@@ -27,6 +27,7 @@ a{text-decoration:none;color:inherit}
 .btr{display:flex;height:100%;transition:transform .5s cubic-bezier(.22,1,.36,1)}.bsl{min-width:100%;height:100%;position:relative;color:var(--w);display:block}.bsl img.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .bsl-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.04) 40%,rgba(15,23,42,.8) 100%);padding:15px 18px;display:flex;flex-direction:column;justify-content:flex-end}
 .btag{display:inline-block;width:fit-content;font-size:10px;font-weight:800;padding:3px 9px;border-radius:6px;background:rgba(30,124,224,.85);margin-bottom:4px}.btt{font-size:17px;font-weight:800}.bdsc{font-size:12px;color:rgba(255,255,255,.9)}
+.ban-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:rgba(15,23,42,.52);backdrop-filter:blur(4px);color:#FFF;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:12;transition:background .15s,transform .15s}.ban-arrow.v{display:flex}.ban-arrow:active{transform:translateY(-50%) scale(.92);background:rgba(15,23,42,.8)}.ban-arrow.prev{left:10px}.ban-arrow.next{right:10px}@media(min-width:640px){.ban-arrow{width:38px;height:38px}.ban-arrow.prev{left:14px}.ban-arrow.next{right:14px}}
 .dots{position:absolute;bottom:10px;right:14px;display:flex;gap:5px;z-index:10}.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.5);border:none;cursor:pointer}.dot.a{width:18px;background:var(--w)}
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:15px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 .pill{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--w);border:1px solid var(--bd);color:var(--txt);font-size:12.5px;font-weight:700;cursor:pointer}.pill.a{background:var(--sky1);color:var(--w);border-color:var(--sky1)}
@@ -60,7 +61,16 @@ a{text-decoration:none;color:inherit}
 
 <main class="ct">
   <div class="inst-card" id="installBanner"><div class="inst-l"><div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt=""/></div><div><div style="font-size:13px;font-weight:800">Baharagora Market App</div><div style="font-size:11px;color:var(--mut)">Install on Home Screen</div></div></div><div style="display:flex;gap:6px;align-items:center"><button type="button" class="inst-btn" onclick="triggerPwaInstall()">Install App</button><button type="button" class="inst-x" onclick="installBanner.classList.remove('v');sessionStorage.setItem('bhm_inst_dismissed','1')">×</button></div></div>
-  <div class="bw" id="bannerWrap"><div class="btr" id="bTrk"></div><div class="dots" id="bDots"></div></div>
+  <div class="bw" id="bannerWrap">
+    <div class="btr" id="bTrk"></div>
+    <button type="button" class="ban-arrow prev" id="bPrev" onclick="event.preventDefault();event.stopPropagation();goSl(sl-1)" aria-label="Previous Banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="ban-arrow next" id="bNext" onclick="event.preventDefault();event.stopPropagation();goSl(sl+1)" aria-label="Next Banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="dots" id="bDots"></div>
+  </div>
   <div class="cats" id="catBar">
     <button class="pill a" data-c="All">All</button><button class="pill" data-c="Grocery">Grocery</button><button class="pill" data-c="Restaurant">Hotel &amp; Restaurant</button><button class="pill" data-c="Bakery">Bakery</button><button class="pill" data-c="Beverages">Water &amp; Drinks</button><button class="pill" data-c="Pharmacy">Medical</button><button class="pill" data-c="Fresh">Fresh</button><button class="pill" data-c="Electronics">Electronics</button>
   </div>
@@ -88,8 +98,27 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=7"></script>
+<script src="main.js?v=9"></script>
 <script>
+// Enforce minimum 1-second compulsory full-screen loading animation
+const loaderStartTime=Date.now();
+let loaderHideTimer=null,loaderShownAt=loaderStartTime;
+if(window.BHM){
+  const origShowLoader=BHM.showFullLoader.bind(BHM);
+  const origHideLoader=BHM.hideFullLoader.bind(BHM);
+  BHM.showFullLoader=function(){
+    loaderShownAt=Date.now();
+    origShowLoader();
+  };
+  BHM.hideFullLoader=function(){
+    const wait=Math.max(0,1000-(Date.now()-loaderShownAt));
+    if(loaderHideTimer)clearTimeout(loaderHideTimer);
+    if(wait>0)loaderHideTimer=setTimeout(()=>origHideLoader(),wait);
+    else origHideLoader();
+  };
+}
+const waitAfterLoader=()=>Math.max(0,1050-(Date.now()-loaderShownAt));
+
 let deferredPrompt=null;
 const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -103,7 +132,7 @@ function getYouTubeVideoId(url){
   return m?m[1]:(/^[a-zA-Z0-9_-]{11}$/.test(url.trim())?url.trim():"");
 }
 
-let cat="All",q="",sl=0,slideCount=0,popLang=localStorage.getItem("bhm_pop_lang")||"hi",ytPopupShown=false;
+let cat="All",q="",sl=0,slideCount=0,bannerTimer=null,popLang=localStorage.getItem("bhm_pop_lang")||"hi",ytPopupShown=false;
 let adminHomeCfg={banners:[],popularStoreIds:[],popups:[],ytVideoUrl:"",ytVideoRatio:"16/9"};
 try{const c=localStorage.getItem("bhm_home_cfg");if(c)adminHomeCfg={...adminHomeCfg,...JSON.parse(c)};}catch(e){}
 
@@ -112,18 +141,73 @@ const linkify=t=>esc(t).replace(/(https?:\/\/[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+
 const todayKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
 const getHiddenMap=()=>{try{return JSON.parse(localStorage.getItem("bhm_hidden_popups")||"{}");}catch(e){return{};}};
 
-function applyAvatar(u){const p=(u&&u.photoURL)||(window.BHM&&BHM.user&&BHM.user.photo)||"",ok=Boolean(u||(window.BHM&&BHM.user&&BHM.user.uid));[mAuth,dAuth].forEach(el=>{if(!el)return;const o=el.querySelector(".uavt");if(o)o.remove();if(ok&&p){el.classList.add("in");const i=document.createElement("img");i.className="uavt";i.src=p;i.referrerPolicy="no-referrer";i.onerror=function(){this.remove();};el.insertBefore(i,el.firstChild);}});}
+// Immediately replace Login text with cached/authenticated user name & avatar
+function applyAvatar(u){
+  const bu=(window.BHM&&BHM.user)||null;
+  const p=(u&&u.photoURL)||(bu&&bu.photo)||"";
+  const ok=Boolean(u||(bu&&bu.uid));
+  const nm=((bu&&bu.name)||(u&&u.displayName)||"").trim();
+  const first=nm?nm.split(" ")[0]:"Account";
+  if(mAuth&&mAuthTxt){
+    mAuth.classList.toggle("in",ok);
+    mAuth.href=ok?"profile.html":"login.html";
+    mAuthTxt.textContent=ok?first:"Login";
+  }
+  if(dAuth&&dAuthTxt){
+    dAuth.classList.toggle("in",ok);
+    dAuth.href=ok?"profile.html":"login.html";
+    dAuthTxt.textContent=ok?(first+" • Account"):"Login to Purchase";
+  }
+  [mAuth,dAuth].forEach(el=>{
+    if(!el)return;
+    const o=el.querySelector(".uavt");
+    if(o)o.remove();
+    if(ok&&p){
+      el.classList.add("in");
+      const i=document.createElement("img");
+      i.className="uavt";
+      i.src=p;
+      i.referrerPolicy="no-referrer";
+      i.onerror=function(){this.remove();};
+      el.insertBefore(i,el.firstChild);
+    }
+  });
+}
+applyAvatar(null);
 if(firebase.auth)firebase.auth().onAuthStateChanged(u=>applyAvatar(u));
 
-function goSl(i){if(!slideCount)return;sl=(i+slideCount)%slideCount;bTrk.style.transform=`translateX(-${sl*100}%)`;document.querySelectorAll(".dot").forEach((d,x)=>d.classList.toggle("a",x===sl));}
-setInterval(()=>goSl(sl+1),4000);
+// Banner 5-second rotation + manual forward/backward reset
+function resetBannerTimer(){
+  if(bannerTimer){clearInterval(bannerTimer);bannerTimer=null;}
+  if(slideCount>1)bannerTimer=setInterval(()=>goSl(sl+1,false),5000);
+}
+function goSl(i,manual=true){
+  if(!slideCount)return;
+  sl=(i+slideCount)%slideCount;
+  bTrk.style.transform=`translateX(-${sl*100}%)`;
+  document.querySelectorAll(".dot").forEach((d,x)=>d.classList.toggle("a",x===sl));
+  if(manual)resetBannerTimer();
+}
 
 function renderBanners(){
   const list=(adminHomeCfg.banners||[]).filter(b=>b&&b.image);
-  if(!list.length){bannerWrap.classList.remove("v");slideCount=0;return;}
-  bannerWrap.classList.add("v");slideCount=list.length;
+  if(!list.length){
+    bannerWrap.classList.remove("v");
+    bPrev.classList.remove("v");
+    bNext.classList.remove("v");
+    slideCount=0;
+    resetBannerTimer();
+    return;
+  }
+  bannerWrap.classList.add("v");
+  slideCount=list.length;
+  if(sl>=slideCount)sl=0;
   bTrk.innerHTML=list.map(b=>`<a class="bsl" href="${esc(b.link||"stores.html")}"><img class="bg-img" src="${esc(b.image)}" alt=""/>${(b.tag||b.title||b.sub)?`<div class="bsl-ov">${b.tag?`<span class="btag">${esc(b.tag)}</span>`:""}${b.title?`<h2 class="btt">${esc(b.title)}</h2>`:""}${b.sub?`<p class="bdsc">${esc(b.sub)}</p>`:""}</div>`:""}</a>`).join("");
-  bDots.innerHTML=list.length>1?list.map((_,i)=>`<button class="dot ${i===0?"a":""}" onclick="goSl(${i})"></button>`).join(""):"";
+  bTrk.style.transform=`translateX(-${sl*100}%)`;
+  bDots.innerHTML=list.length>1?list.map((_,i)=>`<button type="button" class="dot ${i===sl?"a":""}" onclick="goSl(${i})"></button>`).join(""):"";
+  bPrev.classList.toggle("v",list.length>1);
+  bNext.classList.toggle("v",list.length>1);
+  resetBannerTimer();
 }
 
 function maybeShowYtPopup(url,ratio){
@@ -155,7 +239,14 @@ function speakCurrentPopup(){
   const u=new SpeechSynthesisUtterance(txt);u.lang=popLang==="hi"?"hi-IN":"en-IN";u.rate=.95;
   u.onstart=()=>{ffPopSpeakBtn.classList.add("speaking");ffPopSpeakBtn.textContent=popLang==="hi"?"रोकें":"Stop";};u.onend=u.onerror=stopPopSpeech;speechSynthesis.speak(u);
 }
-function initPopups(){const raw=Array.isArray(adminHomeCfg.popups)?adminHomeCfg.popups:[],elg=raw.filter(p=>p&&p.active!==false&&getHiddenMap()[p.id]!==todayKey());if(!popupStarted&&elg.length){popupStarted=true;popupQueue=elg;popupIndex=0;showPopup();}}
+function initPopups(){
+  const raw=Array.isArray(adminHomeCfg.popups)?adminHomeCfg.popups:[];
+  const elg=raw.filter(p=>p&&p.active!==false&&getHiddenMap()[p.id]!==todayKey());
+  if(!popupStarted&&elg.length){
+    popupStarted=true;popupQueue=elg;popupIndex=0;
+    setTimeout(showPopup,waitAfterLoader());
+  }
+}
 function showPopup(){
   stopPopSpeech();if(popupIndex>=popupQueue.length){ffPopupModal.classList.remove("open");return;}
   const p=popupQueue[popupIndex],hi=popLang==="hi",tt=hi?(p.titleHi||p.title||""):(p.title||p.titleHi||"");
@@ -169,10 +260,8 @@ function showPopup(){
 }
 function closeCurrentPopup(){stopPopSpeech();const p=popupQueue[popupIndex];if(p&&ffDontShowChk.checked){const m=getHiddenMap();m[p.id]=todayKey();localStorage.setItem("bhm_hidden_popups",JSON.stringify(m));}popupIndex++;showPopup();}
 
-// Load cached banners immediately
 renderBanners();
 
-// Live Firestore sync for Banners, Popups, & YouTube Video
 firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc=>{
   if(doc.exists){
     const d=doc.data();
@@ -187,7 +276,7 @@ firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc=>{
     renderBanners();
     initPopups();
     if(adminHomeCfg.ytVideoUrl){
-      setTimeout(()=>maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio),600);
+      setTimeout(()=>maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio),waitAfterLoader());
     }
     if(window.onPageRender)window.onPageRender();
   }
