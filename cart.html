@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
 <title>Cart - Baharagora Market</title>
+<meta name="robots" content="noindex, follow" />
 <style>
 :root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -39,7 +40,7 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=7"></script>
+<script src="main.js?v=10"></script>
 <script>
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 let groupedStores={},activeModalStoreId="",restaurantPayMode="advance25";
@@ -79,9 +80,7 @@ window.onPageRender=function(){
   const del=Number(cfg.deliveryFee??20),plat=Number(cfg.platformFee??0),hr=new Date().getHours(),ln=(hr>=22||hr<6)?Number(cfg.lateNightFee??15):0,tot=sub+del+plat+ln;
   const minGrocery=Number(cfg.minGroceryOrder??99),advPct=Number(cfg.restaurantAdvancePct??25),advAmount=Math.ceil((tot*advPct)/100),remCod=tot-advAmount;
 
-  // Per-store minimum order check (shopkeeper setting)
   const storeViolations=Object.values(groupedStores).filter(g=>g.minOrder>0&&g.subtotal<g.minOrder);
-  // Global fallback only applies to grocery stores where shopkeeper set 0
   const belowGroceryMin=(unrestrictedGrocerySub>0&&unrestrictedGrocerySub<minGrocery);
   const hasMinError=storeViolations.length>0||belowGroceryMin;
 
@@ -121,7 +120,6 @@ async function submitOrder(e,tot,hasHotel,advAmt,remCod){
     const us=await db.collection("users").doc(fbUser.uid).get(),ud=us.exists?us.data():{};
     if(ud.phoneVerified!==true||!ud.phone){alert("Please verify your mobile OTP on Profile page first.");return location.href="profile.html";}
 
-    // Re-calculate store subtotals & verify latest minOrder directly from Firestore
     const liveGroups={};
     const ids=new Set(),itemsDetailed=[],items=[];
     for(const [id,q] of Object.entries(BHM.cart)){
@@ -157,6 +155,14 @@ async function submitOrder(e,tot,hasHotel,advAmt,remCod){
     const data={id:orderId,uid:fbUser.uid,storeId:sIds[0]||"",storeIds:sIds,customer:name,email:fbUser.email||"",phone,address,items,itemsDetailed,total:tot,paymentPlan,advanceDue:hasHotel?(restaurantPayMode==="advance25"?advAmt:tot):0,codRemaining:hasHotel?(restaurantPayMode==="advance25"?remCod:0):tot,status:"Confirmed • Out in 45 mins",ts:Date.now(),date:new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
     await db.collection("users").doc(fbUser.uid).set({name,address,kycDone:true},{merge:true});
     await db.collection("orders").doc(orderId).set(data);
+    if(BHM.user){
+      BHM.user={...BHM.user,name,address,kycDone:true};
+      try{
+        localStorage.setItem("bhm_user",JSON.stringify(BHM.user));
+        localStorage.setItem("bhm_user_ts",String(Date.now()));
+        localStorage.setItem("bhm_kyc_"+fbUser.uid,"1");
+      }catch(err){}
+    }
     BHM.cart={};BHM.saveCart();location.href="orders.html";
   }catch(err){ordBtn.disabled=false;ordBtn.textContent="Place Order";alert(err.message);}
 }
