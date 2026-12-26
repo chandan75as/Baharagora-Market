@@ -2,8 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/><link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
-<title>Baharagora Market</title>
+<meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="Baharagora Market"/>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin/><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin/><link rel="preconnect" href="https://iili.io" crossorigin/>
+<link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
+<title>Baharagora Market - Online Grocery, Food &amp; Local Store Delivery</title>
+<meta name="description" content="Baharagora Market par Baharagora, East Singhbhum (Jharkhand 832101) ki local dukaanon se grocery, khana, bakery, medicine aur daily needs seedhe online order karein." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://baharagora-market.onrender.com/" />
+<meta name="google-site-verification" content="uPH_pWgTnYdaZMq67vu4a7yi0ZCO8Bqe5OGCi9yK1gE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Baharagora Market" />
+<meta property="og:title" content="Baharagora Market - Baharagora Local Online Delivery" />
+<meta property="og:description" content="Baharagora (832101) ki apni local dukaanon se grocery, hotel food, aur daily needs ghar baithe mangwayein." />
+<meta property="og:url" content="https://baharagora-market.onrender.com/" />
+<meta property="og:image" content="https://iili.io/oIW0Ilj.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Baharagora Market",
+  "alternateName": ["BG Market", "Baharagora Online Market", "Baharagora Online Stores"],
+  "url": "https://baharagora-market.onrender.com/"
+}
+</script>
 <style>
 :root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07);--sh2:0 8px 24px rgba(30,124,224,.12)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -41,6 +62,7 @@ a{text-decoration:none;color:inherit}
 .pstag{font-size:10.5px;font-weight:800;color:var(--sky1);margin-bottom:3px}.pnm{font-size:13.5px;font-weight:700}.pun{font-size:11.5px;color:var(--mut);margin-bottom:8px}.pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}.ppr{font-size:14px;font-weight:800}.bbdg{font-size:9.5px;font-weight:700;color:#B45309;background:var(--goldl);padding:1px 5px;border-radius:4px;display:inline-block}
 .addb{background:var(--grn);color:var(--w);border:none;font-size:12px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer}.qtyc{display:inline-flex;align-items:center;background:var(--grnd);color:var(--w);border-radius:9px;overflow:hidden}.qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px;cursor:pointer}.qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
 .emp{text-align:center;padding:36px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;color:var(--mut);display:none}.emp.v{display:block}
+.seo-box{margin-top:22px;background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;color:#475569;font-size:12.5px;line-height:1.6;box-shadow:var(--sh)}.seo-box h1{font-size:16px;font-weight:800;color:var(--txt);margin-bottom:5px}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(30,124,224,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}
@@ -54,13 +76,13 @@ a{text-decoration:none;color:inherit}
 </head>
 <body data-page="home">
 <header class="hd"><div class="hdi">
-  <div class="br"><div class="bl"><div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div><a href="index.html"><div class="bt">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a></div><a class="abtn mo" id="mAuth" href="login.html"><span class="utxt" id="mAuthTxt">Login</span></a></div>
+  <div class="br"><div class="bl"><div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo"/></div><a href="index.html"><div class="bt">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a></div><a class="abtn mo" id="mAuth" href="login.html"><span class="utxt" id="mAuthTxt">Login</span></a></div>
   <div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/><button class="clr" id="clrBtn">X</button></div>
   <div class="do"><a class="abtn" id="dAuth" href="login.html"><span class="utxt" id="dAuthTxt">Login to Purchase</span></a></div>
 </div></header>
 
 <main class="ct">
-  <div class="inst-card" id="installBanner"><div class="inst-l"><div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt=""/></div><div><div style="font-size:13px;font-weight:800">Baharagora Market App</div><div style="font-size:11px;color:var(--mut)">Install on Home Screen</div></div></div><div style="display:flex;gap:6px;align-items:center"><button type="button" class="inst-btn" onclick="triggerPwaInstall()">Install App</button><button type="button" class="inst-x" onclick="installBanner.classList.remove('v');sessionStorage.setItem('bhm_inst_dismissed','1')">×</button></div></div>
+  <div class="inst-card" id="installBanner"><div class="inst-l"><div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div><div><div style="font-size:13px;font-weight:800">Baharagora Market App</div><div style="font-size:11px;color:var(--mut)">Install on Home Screen</div></div></div><div style="display:flex;gap:6px;align-items:center"><button type="button" class="inst-btn" onclick="triggerPwaInstall()">Install App</button><button type="button" class="inst-x" onclick="installBanner.classList.remove('v');sessionStorage.setItem('bhm_inst_dismissed','1')">×</button></div></div>
   <div class="bw" id="bannerWrap">
     <div class="btr" id="bTrk"></div>
     <button type="button" class="ban-arrow prev" id="bPrev" onclick="event.preventDefault();event.stopPropagation();goSl(sl-1)" aria-label="Previous Banner">
@@ -78,9 +100,14 @@ a{text-decoration:none;color:inherit}
   <div class="shd"><h2 class="stt" id="sSecTitle">Popular Stores in Baharagora</h2><a href="stores.html" class="vall-link">All Stores</a></div>
   <div class="sg4" id="sGrid"></div>
   <div class="emp" id="empBox"><strong>No stores or products found</strong></div>
+
+  <section class="seo-box">
+    <h1>Baharagora Market — Online Local Shopping in Baharagora, Jharkhand</h1>
+    <p><strong>Baharagora Market (BG Market)</strong> Baharagora, East Singhbhum, Jharkhand (PIN 832101) ka apna hyperlocal online delivery platform hai. Yahan aap Main Market, Patpur Road, Station Road aur aas-paas ki local dukaanon se grocery, kirana, fresh fruits, vegetables, bakery, hotel food, beverages, medical aur daily needs online order kar sakte hain.</p>
+  </section>
 </main>
 
-<div class="ff-ov" id="iosInstallModal" onclick="this.classList.remove('open')"><div class="ff-box" onclick="event.stopPropagation()"><button type="button" class="ff-close" onclick="iosInstallModal.classList.remove('open')">×</button><div class="ff-inner"><div class="ff-body" style="text-align:center"><img src="https://iili.io/oIW0Ilj.png" style="width:62px;height:62px;border-radius:15px;margin-bottom:8px"/><h3 class="ff-title">Install Baharagora Market</h3><p class="ff-desc" style="margin:0">Tap browser <strong>Menu (⋮)</strong> or <strong>Share</strong> and select <strong>"Add to Home screen"</strong>.</p></div></div></div></div>
+<div class="ff-ov" id="iosInstallModal" onclick="this.classList.remove('open')"><div class="ff-box" onclick="event.stopPropagation()"><button type="button" class="ff-close" onclick="iosInstallModal.classList.remove('open')">×</button><div class="ff-inner"><div class="ff-body" style="text-align:center"><img src="https://iili.io/oIW0Ilj.png" style="width:62px;height:62px;border-radius:15px;margin-bottom:8px" alt="Logo"/><h3 class="ff-title">Install Baharagora Market</h3><p class="ff-desc" style="margin:0">Tap browser <strong>Menu (⋮)</strong> or <strong>Share</strong> and select <strong>"Add to Home screen"</strong>.</p></div></div></div></div>
 
 <div class="ff-ov" id="ytPopupModal"><div class="ff-box" id="ytPopupBox" style="max-width:420px;background:#0F172A;border-color:#38BDF8"><button type="button" class="ff-close" onclick="closeYtPopup()" aria-label="Close">×</button><div style="border-radius:18px;overflow:hidden;background:#000"><div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div><div style="padding:10px 14px;background:#1E293B;color:#FFF;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700"><input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#4AA6F8"/><label for="ytDontShowChk" style="cursor:pointer">Don't show for today</label></div></div></div></div>
 
@@ -98,26 +125,10 @@ a{text-decoration:none;color:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=9"></script>
+<script src="main.js?v=10"></script>
 <script>
-// Enforce minimum 1-second compulsory full-screen loading animation
-const loaderStartTime=Date.now();
-let loaderHideTimer=null,loaderShownAt=loaderStartTime;
-if(window.BHM){
-  const origShowLoader=BHM.showFullLoader.bind(BHM);
-  const origHideLoader=BHM.hideFullLoader.bind(BHM);
-  BHM.showFullLoader=function(){
-    loaderShownAt=Date.now();
-    origShowLoader();
-  };
-  BHM.hideFullLoader=function(){
-    const wait=Math.max(0,1000-(Date.now()-loaderShownAt));
-    if(loaderHideTimer)clearTimeout(loaderHideTimer);
-    if(wait>0)loaderHideTimer=setTimeout(()=>origHideLoader(),wait);
-    else origHideLoader();
-  };
-}
-const waitAfterLoader=()=>Math.max(0,1050-(Date.now()-loaderShownAt));
+const HOME_CFG_TTL = 10 * 60 * 1000;
+const waitAfterLoader = () => (window.BHM && BHM.getRemainingLoaderMs) ? (BHM.getRemainingLoaderMs() + 80) : 1080;
 
 let deferredPrompt=null;
 const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
@@ -141,7 +152,6 @@ const linkify=t=>esc(t).replace(/(https?:\/\/[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+
 const todayKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
 const getHiddenMap=()=>{try{return JSON.parse(localStorage.getItem("bhm_hidden_popups")||"{}");}catch(e){return{};}};
 
-// Immediately replace Login text with cached/authenticated user name & avatar
 function applyAvatar(u){
   const bu=(window.BHM&&BHM.user)||null;
   const p=(u&&u.photoURL)||(bu&&bu.photo)||"";
@@ -176,7 +186,6 @@ function applyAvatar(u){
 applyAvatar(null);
 if(firebase.auth)firebase.auth().onAuthStateChanged(u=>applyAvatar(u));
 
-// Banner 5-second rotation + manual forward/backward reset
 function resetBannerTimer(){
   if(bannerTimer){clearInterval(bannerTimer);bannerTimer=null;}
   if(slideCount>1)bannerTimer=setInterval(()=>goSl(sl+1,false),5000);
@@ -260,10 +269,24 @@ function showPopup(){
 }
 function closeCurrentPopup(){stopPopSpeech();const p=popupQueue[popupIndex];if(p&&ffDontShowChk.checked){const m=getHiddenMap();m[p.id]=todayKey();localStorage.setItem("bhm_hidden_popups",JSON.stringify(m));}popupIndex++;showPopup();}
 
-renderBanners();
+function applyHomeConfig(){
+  renderBanners();
+  initPopups();
+  if(adminHomeCfg.ytVideoUrl){
+    setTimeout(()=>maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio),waitAfterLoader());
+  }
+  if(window.onPageRender)window.onPageRender();
+}
 
-firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc=>{
-  if(doc.exists){
+// Instant render from cached homeConfig; fetch Firestore only every 10 minutes
+applyHomeConfig();
+(function loadHomeConfigCached(){
+  let ts=0;
+  try{ts=Number(localStorage.getItem("bhm_home_cfg_ts")||0);}catch(e){}
+  const hasCache=Boolean(localStorage.getItem("bhm_home_cfg"));
+  if(hasCache && ts>0 && (Date.now()-ts)<HOME_CFG_TTL)return;
+  firebase.firestore().collection("settings").doc("homeConfig").get().then(doc=>{
+    if(!doc.exists)return;
     const d=doc.data();
     adminHomeCfg={
       banners:Array.isArray(d.banners)?d.banners:[],
@@ -272,15 +295,13 @@ firebase.firestore().collection("settings").doc("homeConfig").onSnapshot(doc=>{
       ytVideoUrl:d.ytVideoUrl||"",
       ytVideoRatio:d.ytVideoRatio||"16/9"
     };
-    try{localStorage.setItem("bhm_home_cfg",JSON.stringify(adminHomeCfg));}catch(e){}
-    renderBanners();
-    initPopups();
-    if(adminHomeCfg.ytVideoUrl){
-      setTimeout(()=>maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio),waitAfterLoader());
-    }
-    if(window.onPageRender)window.onPageRender();
-  }
-});
+    try{
+      localStorage.setItem("bhm_home_cfg",JSON.stringify(adminHomeCfg));
+      localStorage.setItem("bhm_home_cfg_ts",String(Date.now()));
+    }catch(e){}
+    applyHomeConfig();
+  }).catch(()=>{});
+})();
 
 qInp.oninput=e=>{q=e.target.value;clrBtn.classList.toggle("v",q.length>0);window.onPageRender();};
 clrBtn.onclick=()=>{q="";qInp.value="";clrBtn.classList.remove("v");window.onPageRender();};
@@ -294,7 +315,7 @@ window.onPageRender=function(){
   let fl=(cat==="All"&&!ql&&popIds.length)?popIds.map(id=>active.find(s=>s.id===id||s.uid===id)).filter(Boolean):active.filter(s=>(cat==="All"||s.category===cat)&&(!ql||(s.name||"").toLowerCase().includes(ql)||(s.products||[]).some(p=>(p.name||"").toLowerCase().includes(ql))));
   if(!fl.length&&cat==="All"&&!ql)fl=active;
   empBox.classList.toggle("v",fl.length===0);
-  sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${esc(s.id)}"><div class="spic" style="background:${esc(s.bg||"#1E7CE0")}">${s.logo?`<img src="${esc(s.logo)}" alt="" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>`:""}<div style="display:${s.logo?"none":"flex"};width:100%;height:100%;align-items:center;justify-content:center">${s.svg||""}</div></div><div class="sbod"><h3 class="snm">${esc(s.name)}</h3><span class="stm">${esc(s.time||"45 mins")}</span></div></a>`).join("");
+  sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${esc(s.id)}"><div class="spic" style="background:${esc(s.bg||"#1E7CE0")}">${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>`:""}<div style="display:${s.logo?"none":"flex"};width:100%;height:100%;align-items:center;justify-content:center">${s.svg||""}</div></div><div class="sbod"><h3 class="snm">${esc(s.name)}</h3><span class="stm">${esc(s.time||"45 mins")}</span></div></a>`).join("");
 };
 </script>
 </body>
