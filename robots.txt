@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://baharagora-market.onrender.com/sitemap.xml
