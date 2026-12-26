@@ -26,6 +26,11 @@ const DEFAULT_SETTINGS = {
   upiId: ""
 };
 
+const BHM_STORES_TTL = 10 * 60 * 1000;
+const BHM_SETTINGS_TTL = 15 * 60 * 1000;
+const BHM_USER_TTL = 10 * 60 * 1000;
+const BHM_MIN_LOADER_MS = 1000;
+
 const BHM = {
   stores: [],
   cart: {},
@@ -33,6 +38,9 @@ const BHM = {
   user: null,
   settings: { ...DEFAULT_SETTINGS },
   activeModalId: null,
+  loaderStartTime: Date.now(),
+  _loaderHiding: false,
+  _ordersListening: false,
 
   extractYTId(url) {
     if (!url) return "";
@@ -40,8 +48,14 @@ const BHM = {
     return m ? m[1] : (/^[a-zA-Z0-9_-]{11}$/.test(url.trim()) ? url.trim() : "");
   },
 
+  getRemainingLoaderMs() {
+    return Math.max(0, BHM_MIN_LOADER_MS - (Date.now() - (this.loaderStartTime || 0)));
+  },
+
   showFullLoader() {
     if (document.getElementById("bhmFullLoader")) return;
+    this.loaderStartTime = Date.now();
+    this._loaderHiding = false;
     const svg = document.createElement("div");
     svg.innerHTML = '<svg style="display:none" aria-hidden="true"><defs><filter id="bhm-gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>';
     const st = document.createElement("style");
@@ -65,31 +79,60 @@ const BHM = {
     el.innerHTML = `<div class="bg-logo-p"><img src="${LOGO_URL}" alt="Baharagora Market"/></div><div style="color:#FFF;font-size:18px;font-weight:800">Baharagora Market</div><div class="bhm-gc"><div class="bhm-gd bhm-gdl"></div><div class="bhm-gd bhm-gdc"></div><div class="bhm-gd bhm-gdr"></div></div>`;
     document.body.appendChild(svg);
     document.body.appendChild(el);
-    setTimeout(() => this.hideFullLoader(), this.stores.length > 0 ? 320 : 1150);
+    setTimeout(() => this.hideFullLoader(), 2500);
   },
 
   hideFullLoader() {
     const el = document.getElementById("bhmFullLoader");
-    if (el) el.classList.add("hide");
+    if (!el || this._loaderHiding) return;
+    this._loaderHiding = true;
+    const wait = this.getRemainingLoaderMs();
+    if (wait > 0) {
+      setTimeout(() => {
+        const node = document.getElementById("bhmFullLoader");
+        if (node) node.classList.add("hide");
+      }, wait);
+    } else {
+      el.classList.add("hide");
+    }
   },
 
-  init() {
-    this.setupPopups();
-    this.updateHeader();
-    this.updateBadge();
-    if (document.body.dataset.page !== "login") this.showFullLoader();
-    if (window.onPageRender) window.onPageRender();
+  async loadSettings(force) {
+    const now = Date.now();
+    let ts = 0;
+    try { ts = Number(localStorage.getItem("bhm_settings_ts") || 0); } catch (e) {}
+    const fresh = ts > 0 && (now - ts) < BHM_SETTINGS_TTL;
+    if (!force && fresh) return;
 
-    db.collection("settings").doc("platformConfig").onSnapshot(doc => {
+    try {
+      const doc = await db.collection("settings").doc("platformConfig").get();
       if (doc.exists) {
         this.settings = { ...DEFAULT_SETTINGS, ...doc.data() };
-        try { localStorage.setItem("bhm_settings", JSON.stringify(this.settings)); } catch (e) {}
+        try {
+          localStorage.setItem("bhm_settings", JSON.stringify(this.settings));
+          localStorage.setItem("bhm_settings_ts", String(now));
+        } catch (e) {}
         if (window.onPageRender) window.onPageRender();
       }
-    }, () => {});
+    } catch (e) {}
+  },
 
-    // ONLY show Admin-approved stores to customers
-    db.collection("stores").onSnapshot(snap => {
+  async refreshStores(force) {
+    const now = Date.now();
+    let ts = 0;
+    try { ts = Number(localStorage.getItem("bhm_stores_ts") || 0); } catch (e) {}
+    const page = document.body.dataset.page || "";
+    const reqStoreId = page === "store" ? new URLSearchParams(location.search).get("id") : "";
+    const missingRequested = Boolean(reqStoreId && !this.stores.some(s => s.id === reqStoreId || s.uid === reqStoreId));
+    const cacheFresh = this.stores.length > 0 && ts > 0 && (now - ts) < BHM_STORES_TTL && !missingRequested;
+
+    if (!force && cacheFresh) {
+      this.hideFullLoader();
+      return;
+    }
+
+    try {
+      const snap = await db.collection("stores").get();
       this.stores = snap.docs
         .map(d => ({
           id: d.id,
@@ -97,10 +140,134 @@ const BHM = {
           products: Array.isArray(d.data().products) ? d.data().products : []
         }))
         .filter(s => s.name && s.isApproved !== false && s.status !== "pending");
-      try { localStorage.setItem("bhm_stores", JSON.stringify(this.stores)); } catch (e) {}
+      try {
+        localStorage.setItem("bhm_stores", JSON.stringify(this.stores));
+        localStorage.setItem("bhm_stores_ts", String(now));
+      } catch (e) {}
       if (window.onPageRender) window.onPageRender();
-      this.hideFullLoader();
-    }, () => this.hideFullLoader());
+    } catch (e) {}
+    this.hideFullLoader();
+  },
+
+  listenOrdersForPage(uid) {
+    if (!uid || this._ordersListening) return;
+    if ((document.body.dataset.page || "") !== "orders") return;
+    this._ordersListening = true;
+    db.collection("orders").where("uid", "==", uid).limit(30).onSnapshot(snap => {
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      this.orders = list;
+      try { localStorage.setItem("bhm_orders", JSON.stringify(list)); } catch (e) {}
+      if (window.onPageRender) window.onPageRender();
+    }, () => {});
+  },
+
+  async refreshUser(fbUser, force) {
+    if (!fbUser) return;
+    const now = Date.now();
+    const page = document.body.dataset.page || "";
+    let cached = null;
+    let userTs = 0;
+    try {
+      cached = JSON.parse(localStorage.getItem("bhm_user") || "null");
+      userTs = Number(localStorage.getItem("bhm_user_ts") || 0);
+    } catch (e) {}
+
+    const sameUser = Boolean(cached && cached.uid === fbUser.uid);
+    const cacheValid = sameUser && userTs > 0 && (now - userTs) < BHM_USER_TTL && cached.kycDone === true;
+    const needFresh = force ||
+      !cacheValid ||
+      page === "profile" ||
+      page === "login" ||
+      (page === "cart" && (!cached || cached.phoneVerified !== true));
+
+    let data = sameUser ? cached : {};
+    let docExists = false;
+
+    if (needFresh) {
+      try {
+        const doc = await db.collection("users").doc(fbUser.uid).get();
+        if (doc.exists) {
+          docExists = true;
+          data = doc.data() || {};
+          try { localStorage.setItem("bhm_user_ts", String(now)); } catch (e) {}
+        } else {
+          data = sameUser ? cached : {};
+          try {
+            localStorage.removeItem("bhm_kyc_" + fbUser.uid);
+            localStorage.removeItem("bhm_user_ts");
+          } catch (e) {}
+        }
+      } catch (e) {
+        data = sameUser ? cached : {};
+      }
+    } else {
+      docExists = true;
+    }
+
+    const pvCache = localStorage.getItem("bhm_pv_" + fbUser.uid);
+    const kycCache = !docExists && localStorage.getItem("bhm_kyc_" + fbUser.uid) === "1";
+    const phone = String(data.phone || "").trim();
+    const pendingPhone = String(data.pendingPhone || "").trim();
+    const address = String(data.address || "").trim();
+    const phoneVerified = Boolean(data.phoneVerified === true || (pvCache && phone && phone === pvCache));
+    if (phoneVerified && phone) {
+      try { localStorage.setItem("bhm_pv_" + fbUser.uid, phone); } catch (e) {}
+    }
+
+    const kycDone = Boolean(
+      data.kycDone === true ||
+      kycCache ||
+      ((phone || pendingPhone) && address)
+    );
+    if (kycDone) {
+      try {
+        localStorage.setItem("bhm_kyc_" + fbUser.uid, "1");
+        sessionStorage.removeItem("bhm_kyc_bounce_" + fbUser.uid);
+      } catch (e) {}
+    }
+
+    this.user = {
+      uid: fbUser.uid,
+      name: String(data.name || fbUser.displayName || "").trim(),
+      email: String(fbUser.email || data.email || "").trim(),
+      photo: String(fbUser.photoURL || data.photo || "").trim(),
+      phone,
+      phoneVerified,
+      address,
+      pendingOtp: data.pendingOtp || "",
+      pendingPhone,
+      kycDone
+    };
+    try { localStorage.setItem("bhm_user", JSON.stringify(this.user)); } catch (e) {}
+    this.updateHeader();
+
+    const bounceKey = "bhm_kyc_bounce_" + fbUser.uid;
+    if (!kycDone && page !== "login" && page !== "profile") {
+      let alreadyBounced = false;
+      try { alreadyBounced = Boolean(sessionStorage.getItem(bounceKey)); } catch (e) {}
+      if (!alreadyBounced) {
+        try { sessionStorage.setItem(bounceKey, "1"); } catch (e) {}
+        location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() || "index.html"));
+        return;
+      }
+    }
+
+    this.listenOrdersForPage(fbUser.uid);
+    if (window.onAuthReady) window.onAuthReady(this.user);
+    if (window.onPageRender) window.onPageRender();
+  },
+
+  init() {
+    this.setupPopups();
+    this.updateHeader();
+    this.updateBadge();
+    this.showFullLoader();
+    if (window.onPageRender) window.onPageRender();
+
+    const page = document.body.dataset.page || "";
+    this.loadSettings(page === "cart" && (Date.now() - Number(localStorage.getItem("bhm_settings_ts") || 0) > 5 * 60 * 1000));
+    this.refreshStores(false);
 
     auth.onAuthStateChanged(async fbUser => {
       if (!fbUser) {
@@ -108,6 +275,7 @@ const BHM = {
         this.orders = [];
         try {
           localStorage.removeItem("bhm_user");
+          localStorage.removeItem("bhm_user_ts");
           localStorage.removeItem("bhm_orders");
         } catch (e) {}
         this.updateHeader();
@@ -115,81 +283,7 @@ const BHM = {
         if (window.onPageRender) window.onPageRender();
         return;
       }
-
-      let data = {};
-      let docExists = false;
-      try {
-        const doc = await db.collection("users").doc(fbUser.uid).get();
-        if (doc.exists) {
-          docExists = true;
-          data = doc.data() || {};
-        } else {
-          data = (this.user && this.user.uid === fbUser.uid) ? this.user : {};
-          try { localStorage.removeItem("bhm_kyc_" + fbUser.uid); } catch (e) {}
-        }
-      } catch (e) {
-        data = (this.user && this.user.uid === fbUser.uid) ? this.user : {};
-      }
-
-      const pvCache = localStorage.getItem("bhm_pv_" + fbUser.uid);
-      const kycCache = !docExists && localStorage.getItem("bhm_kyc_" + fbUser.uid) === "1";
-      const phone = String(data.phone || "").trim();
-      const pendingPhone = String(data.pendingPhone || "").trim();
-      const address = String(data.address || "").trim();
-      const phoneVerified = Boolean(data.phoneVerified === true || (pvCache && phone && phone === pvCache));
-      if (phoneVerified && phone) {
-        try { localStorage.setItem("bhm_pv_" + fbUser.uid, phone); } catch (e) {}
-      }
-
-      const kycDone = Boolean(
-        data.kycDone === true ||
-        kycCache ||
-        ((phone || pendingPhone) && address)
-      );
-      if (kycDone) {
-        try {
-          localStorage.setItem("bhm_kyc_" + fbUser.uid, "1");
-          sessionStorage.removeItem("bhm_kyc_bounce_" + fbUser.uid);
-        } catch (e) {}
-      }
-
-      this.user = {
-        uid: fbUser.uid,
-        name: String(data.name || fbUser.displayName || "").trim(),
-        email: String(fbUser.email || data.email || "").trim(),
-        photo: String(fbUser.photoURL || data.photo || "").trim(),
-        phone,
-        phoneVerified,
-        address,
-        pendingOtp: data.pendingOtp || "",
-        pendingPhone,
-        kycDone
-      };
-      try { localStorage.setItem("bhm_user", JSON.stringify(this.user)); } catch (e) {}
-      this.updateHeader();
-
-      const page = document.body.dataset.page || "";
-      const bounceKey = "bhm_kyc_bounce_" + fbUser.uid;
-      if (!kycDone && page !== "login" && page !== "profile") {
-        let alreadyBounced = false;
-        try { alreadyBounced = Boolean(sessionStorage.getItem(bounceKey)); } catch (e) {}
-        if (!alreadyBounced) {
-          try { sessionStorage.setItem(bounceKey, "1"); } catch (e) {}
-          location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() || "index.html"));
-          return;
-        }
-      }
-
-      db.collection("orders").where("uid", "==", fbUser.uid).onSnapshot(snap => {
-        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-        this.orders = list;
-        try { localStorage.setItem("bhm_orders", JSON.stringify(list)); } catch (e) {}
-        if (window.onPageRender) window.onPageRender();
-      }, () => {});
-
-      if (window.onAuthReady) window.onAuthReady(this.user);
-      if (window.onPageRender) window.onPageRender();
+      await this.refreshUser(fbUser, false);
     });
   },
 
@@ -286,7 +380,7 @@ const BHM = {
   cardHTML(p, showStore = false) {
     const hb = Number(p.bulkQty || 0) >= 2 && Number(p.bulkPrice || 0) > 0;
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    return `<div class="pcard"><div><div class="pimg-sq" onclick="BHM.openProd('${esc(p.id)}',event)">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${FALLBACK_SVG}</div>` : FALLBACK_SVG}</div>${showStore ? `<a href="store.html?id=${esc(p.sid)}" class="pstag" style="display:block">${esc(p.sn)}</a>` : ""}<div class="pnm" onclick="BHM.openProd('${esc(p.id)}',event)" style="cursor:pointer">${esc(p.name)}</div><div class="pun">${esc(p.unit)}</div></div><div class="pbot"><div><span class="ppr">Rs. ${Number(p.price || 0)}</span>${hb ? `<div><span class="bbdg" style="background:#EAF9EF;color:#2E9E55">${p.bulkQty}+ @ Rs. ${p.bulkPrice}</span></div>` : ""}${p.bazaar ? '<div><span class="bbdg">Bazaar Rate</span></div>' : ""}</div>${this.qtyBtn(p.id)}</div></div>`;
+    return `<div class="pcard"><div><div class="pimg-sq" onclick="BHM.openProd('${esc(p.id)}',event)">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${FALLBACK_SVG}</div>` : FALLBACK_SVG}</div>${showStore ? `<a href="store.html?id=${esc(p.sid)}" class="pstag" style="display:block">${esc(p.sn)}</a>` : ""}<div class="pnm" onclick="BHM.openProd('${esc(p.id)}',event)" style="cursor:pointer">${esc(p.name)}</div><div class="pun">${esc(p.unit)}</div></div><div class="pbot"><div><span class="ppr">Rs. ${Number(p.price || 0)}</span>${hb ? `<div><span class="bbdg" style="background:#EAF9EF;color:#2E9E55">${p.bulkQty}+ @ Rs. ${p.bulkPrice}</span></div>` : ""}${p.bazaar ? '<div><span class="bbdg">Bazaar Rate</span></div>' : ""}</div>${this.qtyBtn(p.id)}</div></div>`;
   },
 
   setupPopups() {
