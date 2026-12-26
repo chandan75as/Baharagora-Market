@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta name="robots" content="noindex, follow" />
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
 <link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
 <title>Login - Baharagora Market</title>
+<meta name="robots" content="noindex, follow" />
 <style>
 :root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnl:#EAF9EF;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -17,7 +17,7 @@ a{text-decoration:none;color:inherit}.top{max-width:520px;width:100%;margin:0 au
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 15px}.fitem{background:var(--bg);border:1px solid var(--bd);border-radius:13px;padding:10px;font-size:11.5px}.fitem.free{background:var(--grnl);border-color:#BBF7D0}
 .gbtn{width:100%;background:var(--sky1);color:var(--w);border:none;padding:14px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer}
 .inst-perm{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--skyl);border:1.5px dashed #93C5FD;display:flex;align-items:center;justify-content:space-between;gap:10px}.inst-btn{background:var(--grn);color:var(--w);border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
-.fg{margin-bottom:10px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:11px;border-radius:11px;border:1.5px solid var(--bd);font-size:14px;background:var(--bg)}.pbtn{width:100%;background:var(--grn);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14.5px;font-weight:800;cursor:pointer}
+.fg{margin-bottom:10px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:11px;border-radius:11px;border:1.5px solid var(--bd);font-size:14px;background:var(--bg)}.pbtn{width:100%;background:var(--grn);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14.5px;font-weight:800;cursor:pointer}.pbtn:disabled{opacity:.6}
 .loader-box{display:none;align-items:center;justify-content:center;padding:8px 0}.loader-box.v{display:flex}.gooey-container{position:relative;width:140px;height:52px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}.gooey-dot{position:absolute;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#34d399,#06b6d4)}.gooey-dot-center{width:24px;height:24px;background:linear-gradient(135deg,#10b981,#0284c7);animation:gooeyCenterPulse 1.8s infinite}.gooey-dot-left{animation:gooeyMoveLeft 1.8s infinite}.gooey-dot-right{animation:gooeyMoveRight 1.8s infinite}@keyframes gooeyCenterPulse{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}@keyframes gooeyMoveLeft{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}@keyframes gooeyMoveRight{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:.25s}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -36,20 +36,20 @@ a{text-decoration:none;color:inherit}.top{max-width:520px;width:100%;margin:0 au
       <div class="fitem"><strong>COD / UPI</strong><div style="color:var(--mut)">Easy local payment</div></div>
     </div>
     <button type="button" class="gbtn" onclick="startGoogleLogin()" id="gBtnTxt">Google से लॉगिन करें</button>
-    <div class="inst-perm"><div style="display:flex;align-items:center;gap:8px"><img src="https://iili.io/oIW0Ilj.png" style="width:34px;height:34px;border-radius:9px"/><div style="font-size:12px;font-weight:800">Baharagora Market App</div></div><button type="button" class="inst-btn" onclick="triggerInst()">Install App</button></div>
+    <div class="inst-perm"><div style="display:flex;align-items:center;gap:8px"><img src="https://iili.io/oIW0Ilj.png" alt="App" style="width:34px;height:34px;border-radius:9px"/><div style="font-size:12px;font-weight:800">Baharagora Market App</div></div><button type="button" class="inst-btn" onclick="triggerInst()">Install App</button></div>
     <div class="loader-box" id="loginLoader"><div class="gooey-container"><div class="gooey-dot gooey-dot-left"></div><div class="gooey-dot gooey-dot-center"></div><div class="gooey-dot gooey-dot-right"></div></div></div>
     <div id="loginStatus" style="text-align:center;font-size:12px;font-weight:700;color:var(--sky1);margin-top:8px"></div>
   </div>
   <div class="card" id="stepKyc" style="display:none">
     <h2 style="font-size:18px;font-weight:800;margin-bottom:10px" id="kycTitle">अपनी डिलीवरी जानकारी भरें</h2>
-    <form onsubmit="saveKyc(event)"><div class="fg"><label class="fl">Full Name</label><input id="kName" class="finp" required/></div><div class="fg"><label class="fl">Mobile Number (10 Digits)</label><input id="kPhone" type="tel" maxlength="10" class="finp" required/></div><div class="fg"><label class="fl">Address in Baharagora</label><input id="kAddr" class="finp" required/></div><button type="submit" class="pbtn" id="kycBtn">Save &amp; Start Shopping</button></form>
+    <form onsubmit="saveKyc(event)"><div class="fg"><label class="fl">Full Name</label><input id="kName" class="finp" required/></div><div class="fg"><label class="fl">Mobile Number (10 Digits)</label><input id="kPhone" type="tel" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" class="finp" required/></div><div class="fg"><label class="fl">Address in Baharagora</label><input id="kAddr" class="finp" required/></div><button type="submit" class="pbtn" id="kycBtn">Save &amp; Start Shopping</button></form>
   </div>
 </main>
 <div class="toast" id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="main.js?v=5"></script>
+<script src="main.js?v=10"></script>
 <script>
 const nextUrl=new URLSearchParams(location.search).get("next")||"index.html";
 let curLang="hi",defPrompt=null;
@@ -58,9 +58,31 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();defPrompt=e
 function triggerInst(){if(defPrompt){defPrompt.prompt();defPrompt=null;}else alert("Browser menu (⋮) se 'Add to Home screen' chunein.");}
 function toggleLang(){if("speechSynthesis" in window)speechSynthesis.cancel();curLang=curLang==="hi"?"en":"hi";langBtn.textContent=curLang==="hi"?"English":"हिंदी";spkBtn.textContent=curLang==="hi"?"सुनें":"Listen";gTitle.textContent=curLang==="hi"?"पूरे बहरागोड़ा का अपना ऑनलाइन मार्केट":"Baharagora's Own Local Online Market";gBtnTxt.textContent=curLang==="hi"?"Google से लॉगिन करें":"Continue with Google";kycTitle.textContent=curLang==="hi"?"अपनी डिलीवरी जानकारी भरें":"Enter Your Delivery Details";}
 function speakLogin(){if(!("speechSynthesis" in window))return;if(speechSynthesis.speaking){speechSynthesis.cancel();spkBtn.classList.remove("on");return;}const t=curLang==="hi"?"बहरागोड़ा मार्केट में आपका स्वागत है। पहले 3 ऑर्डर पर डिलीवरी फ्री है और 45 मिनट में सामान आपके घर पहुँच जाएगा। शुरू करने के लिए नीले बटन से Google लॉगिन करें।":"Welcome to Baharagora Market. First 3 deliveries are free with 45 minutes doorstep delivery. Tap the blue button to sign in with Google.";const u=new SpeechSynthesisUtterance(t);u.lang=curLang==="hi"?"hi-IN":"en-IN";u.onstart=()=>spkBtn.classList.add("on");u.onend=u.onerror=()=>spkBtn.classList.remove("on");speechSynthesis.speak(u);}
-async function startGoogleLogin(){loginLoader.classList.add("v");try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){loginLoader.classList.remove("v");loginStatus.textContent=e.message;}}
-window.onAuthReady=u=>{if(!u)return;loginLoader.classList.remove("v");if(u.kycDone)location.href=nextUrl;else{stepGoogle.style.display="none";stepKyc.style.display="block";kName.value=u.name||"";kPhone.value=u.phone||"";kAddr.value=(u.address&&u.address!=="Baharagora")?u.address:"";}};
-async function saveKyc(e){e.preventDefault();const fb=auth.currentUser;if(!fb)return;kycBtn.disabled=true;await db.collection("users").doc(fb.uid).set({uid:fb.uid,name:kName.value.trim(),email:fb.email||"",photo:fb.photoURL||"",phone:kPhone.value.trim(),address:kAddr.value.trim(),kycDone:true},{merge:true});location.href=nextUrl;}
+async function startGoogleLogin(){loginStatus.textContent="";loginLoader.classList.add("v");try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){loginLoader.classList.remove("v");loginStatus.textContent=e.message;}}
+window.onAuthReady=u=>{if(!u)return;loginLoader.classList.remove("v");if(u.kycDone)location.replace(nextUrl);else{stepGoogle.style.display="none";stepKyc.style.display="block";kName.value=u.name||"";kPhone.value=u.phone||"";kAddr.value=u.address||"";}};
+async function saveKyc(e){
+  e.preventDefault();
+  const fb=auth.currentUser;if(!fb)return;
+  const nm=kName.value.trim(),ph=kPhone.value.trim(),ad=kAddr.value.trim();
+  if(!/^[0-9]{10}$/.test(ph))return alert("Enter valid 10-digit mobile number");
+  kycBtn.disabled=true;
+  try{
+    await db.collection("users").doc(fb.uid).set({uid:fb.uid,name:nm,email:fb.email||"",photo:fb.photoURL||"",phone:ph,address:ad,kycDone:true},{merge:true});
+    const prev=BHM.user||{};
+    const nextUser={...prev,uid:fb.uid,name:nm,email:fb.email||"",photo:fb.photoURL||"",phone:ph,phoneVerified:Boolean(prev.phoneVerified===true&&prev.phone===ph),address:ad,kycDone:true};
+    BHM.user=nextUser;
+    try{
+      localStorage.setItem("bhm_user",JSON.stringify(nextUser));
+      localStorage.setItem("bhm_user_ts",String(Date.now()));
+      localStorage.setItem("bhm_kyc_"+fb.uid,"1");
+      sessionStorage.removeItem("bhm_kyc_bounce_"+fb.uid);
+    }catch(err){}
+    location.replace(nextUrl);
+  }catch(err){
+    kycBtn.disabled=false;
+    alert(err.message||"Could not save details");
+  }
+}
 </script>
 </body>
 </html>
