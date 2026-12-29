@@ -11,7 +11,7 @@ const lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const sG=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
 const sR=k=>{try{sessionStorage.removeItem(k)}catch{}};
 
-let dbP=null,activeAudio=null,activeSrc=null,actx=null,tapTimes=[];
+let dbP=null,activeAudio=null,activeSrc=null,actx=null,tapTimes=[],blockedClip=null;
 const mem=new Map();
 
 const openDB=()=>{
@@ -53,7 +53,7 @@ const fetchBlob=async f=>{
   const k=cacheKey(f);if(mem.has(k))return mem.get(k);
   const cached=await idbGet(k);if(cached){mem.set(k,cached);return cached}
   try{
-    const r=await fetch(fileUrl(f),{cache:"force-cache"});if(!r.ok)return null;
+    const r=await fetch(fileUrl(f));if(!r.ok)return null;
     const b=await r.blob();if(!b||!b.size)return null;
     mem.set(k,b);idbPut(k,b);return b;
   }catch{return null}
@@ -65,7 +65,7 @@ const stopAll=()=>{
 };
 
 const isMuted=()=>lG(MUTE_KEY)==="1"||(!isVendor&&lG("bhm_sound_off")==="1");
-const toggleMute=()=>{const next=!isMuted();lS(MUTE_KEY,next?"1":"0");if(next)stopAll();return next};
+const toggleMute=()=>{const next=!isMuted();lS(MUTE_KEY,next?"1":"0");if(next){blockedClip=null;stopAll()}return next};
 
 const getCartQty=()=>{
   let c=(window.BHM&&BHM.cart&&typeof BHM.cart==="object")?BHM.cart:null;
@@ -75,16 +75,18 @@ const getCartQty=()=>{
   return t;
 };
 
-const play=async(file,onEnd)=>{
+const play=async(file,onEnd,isAuto=false)=>{
   const done=()=>{if(typeof onEnd==="function"){const f=onEnd;onEnd=null;f()}};
   if(!file||isMuted())return done();
   stopAll();
   try{
     const blob=await fetchBlob(file);if(!blob)return done();
     const ctx=getCtx();
+    if(isAuto&&ctx&&ctx.state==="suspended"){blockedClip=file;return done()}
     if(ctx&&blob.arrayBuffer){
       try{
         const ab=await blob.arrayBuffer(),buf=await ctx.decodeAudioData(ab.slice(0));
+        if(isAuto&&ctx.state==="suspended"){blockedClip=file;return done()}
         const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);
         activeSrc=src;src.onended=()=>{if(activeSrc===src)activeSrc=null;done()};src.start(0);return;
       }catch{}
@@ -93,7 +95,8 @@ const play=async(file,onEnd)=>{
     a.preload="auto";activeAudio=a;
     const clean=()=>{URL.revokeObjectURL(url);if(activeAudio===a)activeAudio=null;done()};
     a.onended=clean;a.onerror=clean;
-    const p=a.play();if(p&&p.catch)p.catch(clean);
+    const p=a.play();
+    if(p&&p.catch)p.catch(()=>{clean();if(isAuto)blockedClip=file});
   }catch{done()}
 };
 
@@ -101,14 +104,26 @@ const preload=list=>{(Array.isArray(list)?list:DEFAULT_LIST).forEach(f=>{if(f)fe
 
 const page=document.body&&document.body.dataset.page;
 
+// Unlock blocked autoplay clip on first touch on new page
+const tryUnlockBlocked=()=>{
+  getCtx();
+  if(blockedClip&&!isMuted()){
+    const f=blockedClip;blockedClip=null;
+    setTimeout(()=>play(f),30);
+    return true;
+  }
+  return false;
+};
+["touchstart","pointerdown"].forEach(ev=>document.addEventListener(ev,()=>{tryUnlockBlocked()},{passive:true}));
+
 // Auto click sound with cart-empty check & store.html spam/enjoy rule
 document.addEventListener("click",e=>{
+  if(tryUnlockBlocked())return;
   const el=e.target.closest("[data-sound]");
   if(!el||el.hasAttribute("data-no-sound")||el.disabled)return;
   let f=el.getAttribute("data-sound");if(!f)return;
   getCtx();
 
-  // store.html product add / - / delete -> button.mp3 (fast spam -> enjoy.mp3 every 10 min)
   const act=el.getAttribute("data-act");
   if(page==="store"&&(act==="add"||act==="qty"||act==="del")){
     const now=Date.now();
@@ -117,12 +132,9 @@ document.addEventListener("click",e=>{
     const lastEnjoy=Number(lG(ENJOY_KEY,"0")||0);
     if(tapTimes.length>=5&&now-lastEnjoy>=ENJOY_CD){
       lS(ENJOY_KEY,String(now));tapTimes=[];f="enjoy.mp3";
-    }else{
-      f="button.mp3";
-    }
+    }else f="button.mp3";
   }
 
-  // Cart button check (cart.mp3 if items exist, cart-empty.mp3 if empty)
   const a=el.closest("a[href]");
   if(f==="cart.mp3"||(a&&/cart\.html/i.test(a.getAttribute("href")||""))){
     f=getCartQty()>0?"cart.mp3":"cart-empty.mp3";
@@ -141,7 +153,7 @@ document.addEventListener("click",e=>{
 const runPending=()=>{
   const p=sG(PEND_KEY);if(!p)return;
   sR(PEND_KEY);if(isMuted())return;
-  const fire=()=>play(p),ldr=document.getElementById("bgLoader");
+  const fire=()=>play(p,null,true),ldr=document.getElementById("bgLoader");
   if(ldr&&!ldr.classList.contains("hide"))setTimeout(fire,900);else setTimeout(fire,120);
 };
 
@@ -152,7 +164,7 @@ if(page==="login"){
   if(/login\.html/i.test(document.referrer||"")||sG("bhm_from_login")==="1"){
     sR("bhm_from_login");
     if(!isMuted()){
-      const playWelcome=()=>play("welcome.mp3"),ldr=document.getElementById("bgLoader");
+      const playWelcome=()=>play("welcome.mp3",null,true),ldr=document.getElementById("bgLoader");
       if(ldr&&!ldr.classList.contains("hide"))setTimeout(playWelcome,950);else setTimeout(playWelcome,150);
     }
   }
