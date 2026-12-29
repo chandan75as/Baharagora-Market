@@ -149,10 +149,13 @@ document.addEventListener("click",e=>{
   play(f);
 },true);
 
-// Play pending navigation sound after loader clears
+// Play pending navigation sound after loader clears (re-checks cart state!)
 const runPending=()=>{
-  const p=sG(PEND_KEY);if(!p)return;
+  let p=sG(PEND_KEY);if(!p)return;
   sR(PEND_KEY);if(isMuted())return;
+  if(p==="cart.mp3"||p==="cart-empty.mp3"){
+    p=getCartQty()>0?"cart.mp3":"cart-empty.mp3";
+  }
   const fire=()=>play(p,null,true),ldr=document.getElementById("bgLoader");
   if(ldr&&!ldr.classList.contains("hide"))setTimeout(fire,900);else setTimeout(fire,120);
 };
