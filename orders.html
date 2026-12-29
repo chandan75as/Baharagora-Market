@@ -13,11 +13,10 @@ html,body{touch-action:pan-x pan-y;overflow-x:hidden}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 a{text-decoration:none;color:inherit}button,.abtn,.pbtn,.nbtn,.act-btn,.tbtn{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #bhmFullLoader{display:none!important}#bhmPopups .bhm-lbox{background:radial-gradient(circle at 18% 0%,#A32638 0%,#6B0926 44%,#430417 100%)!important;border-color:var(--bj)!important}
-#bhmPopups .bhm-x{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:21px;font-weight:800;line-height:1;background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 60%,var(--bjd) 100%)!important;color:var(--prd)!important;border:2px solid var(--pr)!important;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #2E020F,0 8px 16px rgba(0,0,0,.4)!important}
+#bhmPopups .bhm-x,.od-x{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:21px;font-weight:800;line-height:1;background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 60%,var(--bjd) 100%)!important;color:var(--prd)!important;border:2px solid var(--pr)!important;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #2E020F,0 8px 16px rgba(0,0,0,.4)!important}
 #bgLoader{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 18% 0%,#A8293C 0%,#6B0926 44%,#430417 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;transition:opacity .35s ease,visibility .35s ease,transform .35s ease}
 #bgLoader.hide{opacity:0;visibility:hidden;transform:scale(1.03);pointer-events:none}
-.ld-ring{position:relative;width:92px;height:92px;display:flex;align-items:center;justify-content:center}
-.ld-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(237,232,208,.2);border-top-color:var(--bj);border-right-color:rgba(237,232,208,.78);animation:ldSpin 1.1s linear infinite}
+.ld-ring{position:relative;width:92px;height:92px;display:flex;align-items:center;justify-content:center}.ld-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(237,232,208,.2);border-top-color:var(--bj);border-right-color:rgba(237,232,208,.78);animation:ldSpin 1.1s linear infinite}
 .ld-logo{width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid var(--bj);box-shadow:0 12px 26px rgba(0,0,0,.38);background:var(--bj);animation:ldPulse 1.8s ease-in-out infinite}.ld-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .ld-title{font-size:19px;font-weight:800;color:var(--w)}.ld-bar{width:146px;height:5px;border-radius:999px;background:rgba(237,232,208,.2);overflow:hidden}.ld-bar i{display:block;width:45%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--bjd),#FFFDF3,var(--bj));animation:ldSlide 1.2s ease-in-out infinite}
 @keyframes ldSpin{to{transform:rotate(360deg)}}@keyframes ldPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}@keyframes ldSlide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
@@ -36,18 +35,26 @@ a{text-decoration:none;color:inherit}button,.abtn,.pbtn,.nbtn,.act-btn,.tbtn{tou
 .tbtn{padding:9px 8px;border-radius:12px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px}
 .tbtn.a{background:linear-gradient(180deg,#FFFDF2 0%,var(--bj) 65%,#E4DDBF 100%);border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 var(--pr),0 7px 14px rgba(107,9,38,.2);color:var(--prd)}
 .tcnt{font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:rgba(107,9,38,.12);color:var(--prd)}.tbtn.a .tcnt{background:var(--pr);color:var(--bj)}
-.ocard{background:var(--w);border:1.5px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:13px;box-shadow:0 4px 0 #E4D9CC,var(--sh)}
-.otop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}.oid{font-size:14px;font-weight:800;color:var(--prd)}
-.ost{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--warnl);color:var(--warn);border:1px solid #FCD34D;white-space:nowrap}.ost.way{background:var(--bg-p);color:var(--pr);border-color:#EBCFD6}.ost.done{background:var(--okl);color:var(--ok);border-color:#86EFAC}.ost.canc{background:var(--dngl);color:var(--dng);border-color:#FCA5A5}
-.trk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 11px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:9px 7px}
-.tstp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
-.tdot{width:18px;height:18px;border-radius:50%;background:#E6DBD0;border:2px solid var(--w);box-shadow:0 2px 4px rgba(67,4,23,.12);display:flex;align-items:center;justify-content:center;color:var(--bj)}
-.tstp.on .tdot{background:var(--pr)}.tstp.done .tdot{background:var(--ok)}.tlbl{font-size:9.5px;font-weight:700;color:var(--mut);line-height:1.15}.tstp.on .tlbl{color:var(--prd);font-weight:800}.tstp.done .tlbl{color:var(--ok);font-weight:800}
-.canc-bar{margin:8px 0 10px;padding:8px 10px;border-radius:10px;background:var(--dngl);border:1px solid #FCA5A5;color:var(--dng);font-size:11.5px;font-weight:800;display:flex;align-items:center;gap:6px}
-.ometa{font-size:12px;color:var(--mut);margin-bottom:9px;line-height:1.55}.ometa strong{color:var(--txt)}
+.ocard{background:var(--w);border:1.5px solid var(--bd);border-radius:16px;padding:13px 14px;margin-bottom:11px;box-shadow:0 4px 0 #E4D9CC,var(--sh);cursor:pointer;will-change:transform}
+.oc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.oid{font-size:13.5px;font-weight:800;color:var(--prd)}
+.ost{font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--warnl);color:var(--warn);border:1px solid #FCD34D;white-space:nowrap}.ost.way{background:var(--bg-p);color:var(--pr);border-color:#EBCFD6}.ost.done{background:var(--okl);color:var(--ok);border-color:#86EFAC}.ost.canc{background:var(--dngl);color:var(--dng);border-color:#FCA5A5}
+.oc-mid{font-size:12px;color:var(--mut);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px dashed #DFD4C8}
+.oc-amt{font-size:15.5px;font-weight:800;color:var(--pr)}
+.oc-more{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--prd)}
+.od-ov{position:fixed;inset:0;background:rgba(36,3,13,.84);backdrop-filter:blur(5px);z-index:9500;display:none;align-items:center;justify-content:center;padding:24px 14px;overflow-y:auto}.od-ov.open{display:flex}
+.od-box{position:relative;width:100%;max-width:430px;max-height:calc(100dvh - 48px);background:var(--w);border-radius:22px;border:2px solid var(--bj);box-shadow:0 10px 0 rgba(42,2,14,.42),0 24px 50px rgba(0,0,0,.5);margin:auto;overflow:visible}
+.od-in{border-radius:20px;overflow-y:auto;max-height:calc(100dvh - 52px);display:flex;flex-direction:column}
+.od-hd{background:radial-gradient(circle at 16% 0%,#A8293C 0%,#6E0A27 55%,#440417 100%);color:var(--w);padding:14px 16px}.od-hd h3{font-size:16px;font-weight:800}.od-hd p{font-size:11.5px;color:rgba(237,232,208,.9);margin-top:2px}
+.od-body{padding:14px 16px}
+.trk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:12px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:9px 7px}
+.tstp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.tdot{width:18px;height:18px;border-radius:50%;background:#E6DBD0;border:2px solid var(--w);box-shadow:0 2px 4px rgba(67,4,23,.12);display:flex;align-items:center;justify-content:center;color:var(--bj)}.tstp.on .tdot{background:var(--pr)}.tstp.done .tdot{background:var(--ok)}.tlbl{font-size:9.5px;font-weight:700;color:var(--mut);line-height:1.15}.tstp.on .tlbl{color:var(--prd);font-weight:800}.tstp.done .tlbl{color:var(--ok);font-weight:800}
+.canc-bar{margin-bottom:11px;padding:8px 10px;border-radius:10px;background:var(--dngl);border:1px solid #FCA5A5;color:var(--dng);font-size:11.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.ometa{font-size:12px;color:var(--mut);margin-bottom:10px;line-height:1.55}.ometa strong{color:var(--txt)}
 .ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pay-tag{display:inline-block;font-size:10.5px;font-weight:800;color:var(--pr);background:var(--bg-p);border:1px solid #EBCFD6;padding:3px 9px;border-radius:7px}.pay-tag.ok{color:var(--ok);background:var(--okl);border-color:#86EFAC}
-.oitems-box{background:var(--bg);border:1px solid var(--bd);border-radius:13px;padding:8px 11px;margin-bottom:10px}.oitem-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #D8CBBF}.oitem-row:last-child{border-bottom:none}.oinm{font-size:12.5px;font-weight:700;color:var(--txt)}.oisub{font-size:11px;color:var(--mut)}.oipr{font-size:13px;font-weight:800;color:var(--prd);white-space:nowrap;flex-shrink:0}
-.obot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:9px;border-top:1px solid var(--bd);flex-wrap:wrap}.otot-lbl{font-size:11px;color:var(--mut);font-weight:700;display:block}.otot-val{font-size:15.5px;font-weight:800;color:var(--pr)}
+.oitems-box{background:var(--bg);border:1px solid var(--bd);border-radius:13px;padding:8px 11px;margin-bottom:11px}.oitem-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #D8CBBF}.oitem-row:last-child{border-bottom:none}.oinm{font-size:12.5px;font-weight:700;color:var(--txt)}.oisub{font-size:11px;color:var(--mut)}.oipr{font-size:13px;font-weight:800;color:var(--prd);white-space:nowrap;flex-shrink:0}
+.od-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1.5px solid var(--bd);flex-wrap:wrap}.otot-lbl{font-size:11px;color:var(--mut);font-weight:700;display:block}.otot-val{font-size:16px;font-weight:800;color:var(--pr)}
 .oacts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.act-btn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:10px;white-space:nowrap}
 .emp{text-align:center;padding:38px 18px;background:var(--w);border-radius:18px;border:1.5px dashed var(--bjl);color:var(--mut);box-shadow:0 4px 0 #E4D9CC,var(--sh)}.emp strong{color:var(--prd);font-size:15px}
 .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding:11px 20px;border-radius:12px;font-size:13.5px;font-weight:800;border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 var(--pr)}
@@ -75,12 +82,14 @@ a{text-decoration:none;color:inherit}button,.abtn,.pbtn,.nbtn,.act-btn,.tbtn{tou
 <main class="ct">
   <div class="shd"><h1 class="stt">My Orders</h1><span class="scnt" id="ordCnt">Syncing...</span></div>
   <div class="tabs" id="ordTabs" style="display:none">
-    <button type="button" class="tbtn b3d a" data-tab="all" data-sound="button.mp3">All <span class="tcnt" id="cntAll">0</span></button>
-    <button type="button" class="tbtn b3d" data-tab="live" data-sound="button.mp3">Active <span class="tcnt" id="cntLive">0</span></button>
+    <button type="button" class="tbtn b3d a" data-tab="live" data-sound="button.mp3">Active <span class="tcnt" id="cntLive">0</span></button>
     <button type="button" class="tbtn b3d" data-tab="past" data-sound="button.mp3">Past <span class="tcnt" id="cntPast">0</span></button>
+    <button type="button" class="tbtn b3d" data-tab="all" data-sound="button.mp3">All <span class="tcnt" id="cntAll">0</span></button>
   </div>
   <div id="ordersWrap"></div>
 </main>
+
+<div class="od-ov" id="ordModal"><div class="od-box"><button type="button" class="od-x" id="odClose" data-sound="close.mp3" aria-label="Close">×</button><div class="od-in"><div class="od-hd"><h3 id="odTitle">Order Details</h3><p id="odSub"></p></div><div class="od-body" id="odBody"></div></div></div></div>
 
 <div class="toast" id="toast"></div>
 <nav class="bnav"><div class="bni">
@@ -118,16 +127,18 @@ document.addEventListener("click",e=>{
 $("logoBtn").onclick=e=>afterAnim($("logoBtn"),()=>window.BHM&&BHM.openLogo(e));
 
 const chkSvg='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><polyline points="20 6 9 17 4 12"/></svg>';
+const chevSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"/></svg>';
 const phoneSvg='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.84.29 1.71.5 2.61.62A2 2 0 0 1 22 16.92z"/></svg>';
 const storeSvg='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
 
-const ordCnt=$("ordCnt"),ordTabs=$("ordTabs"),wrap=$("ordersWrap"),mAuth=$("mAuth");
-let tab="all",authDone=false;
+const ordCnt=$("ordCnt"),ordTabs=$("ordTabs"),wrap=$("ordersWrap"),mAuth=$("mAuth"),om=$("ordModal");
+let tab="live",authDone=false,curOrders=[];
 
 const orderMs=o=>{let ms=num(o.ts);if(!ms&&o.createdAt){if(typeof o.createdAt.toMillis==="function")ms=o.createdAt.toMillis();else if(o.createdAt.seconds)ms=num(o.createdAt.seconds)*1000}return ms};
 const fmtTime=o=>{const ms=orderMs(o);if(!ms)return o.date||"";const d=new Date(ms);return Number.isNaN(d.getTime())?(o.date||""):d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+" • "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true})};
 const stepOf=st=>{const s=String(st||"").toLowerCase();return s.includes("cancel")?-1:(s.includes("delivered")?4:((s.includes("out for")||s.includes("picked")||s.includes("rider assigned"))?3:((s.includes("pack")||s.includes("prepar")||s.includes("ready"))?2:1)))};
 const isFinal=st=>{const p=stepOf(st);return p===-1||p===4};
+const itemCount=o=>Array.isArray(o.itemsDetailed)&&o.itemsDetailed.length?o.itemsDetailed.reduce((a,it)=>a+Math.max(1,num(it.qty||1)),0):(Array.isArray(o.items)?o.items.length:0);
 
 const renderTrack=st=>{
   const cur=stepOf(st);if(cur===-1)return`<div class="canc-bar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span>Order Cancelled</span></div>`;
@@ -138,16 +149,29 @@ const renderItems=o=>{
   if(Array.isArray(o.items)&&o.items.length)return o.items.map(s=>`<div class="oitem-row"><div class="oinm">${esc(s)}</div></div>`).join("");
   return`<div class="oitem-row"><div class="oisub">No item details</div></div>`;
 };
-const renderCard=o=>{
+const renderCompact=o=>{
   const st=o.status||"Confirmed • Out in 45 mins",sp=stepOf(st),stCls=sp===4?"done":(sp===-1?"canc":(sp===3?"way":""));
-  const rPh=String(o.riderPhone||"").replace(/\D/g,"").slice(-10),adv=num(o.advanceDue),cod=num(o.codRemaining),hasSplit=adv>0&&cod>0;
-  const sIds=Array.isArray(o.storeIds)?o.storeIds.filter(Boolean):[],singleSid=sIds.length===1?sIds[0]:(sIds.length===0&&o.storeId?o.storeId:"");
-  return`<article class="ocard"><div class="otop"><span class="oid">Order #${esc(o.id)}</span><span class="ost ${stCls}">${esc(st)}</span></div>${renderTrack(st)}<div class="ometa"><strong>Placed:</strong> ${esc(fmtTime(o)||"-")}<br/><strong>Address:</strong> ${esc(o.address||"Baharagora")}${o.deliveryStatus&&sp>0&&sp<4?`<br/><strong>Delivery:</strong> ${esc(o.deliveryStatus)}`:""}${o.riderName?`<br/><strong>Rider:</strong> ${esc(o.riderName)}${rPh?` (+91 ${rPh})`:""}`:""}<div class="ptags">${o.paymentPlan?`<span class="pay-tag">${esc(o.paymentPlan)}</span>`:""}${o.isFirstFreeDelivery?'<span class="pay-tag ok">1st Delivery Free</span>':""}${hasSplit?`<span class="pay-tag ok">Advance: Rs. ${adv} • COD: Rs. ${cod}</span>`:""}</div></div><div class="oitems-box">${renderItems(o)}</div><div class="obot"><div><span class="otot-lbl">Grand Total</span><span class="otot-val">Rs. ${num(o.total)}</span></div><div class="oacts">${rPh&&sp>0&&sp<4?`<a class="act-btn b3d" href="tel:${rPh}" data-sound="call.mp3">${phoneSvg}<span>Call Rider</span></a>`:""}${singleSid?`<a class="act-btn b3d" href="store.html?id=${encodeURIComponent(singleSid)}" data-sound="store.mp3">${storeSvg}<span>Store</span></a>`:""}</div></div></article>`;
+  const cnt=itemCount(o),tm=fmtTime(o)||"-",sn=o.storeName||(Array.isArray(o.itemsDetailed)&&o.itemsDetailed[0]&&o.itemsDetailed[0].storeName)||"";
+  return`<article class="ocard" data-oid="${esc(o.id)}" data-sound="button.mp3" role="button" tabindex="0"><div class="oc-top"><span class="oid">Order #${esc(o.id)}</span><span class="ost ${stCls}">${esc(st)}</span></div><div class="oc-mid">${esc(tm)}${sn?` • ${esc(sn)}`:""}${cnt?` • ${cnt} ${cnt===1?"item":"items"}`:""}</div><div class="oc-bot"><span class="oc-amt">Rs. ${num(o.total)}</span><span class="oc-more">View Details ${chevSvg}</span></div></article>`;
 };
+const openOrder=oid=>{
+  const o=curOrders.find(x=>String(x.id)===String(oid));if(!o)return;
+  const st=o.status||"Confirmed • Out in 45 mins",sp=stepOf(st),rPh=String(o.riderPhone||"").replace(/\D/g,"").slice(-10);
+  const adv=num(o.advanceDue),cod=num(o.codRemaining),hasSplit=adv>0&&cod>0;
+  const sIds=Array.isArray(o.storeIds)?o.storeIds.filter(Boolean):[],singleSid=sIds.length===1?sIds[0]:(sIds.length===0&&o.storeId?o.storeId:"");
+  $("odTitle").textContent=`Order #${o.id}`;
+  $("odSub").textContent=fmtTime(o)||st;
+  $("odBody").innerHTML=`${renderTrack(st)}<div class="ometa"><strong>Status:</strong> ${esc(st)}<br/><strong>Address:</strong> ${esc(o.address||"Baharagora")}${o.deliveryStatus&&sp>0&&sp<4?`<br/><strong>Delivery:</strong> ${esc(o.deliveryStatus)}`:""}${o.riderName?`<br/><strong>Rider:</strong> ${esc(o.riderName)}${rPh?` (+91 ${rPh})`:""}`:""}<div class="ptags">${o.paymentPlan?`<span class="pay-tag">${esc(o.paymentPlan)}</span>`:""}${o.isFirstFreeDelivery?'<span class="pay-tag ok">1st Delivery Free</span>':""}${hasSplit?`<span class="pay-tag ok">Advance: Rs. ${adv} • COD: Rs. ${cod}</span>`:""}</div></div><div class="oitems-box">${renderItems(o)}</div><div class="od-ft"><div><span class="otot-lbl">Grand Total</span><span class="otot-val">Rs. ${num(o.total)}</span></div><div class="oacts">${rPh&&sp>0&&sp<4?`<a class="act-btn b3d" href="tel:${rPh}" data-sound="call.mp3">${phoneSvg}<span>Call Rider</span></a>`:""}${singleSid?`<a class="act-btn b3d" href="store.html?id=${encodeURIComponent(singleSid)}" data-sound="store.mp3">${storeSvg}<span>Store</span></a>`:""}</div></div>`;
+  om.classList.add("open");
+};
+const closeOrd=()=>om.classList.remove("open");
+$("odClose").onclick=()=>afterAnim($("odClose"),closeOrd);om.onclick=e=>{if(e.target===om)closeOrd()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&om.classList.contains("open"))closeOrd()});
 
+wrap.addEventListener("click",e=>{const c=e.target.closest(".ocard[data-oid]");if(c)afterAnim(c,()=>openOrder(c.dataset.oid),180)});
 ordTabs.addEventListener("click",e=>{
   const b=e.target.closest("[data-tab]");if(!b)return;
-  afterAnim(b,()=>{tab=b.dataset.tab||"all";ordTabs.querySelectorAll(".tbtn").forEach(x=>x.classList.toggle("a",x===b));window.onPageRender()},210);
+  afterAnim(b,()=>{tab=b.dataset.tab||"live";ordTabs.querySelectorAll(".tbtn").forEach(x=>x.classList.toggle("a",x===b));window.onPageRender()},210);
 });
 
 window.onAuthReady=()=>{authDone=true;window.onPageRender()};
@@ -159,12 +183,13 @@ window.onPageRender=()=>{
     ordCnt.textContent="Login Required";wrap.innerHTML='<div class="emp"><strong>Sign in to view your orders</strong><br/><a class="pbtn b3d" href="login.html?next=orders.html" data-sound="login.mp3">Login with Google</a></div>';return;
   }
   const all=((window.BHM&&Array.isArray(BHM.orders))?BHM.orders:[]).slice().sort((a,b)=>orderMs(b)-orderMs(a));
+  curOrders=all;
   const live=all.filter(o=>!isFinal(o.status)),past=all.filter(o=>isFinal(o.status));
   ordCnt.textContent=`${all.length} ${all.length===1?"Order":"Orders"}`;ordTabs.style.display=all.length?"grid":"none";
-  $("cntAll").textContent=all.length;$("cntLive").textContent=live.length;$("cntPast").textContent=past.length;
+  $("cntLive").textContent=live.length;$("cntPast").textContent=past.length;$("cntAll").textContent=all.length;
   if(!all.length){wrap.innerHTML='<div class="emp"><strong>No Orders Found</strong><div style="font-size:12.5px;margin-top:4px">Abhi tak koi order place nahi hua hai.</div><a class="pbtn b3d" href="stores.html" data-sound="stores.mp3">Explore Stores</a></div>';return}
   const show=tab==="live"?live:(tab==="past"?past:all);
-  wrap.innerHTML=show.length?show.map(renderCard).join(""):`<div class="emp"><strong>No ${tab==="live"?"active":"past"} orders</strong></div>`;
+  wrap.innerHTML=show.length?show.map(renderCompact).join(""):`<div class="emp"><strong>No ${tab==="live"?"active":"past"} orders</strong></div>`;
 };
 window.onPageRender();
 })();
