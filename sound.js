@@ -116,7 +116,7 @@ const tryUnlockBlocked=()=>{
 };
 ["touchstart","pointerdown"].forEach(ev=>document.addEventListener(ev,()=>{tryUnlockBlocked()},{passive:true}));
 
-// Auto click sound with cart-empty check & store.html spam/enjoy rule
+// Auto click sound with cart-empty check, cart.html button.mp3 lock, and store.html spam/enjoy rule
 document.addEventListener("click",e=>{
   if(tryUnlockBlocked())return;
   const el=e.target.closest("[data-sound]");
@@ -133,6 +133,10 @@ document.addEventListener("click",e=>{
     if(tapTimes.length>=5&&now-lastEnjoy>=ENJOY_CD){
       lS(ENJOY_KEY,String(now));tapTimes=[];f="enjoy.mp3";
     }else f="button.mp3";
+  }else if(page==="cart"){
+    if(act==="view"||act==="rm"||act==="qty"||act==="del-item"||el.id==="clrAllBtn"||el.id==="cfYes"||el.id==="cfNo"||el.id==="scmClose"||el.id==="scmSelectBtn"){
+      f="button.mp3";
+    }
   }
 
   const a=el.closest("a[href]");
