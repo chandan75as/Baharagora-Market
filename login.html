@@ -1,88 +1,215 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
-<link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="theme-color" content="#5B0720"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="Baharagora Market"/>
+<link rel="icon" type="image/png" href="https://iili.io/oIW0Ilj.png"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/><link rel="manifest" href="manifest.json"/>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin/><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin/><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin/><link rel="preconnect" href="https://iili.io" crossorigin/>
 <title>Login - Baharagora Market</title>
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="noindex, follow"/>
 <style>
-:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnl:#EAF9EF;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0}
+:root{--pr:#6B0926;--prd:#430417;--prl:#9E2236;--bg-p:#FBF4F6;--bg:#F7F3EE;--w:#FFFFFF;--txt:#2B141A;--mut:#6E5A60;--bd:#E6DBD0;--bj:#EDE8D0;--bjh:#FAF7EA;--bjd:#DFD7B6;--bjl:#B5AA82;--ok:#15803D;--okl:#ECFDF5;--ease:cubic-bezier(.34,1.56,.64,1);--sh:0 8px 22px rgba(67,4,23,.12)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:radial-gradient(circle at top,#3898F2 0%,var(--sky1) 48%,var(--bg) 48%);color:var(--txt);min-height:100vh;display:flex;flex-direction:column}
-a{text-decoration:none;color:inherit}.top{max-width:520px;width:100%;margin:0 auto;padding:14px 14px 0;display:flex;align-items:center;justify-content:space-between}.bk{font-size:12px;font-weight:800;color:var(--sky1);background:var(--w);padding:7px 13px;border-radius:10px}
-.tbtn{font-size:11.5px;font-weight:800;color:var(--w);background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);padding:6px 11px;border-radius:999px;cursor:pointer}.tbtn.lang{background:var(--w);color:var(--sky1)}.tbtn.on{background:var(--grn);border-color:var(--grn)}
-.wrap{flex:1;max-width:520px;width:100%;margin:0 auto;padding:14px 14px 32px;display:flex;flex-direction:column;justify-content:center}.hero{text-align:center;color:var(--w);padding-bottom:18px}
-.lbox{width:116px;height:116px;margin:0 auto 12px;border-radius:26px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.65);padding:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}.lbox img{width:100%;height:100%;object-fit:contain}
-.card{background:var(--w);border-radius:24px;border:1px solid var(--bd);box-shadow:0 18px 42px rgba(30,124,224,.14);padding:20px 18px}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 15px}.fitem{background:var(--bg);border:1px solid var(--bd);border-radius:13px;padding:10px;font-size:11.5px}.fitem.free{background:var(--grnl);border-color:#BBF7D0}
-.gbtn{width:100%;background:var(--sky1);color:var(--w);border:none;padding:14px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer}
-.inst-perm{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--skyl);border:1.5px dashed #93C5FD;display:flex;align-items:center;justify-content:space-between;gap:10px}.inst-btn{background:var(--grn);color:var(--w);border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
-.fg{margin-bottom:10px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:11px;border-radius:11px;border:1.5px solid var(--bd);font-size:14px;background:var(--bg)}.pbtn{width:100%;background:var(--grn);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14.5px;font-weight:800;cursor:pointer}.pbtn:disabled{opacity:.6}
-.loader-box{display:none;align-items:center;justify-content:center;padding:8px 0}.loader-box.v{display:flex}.gooey-container{position:relative;width:140px;height:52px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}.gooey-dot{position:absolute;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#34d399,#06b6d4)}.gooey-dot-center{width:24px;height:24px;background:linear-gradient(135deg,#10b981,#0284c7);animation:gooeyCenterPulse 1.8s infinite}.gooey-dot-left{animation:gooeyMoveLeft 1.8s infinite}.gooey-dot-right{animation:gooeyMoveRight 1.8s infinite}@keyframes gooeyCenterPulse{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}@keyframes gooeyMoveLeft{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}@keyframes gooeyMoveRight{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:.25s}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+html,body{touch-action:pan-x pan-y;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:radial-gradient(circle at 18% 0%,#A8293C 0%,#6B0926 30%,#430417 48%,var(--bg) 48%);color:var(--txt);min-height:100dvh;display:flex;flex-direction:column;line-height:1.45}
+a{text-decoration:none;color:inherit}button,a.bk{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#bhmFullLoader,#bhmPopups .bhm-lbox{background:radial-gradient(circle at 18% 0%,#A32638 0%,#6B0926 44%,#430417 100%)!important}#bhmPopups .bhm-lbox{border-color:var(--bj)!important}
+#bhmPopups .bhm-x,.ov-close{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:21px;font-weight:800;line-height:1;background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 60%,var(--bjd) 100%)!important;color:var(--prd)!important;border:2px solid var(--pr)!important;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #2E020F,0 8px 16px rgba(0,0,0,.4)!important}
+.b3d{background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 56%,var(--bjd) 100%);color:var(--prd);border:1.5px solid #C9BE96;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.92),0 4px 0 var(--bjl),0 7px 14px rgba(45,4,16,.22);transition:transform .14s var(--ease),box-shadow .14s ease,filter .14s ease;cursor:pointer;will-change:transform}
+.b3d:active{transform:translateY(3px) scale(.97);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 1px 0 var(--bjl),0 2px 5px rgba(45,4,16,.18)}
+.b3d:disabled{opacity:.65;cursor:not-allowed;transform:none}
+@keyframes b3dPress{0%{transform:translateY(0) scale(1)}40%{transform:translateY(4px) scale(.96);filter:brightness(.97);box-shadow:inset 0 2px 4px rgba(67,4,23,.18),0 0 0 var(--bjl),0 2px 5px rgba(45,4,16,.15)}76%{transform:translateY(-1.5px) scale(1.02);filter:brightness(1.03)}100%{transform:translateY(0) scale(1)}}
+.btn-press{animation:b3dPress .27s var(--ease) both!important}
+.top{max-width:520px;width:100%;margin:0 auto;padding:15px 14px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bk{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:7px 13px;border-radius:11px;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #8F835D,0 8px 16px rgba(0,0,0,.24)}
+.tbtn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #8F835D,0 8px 16px rgba(0,0,0,.24)}
+.tbtn.on{border-color:var(--pr);animation:sPul 1.1s infinite}
+@keyframes sPul{0%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 0 rgba(237,232,208,.65)}70%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 9px rgba(237,232,208,0)}100%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 0 rgba(237,232,208,0)}}
+.wrap{flex:1;max-width:520px;width:100%;margin:0 auto;padding:14px 14px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}
+.hero{text-align:center;color:var(--w);padding-bottom:18px}
+.lbox{width:110px;height:110px;margin:0 auto 12px;border-radius:26px;background:var(--bj);border:2.5px solid var(--bj);overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 2px 3px #FFF,0 6px 0 #2A020E,0 18px 34px rgba(0,0,0,.35)}.lbox img{width:100%;height:100%;object-fit:cover;display:block}
+.hero h1{font-size:24.5px;font-weight:800;line-height:1.18;text-shadow:0 2px 4px rgba(0,0,0,.25)}.hero p{font-size:12px;font-weight:700;color:rgba(237,232,208,.94);margin-top:3px}
+.card{background:var(--w);border-radius:24px;border:1.5px solid var(--bd);box-shadow:0 6px 0 #DFD3C3,0 18px 42px rgba(67,4,23,.14);padding:21px 18px}
+.cttl{font-size:17.5px;font-weight:800;color:var(--prd);line-height:1.3}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 16px}
+.fitem{background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:10px;font-size:11.5px;line-height:1.35}.fitem strong{display:block;color:var(--prd);font-size:12px;margin-bottom:2px}.fitem span{color:var(--mut)}
+.fitem.free{background:var(--okl);border-color:#86EFAC}.fitem.free strong{color:var(--ok)}
+.gbtn,.pbtn{width:100%;padding:13.5px 15px;border-radius:14px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 5px 0 var(--pr),0 10px 22px rgba(67,4,23,.2)}
+.g-badge{width:26px;height:26px;background:var(--w);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--bd)}
+.inst-perm{margin-top:14px;padding:10px 12px;border-radius:15px;background:var(--bg-p);border:1.5px dashed #DFBAC4;display:flex;align-items:center;justify-content:space-between;gap:10px}.inst-perm.h{display:none}
+.inst-l{display:flex;align-items:center;gap:9px;min-width:0}.inst-l img{width:36px;height:36px;border-radius:9px;object-fit:cover;flex-shrink:0;border:1px solid #EBCFD6}.inst-btn{padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:11px 12px;border-radius:11px;border:1.5px solid var(--bd);font-size:16px;background:var(--bg);color:var(--txt);outline:none}.finp:focus{border-color:var(--pr);background:var(--w)}
+.hint{font-size:11px;color:var(--mut);text-align:center;margin-top:10px}
+.loader-box{display:none;align-items:center;justify-content:center;padding:10px 0 2px}.loader-box.v{display:flex}
+.gooey-container{position:relative;width:140px;height:48px;display:flex;align-items:center;justify-content:center;filter:url('#gooey-effect')}
+.gooey-dot{position:absolute;width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,#A8293C,#6B0926)}.gooey-dot-center{width:23px;height:23px;background:linear-gradient(135deg,#6B0926,#430417);animation:gp 1.6s infinite}.gooey-dot-left{animation:gl 1.6s infinite}.gooey-dot-right{animation:gr 1.6s infinite}
+@keyframes gp{0%,100%{transform:scale(1.15)}50%{transform:scale(.85)}}@keyframes gl{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(-34px) scale(1)}}@keyframes gr{0%,100%{transform:translateX(0) scale(.9)}50%{transform:translateX(34px) scale(1)}}
+.ov{position:fixed;inset:0;background:rgba(36,3,13,.86);backdrop-filter:blur(5px);z-index:9500;display:none;align-items:center;justify-content:center;padding:24px 16px}.ov.open{display:flex}
+.ov-box{position:relative;width:100%;max-width:340px;background:var(--w);border-radius:22px;border:2px solid var(--bj);padding:22px 18px;text-align:center;box-shadow:0 10px 0 rgba(42,2,14,.42),0 24px 50px rgba(0,0,0,.5)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--prd);color:var(--bj);border:1px solid var(--bj);padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9800;box-shadow:0 8px 20px rgba(0,0,0,.3)}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body data-page="login">
-<svg style="display:none"><defs><filter id="gooey-effect"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>
-<div class="top"><a class="bk" href="index.html">Home</a><div style="display:flex;gap:6px"><button type="button" class="tbtn" id="spkBtn" onclick="speakLogin()">सुनें</button><button type="button" class="tbtn lang" id="langBtn" onclick="toggleLang()">English</button></div></div>
-<main class="wrap">
-  <div class="hero"><div class="lbox" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div><h1 style="font-size:24px;font-weight:800">Baharagora Market</h1><p style="font-size:12px;font-weight:700">BG Market is now online live</p></div>
-  <div class="card" id="stepGoogle">
-    <h2 style="font-size:17px;font-weight:800" id="gTitle">पूरे बहरागोड़ा का अपना ऑनलाइन मार्केट</h2>
-    <div class="fgrid">
-      <div class="fitem"><strong>45 Mins Delivery</strong><div style="color:var(--mut)">Fast local delivery</div></div>
-      <div class="fitem free"><strong style="color:#2E9E55">First 3 Deliveries Free</strong><div style="color:var(--mut)">Zero delivery fee</div></div>
-      <div class="fitem"><strong>Local Bazaar Rate</strong><div style="color:var(--mut)">Genuine shop price</div></div>
-      <div class="fitem"><strong>COD / UPI</strong><div style="color:var(--mut)">Easy local payment</div></div>
-    </div>
-    <button type="button" class="gbtn" onclick="startGoogleLogin()" id="gBtnTxt">Google से लॉगिन करें</button>
-    <div class="inst-perm"><div style="display:flex;align-items:center;gap:8px"><img src="https://iili.io/oIW0Ilj.png" alt="App" style="width:34px;height:34px;border-radius:9px"/><div style="font-size:12px;font-weight:800">Baharagora Market App</div></div><button type="button" class="inst-btn" onclick="triggerInst()">Install App</button></div>
-    <div class="loader-box" id="loginLoader"><div class="gooey-container"><div class="gooey-dot gooey-dot-left"></div><div class="gooey-dot gooey-dot-center"></div><div class="gooey-dot gooey-dot-right"></div></div></div>
-    <div id="loginStatus" style="text-align:center;font-size:12px;font-weight:700;color:var(--sky1);margin-top:8px"></div>
+<svg style="display:none" aria-hidden="true"><defs><filter id="gooey-effect"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey"/><feComposite in="SourceGraphic" in2="gooey" operator="atop"/></filter></defs></svg>
+
+<div class="top">
+  <a class="bk b3d" id="homeBtn" href="index.html" data-sound="home.mp3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg><span id="homeTxt">Home</span></a>
+  <div style="display:flex;gap:7px">
+    <button type="button" class="tbtn b3d" id="spkBtn" data-no-sound aria-label="Listen"><svg id="spkIco" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span id="spkTxt">सुनें</span></button>
+    <button type="button" class="tbtn b3d" id="langBtn" data-sound="language.mp3">English</button>
   </div>
+</div>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="lbox" id="logoBtn" data-sound="logo.mp3" role="button" tabindex="0" aria-label="View Logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo"/></div>
+    <h1>Baharagora Market</h1>
+    <p>BG Market is now online live</p>
+  </div>
+
+  <div class="card" id="stepGoogle">
+    <h2 class="cttl" id="gTitle">पूरे बहरागोड़ा का अपना ऑनलाइन मार्केट</h2>
+    <div class="fgrid">
+      <div class="fitem"><strong id="f1t">45 मिनट डिलीवरी</strong><span id="f1d">तेज़ लोकल डिलीवरी</span></div>
+      <div class="fitem free"><strong id="f2t">पहली डिलीवरी फ्री</strong><span id="f2d">फिर Rs. 20 / ऑर्डर</span></div>
+      <div class="fitem"><strong id="f3t">लोकल बाज़ार रेट</strong><span id="f3d">असली दुकान का दाम</span></div>
+      <div class="fitem"><strong id="f4t">COD / UPI</strong><span id="f4d">आसान पेमेंट सुविधा</span></div>
+    </div>
+    <button type="button" class="gbtn b3d" id="gBtn" data-sound="login.mp3">
+      <span class="g-badge"><svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/></svg></span>
+      <span id="gBtnTxt">Google से लॉगिन करें</span>
+    </button>
+    <div class="loader-box" id="loginLoader"><div class="gooey-container"><div class="gooey-dot gooey-dot-left"></div><div class="gooey-dot gooey-dot-center"></div><div class="gooey-dot gooey-dot-right"></div></div></div>
+    <div id="loginStatus" style="text-align:center;font-size:12px;font-weight:700;color:var(--pr);margin-top:8px;min-height:16px"></div>
+    <div class="inst-perm" id="instCard">
+      <div class="inst-l"><img src="https://iili.io/oIW0Ilj.png" alt="App"/><div style="min-width:0"><div style="font-size:12.5px;font-weight:800;color:var(--prd)">Baharagora Market App</div><div id="instSub" style="font-size:10.5px;color:var(--mut)">होम स्क्रीन पर इंस्टॉल करें</div></div></div>
+      <button type="button" class="inst-btn b3d" id="instBtn" data-sound="install.mp3">Install App</button>
+    </div>
+  </div>
+
   <div class="card" id="stepKyc" style="display:none">
-    <h2 style="font-size:18px;font-weight:800;margin-bottom:10px" id="kycTitle">अपनी डिलीवरी जानकारी भरें</h2>
-    <form onsubmit="saveKyc(event)"><div class="fg"><label class="fl">Full Name</label><input id="kName" class="finp" required/></div><div class="fg"><label class="fl">Mobile Number (10 Digits)</label><input id="kPhone" type="tel" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" class="finp" required/></div><div class="fg"><label class="fl">Address in Baharagora</label><input id="kAddr" class="finp" required/></div><button type="submit" class="pbtn" id="kycBtn">Save &amp; Start Shopping</button></form>
+    <h2 class="cttl" id="kycTitle" style="margin-bottom:13px">अपनी डिलीवरी जानकारी भरें</h2>
+    <form id="kycForm">
+      <div class="fg"><label class="fl" for="kName" id="lName">पूरा नाम</label><input id="kName" class="finp" required/></div>
+      <div class="fg"><label class="fl" for="kPhone" id="lPhone">मोबाइल नंबर (10 अंक)</label><input id="kPhone" type="tel" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" class="finp" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" required/></div>
+      <div class="fg"><label class="fl" for="kAddr" id="lAddr">बहरागोड़ा में पता</label><input id="kAddr" class="finp" required/></div>
+      <button type="submit" class="pbtn b3d" id="kycBtn" data-sound="save.mp3">सेव करें और शॉपिंग शुरू करें</button>
+    </form>
+    <p class="hint" id="kycHint">आपकी जानकारी सिर्फ डिलीवरी और ऑर्डर अपडेट के लिए सुरक्षित रहती है।</p>
   </div>
 </main>
+
+<div class="ov" id="iosModal"><div class="ov-box"><button type="button" class="ov-close b3d" id="iosClose" data-sound="close.mp3" aria-label="Close">×</button><img src="https://iili.io/oIW0Ilj.png" style="width:62px;height:62px;border-radius:15px;margin-bottom:9px" alt="Logo"/><h3 style="font-size:16.5px;font-weight:800;color:var(--prd);margin-bottom:6px">Install Baharagora Market</h3><p style="font-size:13px;color:var(--mut);line-height:1.5">Browser ka <strong>Menu (⋮)</strong> ya <strong>Share</strong> dabayein aur <strong>"Add to Home screen"</strong> chunein.</p></div></div>
 <div class="toast" id="toast"></div>
+
+<script>window.BHM_SOUND_LIST=["login.mp3","home.mp3","logo.mp3","language.mp3","install.mp3","save.mp3","close.mp3","button.mp3"];</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="sound.js?v=1"></script>
 <script src="main.js?v=10"></script>
 <script>
-const nextUrl=new URLSearchParams(location.search).get("next")||"index.html";
-let curLang="hi",defPrompt=null;
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();defPrompt=e;});
-function triggerInst(){if(defPrompt){defPrompt.prompt();defPrompt=null;}else alert("Browser menu (⋮) se 'Add to Home screen' chunein.");}
-function toggleLang(){if("speechSynthesis" in window)speechSynthesis.cancel();curLang=curLang==="hi"?"en":"hi";langBtn.textContent=curLang==="hi"?"English":"हिंदी";spkBtn.textContent=curLang==="hi"?"सुनें":"Listen";gTitle.textContent=curLang==="hi"?"पूरे बहरागोड़ा का अपना ऑनलाइन मार्केट":"Baharagora's Own Local Online Market";gBtnTxt.textContent=curLang==="hi"?"Google से लॉगिन करें":"Continue with Google";kycTitle.textContent=curLang==="hi"?"अपनी डिलीवरी जानकारी भरें":"Enter Your Delivery Details";}
-function speakLogin(){if(!("speechSynthesis" in window))return;if(speechSynthesis.speaking){speechSynthesis.cancel();spkBtn.classList.remove("on");return;}const t=curLang==="hi"?"बहरागोड़ा मार्केट में आपका स्वागत है। पहले 3 ऑर्डर पर डिलीवरी फ्री है और 45 मिनट में सामान आपके घर पहुँच जाएगा। शुरू करने के लिए नीले बटन से Google लॉगिन करें।":"Welcome to Baharagora Market. First 3 deliveries are free with 45 minutes doorstep delivery. Tap the blue button to sign in with Google.";const u=new SpeechSynthesisUtterance(t);u.lang=curLang==="hi"?"hi-IN":"en-IN";u.onstart=()=>spkBtn.classList.add("on");u.onend=u.onerror=()=>spkBtn.classList.remove("on");speechSynthesis.speak(u);}
-async function startGoogleLogin(){loginStatus.textContent="";loginLoader.classList.add("v");try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){loginLoader.classList.remove("v");loginStatus.textContent=e.message;}}
-window.onAuthReady=u=>{if(!u)return;loginLoader.classList.remove("v");if(u.kycDone)location.replace(nextUrl);else{stepGoogle.style.display="none";stepKyc.style.display="block";kName.value=u.name||"";kPhone.value=u.phone||"";kAddr.value=u.address||"";}};
-async function saveKyc(e){
-  e.preventDefault();
-  const fb=auth.currentUser;if(!fb)return;
-  const nm=kName.value.trim(),ph=kPhone.value.trim(),ad=kAddr.value.trim();
-  if(!/^[0-9]{10}$/.test(ph))return alert("Enter valid 10-digit mobile number");
-  kycBtn.disabled=true;
-  try{
-    await db.collection("users").doc(fb.uid).set({uid:fb.uid,name:nm,email:fb.email||"",photo:fb.photoURL||"",phone:ph,address:ad,kycDone:true},{merge:true});
-    const prev=BHM.user||{};
-    const nextUser={...prev,uid:fb.uid,name:nm,email:fb.email||"",photo:fb.photoURL||"",phone:ph,phoneVerified:Boolean(prev.phoneVerified===true&&prev.phone===ph),address:ad,kycDone:true};
-    BHM.user=nextUser;
-    try{
-      localStorage.setItem("bhm_user",JSON.stringify(nextUser));
-      localStorage.setItem("bhm_user_ts",String(Date.now()));
-      localStorage.setItem("bhm_kyc_"+fb.uid,"1");
-      sessionStorage.removeItem("bhm_kyc_bounce_"+fb.uid);
-    }catch(err){}
-    location.replace(nextUrl);
-  }catch(err){
-    kycBtn.disabled=false;
-    alert(err.message||"Could not save details");
-  }
+(()=>{
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+const $=id=>document.getElementById(id),lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const rawNext=new URLSearchParams(location.search).get("next")||"",nextUrl=/^[a-z0-9_-]+\.html(\?[a-zA-Z0-9_=&%-]*)?$/i.test(rawNext)?rawNext:"index.html";
+const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("s");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("s"),2400)};
+const afterAnim=(el,fn,ms=270)=>{
+  if(!el){fn&&fn();return}
+  if(el.dataset.alock==="1")return;
+  el.dataset.alock="1";el.classList.remove("btn-press");void el.offsetWidth;el.classList.add("btn-press");
+  let done=false;const run=()=>{if(done)return;done=true;el.classList.remove("btn-press");delete el.dataset.alock;fn&&fn()};
+  el.addEventListener("animationend",run,{once:true});setTimeout(run,ms);
+};
+
+const T={
+  hi:{home:"होम",lang:"English",listen:"सुनें",stop:"रोकें",gTitle:"पूरे बहरागोड़ा का अपना ऑनलाइन मार्केट",f1t:"45 मिनट डिलीवरी",f1d:"तेज़ लोकल डिलीवरी",f2t:"पहली डिलीवरी फ्री",f2d:"फिर Rs. 20 / ऑर्डर",f3t:"लोकल बाज़ार रेट",f3d:"असली दुकान का दाम",f4t:"COD / UPI",f4d:"आसान पेमेंट सुविधा",gBtn:"Google से लॉगिन करें",instSub:"होम स्क्रीन पर इंस्टॉल करें",kycTitle:"अपनी डिलीवरी जानकारी भरें",lName:"पूरा नाम",lPhone:"मोबाइल नंबर (10 अंक)",lAddr:"बहरागोड़ा में पता",kycBtn:"सेव करें और शॉपिंग शुरू करें",kycHint:"आपकी जानकारी सिर्फ डिलीवरी और ऑर्डर अपडेट के लिए सुरक्षित रहती है।",tts:"बहरागोड़ा मार्केट में आपका स्वागत है। आपकी पहली डिलीवरी बिल्कुल फ्री है, और उसके बाद हर ऑर्डर पर सिर्फ 20 रुपये डिलीवरी चार्ज लगेगा। 45 मिनट में सामान आपके घर पहुँच जाएगा। शुरू करने के लिए नीचे Google से लॉगिन करें बटन दबाएं।"},
+  en:{home:"Home",lang:"हिंदी",listen:"Listen",stop:"Stop",gTitle:"Baharagora's Own Local Online Market",f1t:"45 Mins Delivery",f1d:"Fast local delivery",f2t:"1st Delivery Free",f2d:"Then Rs. 20 / order",f3t:"Local Bazaar Rate",f3d:"Genuine shop price",f4t:"COD / UPI",f4d:"Easy local payment",gBtn:"Continue with Google",instSub:"Install on Home Screen",kycTitle:"Enter Your Delivery Details",lName:"Full Name",lPhone:"Mobile Number (10 Digits)",lAddr:"Address in Baharagora",kycBtn:"Save & Start Shopping",kycHint:"Your details are used only for delivery and order updates.",tts:"Welcome to Baharagora Market. Your first delivery is completely free, and after that delivery is just 20 rupees per order with 45 minutes doorstep delivery. Tap Continue with Google below to get started."}
+};
+const ICO_ON='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+const ICO_STOP='<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>';
+
+let curLang=lG("bhm_login_lang","hi")==="en"?"en":"hi",defP=null,kycFilled=false,saving=false;
+const isSt=(window.matchMedia&&matchMedia("(display-mode:standalone)").matches)||navigator.standalone===true;
+if(isSt)$("instCard").classList.add("h");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();defP=e;if(!isSt)$("instCard").classList.remove("h")});
+addEventListener("appinstalled",()=>{defP=null;$("instCard").classList.add("h")});
+
+$("homeBtn").addEventListener("click",e=>{e.preventDefault();afterAnim($("homeBtn"),()=>{try{if(lG("bhm_sound_off")!=="1")sessionStorage.setItem("bhm_pending_snd","home.mp3")}catch{}location.href="index.html"})});
+$("logoBtn").onclick=e=>afterAnim($("logoBtn"),()=>window.BHM&&BHM.openLogo(e));
+$("instBtn").onclick=()=>afterAnim($("instBtn"),async()=>{if(defP){defP.prompt();try{await defP.userChoice}catch{}defP=null;$("instCard").classList.add("h")}else $("iosModal").classList.add("open")});
+$("iosClose").onclick=()=>afterAnim($("iosClose"),()=>$("iosModal").classList.remove("open"));
+$("iosModal").onclick=e=>{if(e.target===$("iosModal"))$("iosModal").classList.remove("open")};
+
+const setSpkUI=on=>{$("spkBtn").classList.toggle("on",on);$("spkTxt").textContent=on?T[curLang].stop:T[curLang].listen;$("spkIco").innerHTML=on?ICO_STOP:ICO_ON};
+const stopSpeak=()=>{if("speechSynthesis"in window)try{speechSynthesis.cancel()}catch{}setSpkUI(false)};
+function applyLang(){
+  const d=T[curLang];document.documentElement.lang=curLang;
+  $("homeTxt").textContent=d.home;$("langBtn").textContent=d.lang;$("gTitle").textContent=d.gTitle;
+  $("f1t").textContent=d.f1t;$("f1d").textContent=d.f1d;$("f2t").textContent=d.f2t;$("f2d").textContent=d.f2d;
+  $("f3t").textContent=d.f3t;$("f3d").textContent=d.f3d;$("f4t").textContent=d.f4t;$("f4d").textContent=d.f4d;
+  $("gBtnTxt").textContent=d.gBtn;$("instSub").textContent=d.instSub;$("kycTitle").textContent=d.kycTitle;
+  $("lName").textContent=d.lName;$("lPhone").textContent=d.lPhone;$("lAddr").textContent=d.lAddr;
+  if(!saving)$("kycBtn").textContent=d.kycBtn;$("kycHint").textContent=d.kycHint;
+  setSpkUI(Boolean("speechSynthesis"in window&&speechSynthesis.speaking));
 }
+$("langBtn").onclick=()=>afterAnim($("langBtn"),()=>{stopSpeak();curLang=curLang==="hi"?"en":"hi";lS("bhm_login_lang",curLang);applyLang()});
+$("spkBtn").onclick=()=>afterAnim($("spkBtn"),()=>{
+  if(window.BHM_SND&&typeof BHM_SND.stopAll==="function")try{BHM_SND.stopAll()}catch{}
+  if(window.BGSound&&typeof BGSound.stopAll==="function")try{BGSound.stopAll()}catch{}
+  if(!("speechSynthesis"in window))return toast("Speech supported nahi hai");
+  if(speechSynthesis.speaking)return stopSpeak();
+  const u=new SpeechSynthesisUtterance(T[curLang].tts);u.lang=curLang==="hi"?"hi-IN":"en-IN";u.rate=.94;
+  const vs=speechSynthesis.getVoices()||[],v=vs.find(x=>new RegExp("^"+curLang,"i").test(x.lang));if(v)u.voice=v;
+  u.onstart=()=>setSpkUI(true);u.onend=u.onerror=stopSpeak;
+  try{speechSynthesis.speak(u)}catch{stopSpeak()}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopSpeak()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("iosModal").classList.remove("open")});
+addEventListener("pagehide",stopSpeak);
+applyLang();
+
+const gBtn=$("gBtn"),ld=$("loginLoader"),ls=$("loginStatus");
+gBtn.onclick=()=>afterAnim(gBtn,async()=>{
+  stopSpeak();ls.textContent="";
+  if(typeof firebase==="undefined"||typeof auth==="undefined")return ls.textContent=curLang==="hi"?"इंटरनेट कनेक्शन जांचें और रिफ्रेश करें।":"Check internet connection and refresh.";
+  gBtn.disabled=true;ld.classList.add("v");
+  try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
+  catch(err){
+    ld.classList.remove("v");gBtn.disabled=false;
+    const c=(err&&err.code)||"";
+    ls.textContent=c==="auth/popup-closed-by-user"?(curLang==="hi"?"लॉगिन रद्द हो गया। दोबारा कोशिश करें।":"Login cancelled. Please try again."):(c==="auth/popup-blocked"?(curLang==="hi"?"पॉप-अप ब्लॉक है। ब्राउज़र में allow करें।":"Popup blocked. Please allow popups in browser."):(err.message||"Login failed"));
+  }
+});
+
+window.onAuthReady=u=>{
+  if(!u){ld.classList.remove("v");gBtn.disabled=false;return}
+  ld.classList.remove("v");
+  if(u.kycDone)return location.replace(nextUrl);
+  $("stepGoogle").style.display="none";$("stepKyc").style.display="block";
+  if(!kycFilled){kycFilled=true;$("kName").value=u.name||"";$("kPhone").value=String(u.phone||"").replace(/\D/g,"").slice(0,10);$("kAddr").value=u.address||""}
+};
+
+$("kycForm").addEventListener("submit",e=>{
+  e.preventDefault();if(saving)return;
+  if(typeof auth==="undefined"||typeof db==="undefined"||!auth.currentUser)return toast("Please login again");
+  const fb=auth.currentUser,nm=$("kName").value.trim(),ph=$("kPhone").value.replace(/\D/g,"").slice(0,10),ad=$("kAddr").value.trim();
+  if(!nm||!ad)return toast(curLang==="hi"?"नाम और पता भरें":"Enter name and address");
+  if(!/^[0-9]{10}$/.test(ph))return toast(curLang==="hi"?"10 अंकों का सही मोबाइल नंबर भरें":"Enter valid 10-digit mobile number");
+  const kb=$("kycBtn");
+  afterAnim(kb,async()=>{
+    saving=true;kb.disabled=true;kb.textContent=curLang==="hi"?"सेव हो रहा है...":"Saving...";
+    try{
+      await db.collection("users").doc(fb.uid).set({uid:fb.uid,name:nm,email:fb.email||"",photo:fb.photoURL||"",phone:ph,address:ad,kycDone:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+      const prev=(window.BHM&&BHM.user)||{},nextUser={...prev,uid:fb.uid,name:nm,email:fb.email||"",photo:fb.photoURL||"",phone:ph,phoneVerified:Boolean(prev.phoneVerified===true&&prev.phone===ph),address:ad,kycDone:true};
+      if(window.BHM)BHM.user=nextUser;
+      lS("bhm_user",JSON.stringify(nextUser));lS("bhm_user_ts",String(Date.now()));lS("bhm_kyc_"+fb.uid,"1");
+      try{sessionStorage.removeItem("bhm_kyc_bounce_"+fb.uid)}catch{}
+      location.replace(nextUrl);
+    }catch(err){saving=false;kb.disabled=false;kb.textContent=T[curLang].kycBtn;toast((err&&err.message)||"Could not save details")}
+  });
+});
+})();
 </script>
 </body>
 </html>
