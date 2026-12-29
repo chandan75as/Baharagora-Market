@@ -2,15 +2,16 @@
 const SND_VER="1",SND_DIR="",DB_NAME="bhm_audio_db",STORE="clips";
 const isVendor=Boolean(window.BG_SOUND_LIST&&!window.BHM_SOUND_LIST);
 const MUTE_KEY=isVendor?"bg_sound_off":"bhm_sound_off";
-const PEND_KEY="bhm_pending_snd";
-const DEFAULT_LIST=window.BHM_SOUND_LIST||window.BG_SOUND_LIST||["button.mp3","home.mp3","stores.mp3","store.mp3","orders.mp3","cart.mp3","profile.mp3","login.mp3","logout.mp3","add.mp3","plus.mp3","minus.mp3","delete.mp3","close.mp3","save.mp3"];
+const PEND_KEY="bhm_pending_snd",ENJOY_KEY="bhm_enjoy_ts",ENJOY_CD=10*60*1000;
+const BASE_LIST=window.BHM_SOUND_LIST||window.BG_SOUND_LIST||["button.mp3","home.mp3","stores.mp3","store.mp3","orders.mp3","cart.mp3","profile.mp3","login.mp3","logout.mp3","close.mp3","save.mp3"];
+const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3"]));
 
 const lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}};
 const lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const sG=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
 const sR=k=>{try{sessionStorage.removeItem(k)}catch{}};
 
-let dbP=null,activeAudio=null,activeSrc=null,actx=null;
+let dbP=null,activeAudio=null,activeSrc=null,actx=null,tapTimes=[];
 const mem=new Map();
 
 const openDB=()=>{
@@ -20,8 +21,7 @@ const openDB=()=>{
     try{
       const r=indexedDB.open(DB_NAME,1);
       r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE)};
-      r.onsuccess=()=>res(r.result);
-      r.onerror=()=>res(null);
+      r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);
     }catch{res(null)}
   });
   return dbP;
@@ -50,15 +50,11 @@ const cacheKey=f=>`${SND_VER}:${f}`;
 const fileUrl=f=>/^https?:\/\//i.test(f)?f:`${SND_DIR}${f}?v=${SND_VER}`;
 
 const fetchBlob=async f=>{
-  const k=cacheKey(f);
-  if(mem.has(k))return mem.get(k);
-  const cached=await idbGet(k);
-  if(cached){mem.set(k,cached);return cached}
+  const k=cacheKey(f);if(mem.has(k))return mem.get(k);
+  const cached=await idbGet(k);if(cached){mem.set(k,cached);return cached}
   try{
-    const r=await fetch(fileUrl(f),{cache:"force-cache"});
-    if(!r.ok)return null;
-    const b=await r.blob();
-    if(!b||!b.size)return null;
+    const r=await fetch(fileUrl(f),{cache:"force-cache"});if(!r.ok)return null;
+    const b=await r.blob();if(!b||!b.size)return null;
     mem.set(k,b);idbPut(k,b);return b;
   }catch{return null}
 };
@@ -68,13 +64,15 @@ const stopAll=()=>{
   if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0}catch{}activeAudio=null}
 };
 
-const isMuted=()=>lG(MUTE_KEY)==="1"||lG("bhm_sound_off")==="1"&&!isVendor;
+const isMuted=()=>lG(MUTE_KEY)==="1"||(!isVendor&&lG("bhm_sound_off")==="1");
+const toggleMute=()=>{const next=!isMuted();lS(MUTE_KEY,next?"1":"0");if(next)stopAll();return next};
 
-const toggleMute=()=>{
-  const next=!isMuted();
-  lS(MUTE_KEY,next?"1":"0");
-  if(next)stopAll();
-  return next;
+const getCartQty=()=>{
+  let c=(window.BHM&&BHM.cart&&typeof BHM.cart==="object")?BHM.cart:null;
+  if(!c){try{c=JSON.parse(lG("bhm_cart","{}")||"{}")}catch{c={}}}
+  let t=0;
+  for(const v of Object.values(c||{})){const n=Math.floor(Number(v)||0);if(n>0)t+=n}
+  return t;
 };
 
 const play=async(file,onEnd)=>{
@@ -82,45 +80,54 @@ const play=async(file,onEnd)=>{
   if(!file||isMuted())return done();
   stopAll();
   try{
-    const blob=await fetchBlob(file);
-    if(!blob)return done();
+    const blob=await fetchBlob(file);if(!blob)return done();
     const ctx=getCtx();
     if(ctx&&blob.arrayBuffer){
       try{
-        const ab=await blob.arrayBuffer();
-        const buf=await ctx.decodeAudioData(ab.slice(0));
-        const src=ctx.createBufferSource();
-        src.buffer=buf;src.connect(ctx.destination);
-        activeSrc=src;
-        src.onended=()=>{if(activeSrc===src)activeSrc=null;done()};
-        src.start(0);
-        return;
+        const ab=await blob.arrayBuffer(),buf=await ctx.decodeAudioData(ab.slice(0));
+        const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);
+        activeSrc=src;src.onended=()=>{if(activeSrc===src)activeSrc=null;done()};src.start(0);return;
       }catch{}
     }
-    const url=URL.createObjectURL(blob);
-    const a=new Audio(url);
+    const url=URL.createObjectURL(blob),a=new Audio(url);
     a.preload="auto";activeAudio=a;
     const clean=()=>{URL.revokeObjectURL(url);if(activeAudio===a)activeAudio=null;done()};
     a.onended=clean;a.onerror=clean;
-    const p=a.play();
-    if(p&&p.catch)p.catch(clean);
+    const p=a.play();if(p&&p.catch)p.catch(clean);
   }catch{done()}
 };
 
-const preload=list=>{
-  const arr=Array.isArray(list)?list:DEFAULT_LIST;
-  arr.forEach(f=>{if(f)fetchBlob(f).catch(()=>{})});
-};
+const preload=list=>{(Array.isArray(list)?list:DEFAULT_LIST).forEach(f=>{if(f)fetchBlob(f).catch(()=>{})})};
 
-// Auto-play for any element with data-sound="..."
+const page=document.body&&document.body.dataset.page;
+
+// Auto click sound with cart-empty check & store.html spam/enjoy rule
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-sound]");
   if(!el||el.hasAttribute("data-no-sound")||el.disabled)return;
-  const f=el.getAttribute("data-sound");
-  if(!f)return;
+  let f=el.getAttribute("data-sound");if(!f)return;
   getCtx();
-  // Links with href are handled via pending sound on navigation pages
+
+  // store.html product add / - / delete -> button.mp3 (fast spam -> enjoy.mp3 every 10 min)
+  const act=el.getAttribute("data-act");
+  if(page==="store"&&(act==="add"||act==="qty"||act==="del")){
+    const now=Date.now();
+    tapTimes=tapTimes.filter(t=>now-t<2500);
+    tapTimes.push(now);
+    const lastEnjoy=Number(lG(ENJOY_KEY,"0")||0);
+    if(tapTimes.length>=5&&now-lastEnjoy>=ENJOY_CD){
+      lS(ENJOY_KEY,String(now));tapTimes=[];f="enjoy.mp3";
+    }else{
+      f="button.mp3";
+    }
+  }
+
+  // Cart button check (cart.mp3 if items exist, cart-empty.mp3 if empty)
   const a=el.closest("a[href]");
+  if(f==="cart.mp3"||(a&&/cart\.html/i.test(a.getAttribute("href")||""))){
+    f=getCartQty()>0?"cart.mp3":"cart-empty.mp3";
+  }
+
   if(a){
     const h=a.getAttribute("href")||"";
     if(h&&h!=="#"&&a.target!=="_blank"){
@@ -130,19 +137,27 @@ document.addEventListener("click",e=>{
   play(f);
 },true);
 
-// Play pending navigation sound after page loader clears
+// Play pending navigation sound after loader clears
 const runPending=()=>{
-  const p=sG(PEND_KEY);
-  if(!p)return;
-  sR(PEND_KEY);
-  if(isMuted())return;
-  const fire=()=>play(p);
-  const ldr=document.getElementById("bgLoader");
-  if(ldr&&!ldr.classList.contains("hide"))setTimeout(fire,900);
-  else setTimeout(fire,120);
+  const p=sG(PEND_KEY);if(!p)return;
+  sR(PEND_KEY);if(isMuted())return;
+  const fire=()=>play(p),ldr=document.getElementById("bgLoader");
+  if(ldr&&!ldr.classList.contains("hide"))setTimeout(fire,900);else setTimeout(fire,120);
 };
 
-// Preload silently after first interaction or short idle delay
+// Auto welcome.mp3 after redirect from login.html
+if(page==="login"){
+  addEventListener("pagehide",()=>{try{sessionStorage.setItem("bhm_from_login","1")}catch{}});
+}else if(page==="home"){
+  if(/login\.html/i.test(document.referrer||"")||sG("bhm_from_login")==="1"){
+    sR("bhm_from_login");
+    if(!isMuted()){
+      const playWelcome=()=>play("welcome.mp3"),ldr=document.getElementById("bgLoader");
+      if(ldr&&!ldr.classList.contains("hide"))setTimeout(playWelcome,950);else setTimeout(playWelcome,150);
+    }
+  }
+}
+
 let preloaded=false;
 const bootPreload=()=>{if(preloaded)return;preloaded=true;preload(DEFAULT_LIST)};
 ["touchstart","pointerdown","click"].forEach(ev=>document.addEventListener(ev,()=>{getCtx();bootPreload()},{once:true,passive:true}));
@@ -155,7 +170,5 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAll()})
 addEventListener("pagehide",stopAll);
 
 const api={play,stopAll,isMuted,toggleMute,preload,version:SND_VER};
-window.BHMSound=api;
-window.BHM_SND=api;
-window.BGSound=api;
+window.BHMSound=api;window.BHM_SND=api;window.BGSound=api;
 })();
