@@ -1,322 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="Baharagora Market"/>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="theme-color" content="#5B0720"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="Baharagora Market"/>
+<link rel="icon" type="image/png" href="https://iili.io/oIW0Ilj.png"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/><link rel="manifest" href="manifest.json"/>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin/><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin/><link rel="preconnect" href="https://iili.io" crossorigin/>
-<link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
 <title>Baharagora Market - Online Grocery, Food &amp; Local Store Delivery</title>
-<meta name="description" content="Baharagora Market par Baharagora, East Singhbhum (Jharkhand 832101) ki local dukaanon se grocery, khana, bakery, medicine aur daily needs seedhe online order karein." />
-<meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://baharagora-market.onrender.com/" />
-<meta name="google-site-verification" content="uPH_pWgTnYdaZMq67vu4a7yi0ZCO8Bqe5OGCi9yK1gE" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Baharagora Market" />
-<meta property="og:title" content="Baharagora Market - Baharagora Local Online Delivery" />
-<meta property="og:description" content="Baharagora (832101) ki apni local dukaanon se grocery, hotel food, aur daily needs ghar baithe mangwayein." />
-<meta property="og:url" content="https://baharagora-market.onrender.com/" />
-<meta property="og:image" content="https://iili.io/oIW0Ilj.png" />
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Baharagora Market",
-  "alternateName": ["BG Market", "Baharagora Online Market", "Baharagora Online Stores"],
-  "url": "https://baharagora-market.onrender.com/"
-}
-</script>
+<meta name="description" content="Baharagora Market par Baharagora, East Singhbhum (Jharkhand 832101) ki local dukaanon se grocery, khana, bakery, medicine aur daily needs seedhe online order karein."/><meta name="robots" content="index, follow"/><link rel="canonical" href="https://baharagora-market.onrender.com/"/><meta name="google-site-verification" content="uPH_pWgTnYdaZMq67vu4a7yi0ZCO8Bqe5OGCi9yK1gE"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Baharagora Market"/><meta property="og:title" content="Baharagora Market - Baharagora Local Online Delivery"/><meta property="og:description" content="Baharagora (832101) ki apni local dukaanon se grocery, hotel food, aur daily needs ghar baithe mangwayein."/><meta property="og:url" content="https://baharagora-market.onrender.com/"/><meta property="og:image" content="https://iili.io/oIW0Ilj.png"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Baharagora Market","alternateName":["BG Market","Baharagora Online Market","Baharagora Online Stores"],"url":"https://baharagora-market.onrender.com/"}</script>
 <style>
-:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07);--sh2:0 8px 24px rgba(30,124,224,.12)}
+:root{--pr:#6B0926;--prd:#430417;--prl:#9E2236;--bg-p:#FBF4F6;--bg:#F7F3EE;--w:#FFFFFF;--txt:#2B141A;--mut:#6E5A60;--bd:#E6DBD0;--bj:#EDE8D0;--bjh:#FAF7EA;--bjd:#DFD7B6;--bjl:#B5AA82;--ease:cubic-bezier(.34,1.56,.64,1);--sh:0 6px 16px rgba(67,4,23,.09)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-.hd{position:sticky;top:0;z-index:120;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 15px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 8px 24px rgba(30,124,224,.22)}
+html,body{touch-action:pan-x pan-y;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+a{text-decoration:none;color:inherit}button,.abtn,.vall-link,.ff-cta,.nbtn{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#bhmFullLoader{display:none!important}#bhmPopups .bhm-lbox{background:radial-gradient(circle at 18% 0%,#A32638 0%,#6B0926 44%,#430417 100%)!important;border-color:var(--bj)!important}
+#bgLoader{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 18% 0%,#A8293C 0%,#6B0926 44%,#430417 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;transition:opacity .35s ease,visibility .35s ease,transform .35s ease}
+#bgLoader.hide{opacity:0;visibility:hidden;transform:scale(1.03);pointer-events:none}
+.ld-ring{position:relative;width:92px;height:92px;display:flex;align-items:center;justify-content:center}
+.ld-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(237,232,208,.2);border-top-color:var(--bj);border-right-color:rgba(237,232,208,.78);animation:ldSpin 1.1s linear infinite}
+.ld-logo{width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid var(--bj);box-shadow:0 12px 26px rgba(0,0,0,.38);background:var(--bj);animation:ldPulse 1.8s ease-in-out infinite}.ld-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-title{font-size:19px;font-weight:800;color:var(--w)}.ld-bar{width:146px;height:5px;border-radius:999px;background:rgba(237,232,208,.2);overflow:hidden}.ld-bar i{display:block;width:45%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--bjd),#FFFDF3,var(--bj));animation:ldSlide 1.2s ease-in-out infinite}
+@keyframes ldSpin{to{transform:rotate(360deg)}}@keyframes ldPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}@keyframes ldSlide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+.hd{position:sticky;top:0;z-index:120;background:radial-gradient(circle at 16% 0%,#A8293C 0%,#6E0A27 42%,#440417 100%);color:var(--w);padding:13px 15px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 10px 26px rgba(67,4,23,.32),inset 0 -1px 0 rgba(255,255,255,.18)}
 .hdi{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:11px}@media(min-width:860px){.hdi{flex-direction:row;align-items:center;justify-content:space-between;padding:2px 10px;gap:20px}}
-.br{display:flex;align-items:center;justify-content:space-between;gap:10px}.bl{display:flex;align-items:center;gap:11px}
-.logo{height:48px;width:48px;border-radius:50%;background:var(--w);border:2px solid rgba(255,255,255,.85);overflow:hidden;flex-shrink:0;cursor:pointer}.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.bt{font-size:19.5px;font-weight:800;line-height:1.15}.bsub{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.9)}
-.abtn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.45);color:var(--w);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap;max-width:185px}
-.abtn.in{background:var(--w);border-color:var(--w);color:var(--sky1);padding:4px 11px 4px 5px}.uavt{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--sky1);flex-shrink:0}.utxt{overflow:hidden;text-overflow:ellipsis}
-@media(min-width:860px){.mo{display:none}}.do{display:none}@media(min-width:860px){.do{display:flex}}
-.sb{display:flex;align-items:center;background:var(--w);border-radius:14px;padding:0 13px;height:44px;width:100%;box-shadow:0 6px 18px rgba(15,23,42,.1)}@media(min-width:860px){.sb{max-width:500px;height:46px}}
-.sinp{width:100%;border:none;outline:none;font-size:13.5px;color:var(--txt);margin-left:9px;background:transparent}.clr{background:#E2E8F0;border:none;color:#475569;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;font-size:11px;font-weight:800}.clr.v{display:flex}
+.br{display:flex;align-items:center;justify-content:space-between;gap:10px}.bl{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{height:48px;width:48px;border-radius:50%;background:var(--bj);border:2px solid var(--bj);overflow:hidden;flex-shrink:0;cursor:pointer;box-shadow:inset 0 2px 3px #FFF,0 4px 0 #2E020F,0 8px 16px rgba(0,0,0,.28);transition:transform .15s var(--ease)}.logo:active{transform:translateY(3px);box-shadow:0 1px 0 #2E020F}.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.bt{font-size:19.5px;font-weight:800;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.25)}.bsub{font-size:11.5px;font-weight:600;color:rgba(237,232,208,.92)}
+.b3d{background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 56%,var(--bjd) 100%);color:var(--prd);border:1.5px solid #C9BE96;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.92),0 4px 0 var(--bjl),0 7px 14px rgba(45,4,16,.22);transition:transform .14s var(--ease),box-shadow .14s ease,filter .14s ease;cursor:pointer;will-change:transform}
+.b3d:active{transform:translateY(3px) scale(.97);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 1px 0 var(--bjl),0 2px 5px rgba(45,4,16,.18)}
+@keyframes b3dPress{0%{transform:translateY(0) scale(1)}40%{transform:translateY(4px) scale(.96);filter:brightness(.97);box-shadow:inset 0 2px 4px rgba(67,4,23,.18),0 0 0 var(--bjl)}76%{transform:translateY(-1.5px) scale(1.02);filter:brightness(1.03)}100%{transform:translateY(0) scale(1)}}
+.btn-press{animation:b3dPress .27s var(--ease) both!important}
+.abtn{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;max-width:190px;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #8F835D,0 8px 16px rgba(0,0,0,.28)}.abtn.in{padding:5px 12px 5px 6px}
+.uavt{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--pr);flex-shrink:0}.utxt{overflow:hidden;text-overflow:ellipsis}@media(min-width:860px){.mo{display:none}}.do{display:none}@media(min-width:860px){.do{display:flex}}
+.sb{display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#FFF 0%,#FAF7F2 100%);border:1.5px solid var(--bj);border-radius:14px;padding:0 8px 0 12px;height:46px;width:100%;box-shadow:inset 0 2px 5px rgba(67,4,23,.08),0 4px 0 #2E020F,0 8px 18px rgba(0,0,0,.2)}@media(min-width:860px){.sb{max-width:500px}}
+.sinp{flex:1;min-width:0;border:none;outline:none;font-size:16px;color:var(--txt);background:transparent}
+.micb,.clr{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:800}.clr{display:none;width:27px;height:27px;border-radius:50%}.clr.v{display:flex}
+.micb.rec{border-color:var(--pr);color:var(--pr);animation:mpul 1s infinite}
+@keyframes mpul{0%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 0 rgba(158,34,54,.55)}70%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 9px rgba(158,34,54,0)}100%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 0 rgba(158,34,54,0)}}
 .ct{max-width:1200px;margin:0 auto;padding:14px 12px 24px}
-.inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--w);border:1.5px solid #BFDBFE;border-radius:18px;padding:10px 12px;margin-bottom:14px;box-shadow:var(--sh)}.inst-card.v{display:flex}
-.inst-l{display:flex;align-items:center;gap:10px;min-width:0}.inst-ico{width:44px;height:44px;border-radius:12px;overflow:hidden;border:1px solid var(--skyl);flex-shrink:0}.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
-.inst-btn{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.inst-x{width:27px;height:27px;border-radius:50%;border:none;background:#F1F5F9;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer}
-.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);margin-bottom:15px;background:var(--sky1);aspect-ratio:16/9;max-height:380px;width:100%;display:none}.bw.v{display:block}
-.btr{display:flex;height:100%;transition:transform .5s cubic-bezier(.22,1,.36,1)}.bsl{min-width:100%;height:100%;position:relative;color:var(--w);display:block}.bsl img.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.bsl-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.04) 40%,rgba(15,23,42,.8) 100%);padding:15px 18px;display:flex;flex-direction:column;justify-content:flex-end}
-.btag{display:inline-block;width:fit-content;font-size:10px;font-weight:800;padding:3px 9px;border-radius:6px;background:rgba(30,124,224,.85);margin-bottom:4px}.btt{font-size:17px;font-weight:800}.bdsc{font-size:12px;color:rgba(255,255,255,.9)}
-.ban-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:rgba(15,23,42,.52);backdrop-filter:blur(4px);color:#FFF;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:12;transition:background .15s,transform .15s}.ban-arrow.v{display:flex}.ban-arrow:active{transform:translateY(-50%) scale(.92);background:rgba(15,23,42,.8)}.ban-arrow.prev{left:10px}.ban-arrow.next{right:10px}@media(min-width:640px){.ban-arrow{width:38px;height:38px}.ban-arrow.prev{left:14px}.ban-arrow.next{right:14px}}
-.dots{position:absolute;bottom:10px;right:14px;display:flex;gap:5px;z-index:10}.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.5);border:none;cursor:pointer}.dot.a{width:18px;background:var(--w)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:15px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
-.pill{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--w);border:1px solid var(--bd);color:var(--txt);font-size:12.5px;font-weight:700;cursor:pointer}.pill.a{background:var(--sky1);color:var(--w);border-color:var(--sky1)}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:7px 11px;background:var(--w);border:1px solid var(--bd);border-left:4px solid var(--sky1);border-radius:12px}.stt{font-size:15.5px;font-weight:800}.scnt,.vall-link{font-size:11.5px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:3px 10px;border-radius:999px}
-.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}@media(min-width:640px){.sg4{gap:14px}}
-.stile{background:var(--w);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--w);border:1.5px solid var(--bd);border-radius:18px;padding:10px 12px 13px;margin-bottom:15px;box-shadow:0 4px 0 #E0D5C8,var(--sh)}.inst-card.v{display:flex}
+.inst-l{display:flex;align-items:center;gap:10px;min-width:0}.inst-ico{width:44px;height:44px;border-radius:12px;overflow:hidden;border:1px solid var(--bd);flex-shrink:0}.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-btn{padding:9px 14px;border-radius:11px;font-size:12px;font-weight:800;white-space:nowrap}.inst-x{width:30px;height:30px;border-radius:50%;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bw{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 5px 0 rgba(67,4,23,.24),0 10px 24px rgba(67,4,23,.14);margin-bottom:17px;background:linear-gradient(135deg,var(--prl),var(--prd));aspect-ratio:16/9;max-height:380px;width:100%;display:none;touch-action:pan-y}.bw.v{display:block}
+.btr{display:flex;height:100%;transition:transform .48s cubic-bezier(.22,1,.36,1)}.bsl{min-width:100%;height:100%;position:relative;color:var(--w);display:block}.bsl img.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bsl-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,4,16,.04) 38%,rgba(45,4,16,.84) 100%);padding:15px 18px 20px;display:flex;flex-direction:column;justify-content:flex-end}
+.btag{display:inline-block;width:fit-content;font-size:10px;font-weight:800;padding:3px 9px;border-radius:6px;background:var(--bj);color:var(--prd);margin-bottom:5px}.btt{font-size:17px;font-weight:800}.bdsc{font-size:12px;color:rgba(255,255,255,.92)}
+.ban-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:none;align-items:center;justify-content:center;z-index:12;color:var(--prd)}.ban-arrow.v{display:flex}.ban-arrow:active{transform:translateY(calc(-50% + 3px))}.ban-arrow.prev{left:10px}.ban-arrow.next{right:10px}@media(min-width:640px){.ban-arrow{width:40px;height:40px}.ban-arrow.prev{left:14px}.ban-arrow.next{right:14px}}
+.dots{position:absolute;bottom:10px;right:14px;display:flex;align-items:center;gap:6px;z-index:10}.dot{position:relative;width:9px;height:9px;border-radius:999px;background:rgba(237,232,208,.58);border:none;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.4);transition:width .2s}.dot::before{content:"";position:absolute;inset:-8px -4px}.dot.a{width:22px;background:var(--bj)}
+.cats{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;margin-bottom:10px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:800}.pill.a{background:linear-gradient(180deg,#FFFDF2 0%,var(--bj) 65%,#E4DDBF 100%);border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 var(--pr),0 8px 16px rgba(107,9,38,.25);color:var(--prd)}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;padding:8px 12px;background:var(--w);border:1px solid var(--bd);border-left:4px solid var(--pr);border-radius:14px;box-shadow:0 3px 0 #E4D9CC,var(--sh)}.stt{font-size:15.5px;font-weight:800}
+.scnt,.vall-link{display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}.scnt{color:var(--pr);background:var(--bg-p);border:1px solid #EBCFD6}
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}@media(min-width:640px){.sg4{gap:14px}}
+.stile{background:var(--w);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 0 #E4D9CC,var(--sh);transition:transform .14s var(--ease)}.stile:active{transform:translateY(3px);box-shadow:0 1px 0 #E4D9CC}
 .spic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}@media(min-width:768px){.spic{aspect-ratio:16/10}}.spic svg{width:54%;height:54%}.spic img{width:100%;height:100%;object-fit:cover;display:block}
-.sbod{padding:7px 6px 9px;text-align:center}.snm{font-size:11px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.stm{font-size:9.5px;font-weight:700;color:var(--sky1);margin-top:2px;display:block}
-.psec{margin-bottom:20px;display:none}.psec.v{display:block}.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr)}}@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr)}}
-.pcard{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh)}
-.pstag{font-size:10.5px;font-weight:800;color:var(--sky1);margin-bottom:3px}.pnm{font-size:13.5px;font-weight:700}.pun{font-size:11.5px;color:var(--mut);margin-bottom:8px}.pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}.ppr{font-size:14px;font-weight:800}.bbdg{font-size:9.5px;font-weight:700;color:#B45309;background:var(--goldl);padding:1px 5px;border-radius:4px;display:inline-block}
-.addb{background:var(--grn);color:var(--w);border:none;font-size:12px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer}.qtyc{display:inline-flex;align-items:center;background:var(--grnd);color:var(--w);border-radius:9px;overflow:hidden}.qtyb{background:transparent;border:none;color:var(--w);font-size:15px;font-weight:800;width:26px;height:28px;cursor:pointer}.qtyv{font-size:12.5px;font-weight:700;padding:0 5px}
-.emp{text-align:center;padding:36px 18px;background:var(--w);border-radius:16px;border:1px dashed #CBD5E1;color:var(--mut);display:none}.emp.v{display:block}
-.seo-box{margin-top:22px;background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;color:#475569;font-size:12.5px;line-height:1.6;box-shadow:var(--sh)}.seo-box h1{font-size:16px;font-weight:800;color:var(--txt);margin-bottom:5px}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(30,124,224,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}
-.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
-.ff-ov{position:fixed;inset:0;background:rgba(15,23,42,.82);backdrop-filter:blur(4px);z-index:10000;display:none;align-items:center;justify-content:center;padding:18px}.ff-ov.open{display:flex}
-.ff-box{position:relative;width:100%;max-width:400px;background:var(--w);border-radius:20px;overflow:visible;border:2px solid var(--sky2)}
-.ff-close{position:absolute;top:-14px;right:-10px;width:38px;height:38px;border-radius:50%;background:#0F172A;color:var(--w);border:2.5px solid var(--w);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:20px;font-weight:800}
-.ff-inner{border-radius:18px;overflow:hidden;background:var(--w)}.ff-banner{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--sky1),var(--sky2));display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--w);text-align:center;padding:14px}.ff-banner img{width:100%;height:100%;object-fit:cover;display:block}.ff-body{padding:14px 18px}.ff-top-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.ff-tag{font-size:10px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:3px 9px;border-radius:6px}.ff-tool-btn{border:1.5px solid #BFDBFE;background:var(--skyl);color:var(--sky1);font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;cursor:pointer}.ff-tool-btn.speaking{background:var(--grn);border-color:var(--grn);color:var(--w)}.ff-title{font-size:17px;font-weight:800;margin-bottom:6px}.ff-desc{font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:12px;word-break:break-word}.ff-desc a{color:var(--sky1);font-weight:700;text-decoration:underline}.ff-btns{display:flex;flex-direction:column;gap:8px}.ff-cta{display:block;width:100%;padding:11px;border-radius:11px;font-size:13px;font-weight:800;text-align:center;background:var(--grn);color:var(--w)}.ff-cta.sec{background:var(--sky1)}.ff-foot{padding:10px 18px;background:var(--bg);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut)}
+.sbod{padding:7px 6px 9px;text-align:center}.snm{font-size:11px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.stm{font-size:9.5px;font-weight:700;color:var(--pr);margin-top:2px;display:block}
+.psec{margin-bottom:22px;display:none}.psec.v{display:block}.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr);gap:14px}}@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr)}}
+.pcard{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:10px 10px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 0 #E4D9CC,var(--sh)}.pstag{font-size:10.5px;font-weight:800;color:var(--pr);margin-bottom:3px}.pnm{font-size:13.5px;font-weight:700}.pun{font-size:11.5px;color:var(--mut);margin-bottom:9px}.pbot{display:flex;align-items:center;justify-content:space-between;gap:6px}.ppr{font-size:14px;font-weight:800}.bbdg{font-size:9.5px;font-weight:700;color:var(--pr);background:var(--bg-p);padding:2px 6px;border-radius:5px;display:inline-block;margin-top:2px}
+.addb,.qtyc{background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 56%,var(--bjd) 100%);color:var(--prd);border:1.5px solid #C9BE96;border-radius:11px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 4px 0 var(--bjl),0 6px 12px rgba(67,4,23,.14)}.addb{font-size:12px;font-weight:800;padding:7px 13px;cursor:pointer;white-space:nowrap}.addb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bjl)}
+.qtyc{display:inline-flex;align-items:center;overflow:hidden}.qtyb{background:transparent;border:none;color:var(--prd);font-size:16px;font-weight:800;width:28px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center}.qtyv{font-size:12.5px;font-weight:800;padding:0 5px;min-width:18px;text-align:center}
+.emp{text-align:center;padding:36px 18px;background:var(--w);border-radius:16px;border:1px dashed var(--bjl);color:var(--mut);display:none}.emp.v{display:block}.seo-box{margin-top:22px;background:var(--w);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;color:var(--mut);font-size:12.5px;line-height:1.6;box-shadow:0 3px 0 #E4D9CC,var(--sh)}.seo-box h1{font-size:16px;font-weight:800;color:var(--txt);margin-bottom:5px}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:radial-gradient(circle at 50% 0%,#8E1D33 0%,#5C0720 65%,#430417 100%);border-top:1px solid rgba(237,232,208,.28);box-shadow:0 -6px 22px rgba(67,4,23,.26);padding:7px 8px calc(8px + env(safe-area-inset-bottom))}.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nbtn{position:relative;border-radius:13px;padding:6px 3px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:var(--prd);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 3px 0 #8F835D,0 5px 10px rgba(0,0,0,.22)}
+.nbtn.a{background:linear-gradient(180deg,#FFFDF3 0%,var(--bj) 70%,#E0D8B6 100%);border:2px solid #FFF;box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 #A8293C,0 0 12px rgba(237,232,208,.45)}.nbtn svg{stroke:var(--prd)}.nhi{width:23px;height:23px;border-radius:50%;overflow:hidden;border:1px solid rgba(107,9,38,.3)}
+.nbdg{position:absolute;top:-4px;right:4px;background:var(--pr);color:var(--bj);font-size:9.5px;font-weight:800;min-width:18px;height:18px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--bj)}.nbdg.h{display:none}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--prd);color:var(--bj);border:1px solid var(--bj);padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;box-shadow:0 8px 20px rgba(0,0,0,.3)}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+.ff-ov{position:fixed;inset:0;background:rgba(36,3,13,.84);backdrop-filter:blur(5px);z-index:9500;display:none;align-items:center;justify-content:center;padding:24px 16px;overflow-y:auto}.ff-ov.open{display:flex}
+.ff-box{position:relative;width:100%;max-width:400px;max-height:calc(100dvh - 48px);background:var(--w);border-radius:22px;overflow:visible;border:2px solid var(--bj);box-shadow:0 10px 0 rgba(67,4,23,.4),0 24px 50px rgba(0,0,0,.5);margin:auto}
+.ff-close,#bhmPopups .bhm-x{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:21px;font-weight:800;line-height:1;background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 60%,var(--bjd) 100%)!important;color:var(--prd)!important;border:2px solid var(--pr)!important;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #2E020F,0 8px 16px rgba(0,0,0,.4)!important}
+.ff-inner{border-radius:20px;overflow-y:auto;max-height:calc(100dvh - 52px);background:var(--w);display:flex;flex-direction:column}
+.ff-banner{width:100%;aspect-ratio:16/9;flex-shrink:0;background:radial-gradient(circle at 18% 0%,#A32638 0%,#6B0926 48%,#430417 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--bj);text-align:center;padding:14px}.ff-banner.has-img{padding:0}.ff-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.ff-body{padding:14px 18px 16px}.ff-top-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}.ff-tag{font-size:10px;font-weight:800;color:var(--pr);background:var(--bg-p);padding:4px 9px;border-radius:7px;border:1px solid #EBCFD6}
+.ff-tool-btn{font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px}.ff-tool-btn.speaking{border-color:var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr)}
+.ff-title{font-size:17px;font-weight:800;margin-bottom:6px;line-height:1.3}.ff-desc{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:13px;word-break:break-word;white-space:pre-line}.ff-desc a{color:var(--pr);font-weight:700;text-decoration:underline}
+.ff-btns{display:flex;flex-direction:column;gap:10px}.ff-cta{display:block;width:100%;padding:12px 14px;border-radius:13px;font-size:13.5px;font-weight:800;text-align:center}.ff-foot{padding:11px 18px;background:var(--bg);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut)}
 </style>
 </head>
 <body data-page="home">
+<div id="bgLoader" aria-hidden="true">
+  <div class="ld-ring"><div class="ld-logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div></div>
+  <div class="ld-title">Baharagora Market</div><div class="ld-bar"><i></i></div>
+</div>
+
 <header class="hd"><div class="hdi">
-  <div class="br"><div class="bl"><div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo"/></div><a href="index.html"><div class="bt">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a></div><a class="abtn mo" id="mAuth" href="login.html"><span class="utxt" id="mAuthTxt">Login</span></a></div>
-  <div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/><button class="clr" id="clrBtn">X</button></div>
-  <div class="do"><a class="abtn" id="dAuth" href="login.html"><span class="utxt" id="dAuthTxt">Login to Purchase</span></a></div>
+  <div class="br"><div class="bl"><div class="logo" id="logoBtn" data-sound="logo.mp3" role="button" tabindex="0" aria-label="View Logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo"/></div><a href="index.html" data-sound="home.mp3"><div class="bt">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a></div><a class="abtn b3d mo" id="mAuth" href="login.html" data-sound="login.mp3"><span class="utxt" id="mAuthTxt">Login</span></a></div>
+  <div class="sb">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B0926" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="qInp" class="sinp" placeholder="Search stores or products in Baharagora..." autocomplete="off"/>
+    <button type="button" class="clr b3d" id="clrBtn" data-sound="clear.mp3" aria-label="Clear search">X</button>
+    <button type="button" class="micb b3d" id="micBtn" data-no-sound aria-label="Voice Search & Stop Sound"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+  </div>
+  <div class="do"><a class="abtn b3d" id="dAuth" href="login.html" data-sound="login.mp3"><span class="utxt" id="dAuthTxt">Login to Purchase</span></a></div>
 </div></header>
 
 <main class="ct">
-  <div class="inst-card" id="installBanner"><div class="inst-l"><div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div><div><div style="font-size:13px;font-weight:800">Baharagora Market App</div><div style="font-size:11px;color:var(--mut)">Install on Home Screen</div></div></div><div style="display:flex;gap:6px;align-items:center"><button type="button" class="inst-btn" onclick="triggerPwaInstall()">Install App</button><button type="button" class="inst-x" onclick="installBanner.classList.remove('v');sessionStorage.setItem('bhm_inst_dismissed','1')">×</button></div></div>
-  <div class="bw" id="bannerWrap">
-    <div class="btr" id="bTrk"></div>
-    <button type="button" class="ban-arrow prev" id="bPrev" onclick="event.preventDefault();event.stopPropagation();goSl(sl-1)" aria-label="Previous Banner">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <button type="button" class="ban-arrow next" id="bNext" onclick="event.preventDefault();event.stopPropagation();goSl(sl+1)" aria-label="Next Banner">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-    <div class="dots" id="bDots"></div>
-  </div>
+  <div class="inst-card" id="installBanner"><div class="inst-l"><div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div><div><div style="font-size:13px;font-weight:800">Baharagora Market App</div><div style="font-size:11px;color:var(--mut)">Install on Home Screen</div></div></div><div style="display:flex;gap:7px;align-items:center"><button type="button" class="inst-btn b3d" id="instActionBtn" data-sound="install.mp3">Install App</button><button type="button" class="inst-x b3d" id="instCloseBtn" data-sound="close.mp3" aria-label="Dismiss">×</button></div></div>
+  <div class="bw" id="bannerWrap"><div class="btr" id="bTrk"></div><button type="button" class="ban-arrow prev b3d" id="bPrev" data-sound="prev.mp3" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button type="button" class="ban-arrow next b3d" id="bNext" data-sound="next.mp3" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button><div class="dots" id="bDots"></div></div>
   <div class="cats" id="catBar">
-    <button class="pill a" data-c="All">All</button><button class="pill" data-c="Grocery">Grocery</button><button class="pill" data-c="Restaurant">Hotel &amp; Restaurant</button><button class="pill" data-c="Bakery">Bakery</button><button class="pill" data-c="Beverages">Water &amp; Drinks</button><button class="pill" data-c="Pharmacy">Medical</button><button class="pill" data-c="Fresh">Fresh</button><button class="pill" data-c="Electronics">Electronics</button>
+    <button type="button" class="pill b3d a" data-c="All" data-sound="button.mp3">All</button><button type="button" class="pill b3d" data-c="Grocery" data-sound="button.mp3">Grocery</button><button type="button" class="pill b3d" data-c="Restaurant" data-sound="button.mp3">Hotel &amp; Restaurant</button><button type="button" class="pill b3d" data-c="Bakery" data-sound="button.mp3">Bakery</button><button type="button" class="pill b3d" data-c="Beverages" data-sound="button.mp3">Water &amp; Drinks</button><button type="button" class="pill b3d" data-c="Pharmacy" data-sound="button.mp3">Medical</button><button type="button" class="pill b3d" data-c="Fresh" data-sound="button.mp3">Fresh</button><button type="button" class="pill b3d" data-c="Electronics" data-sound="button.mp3">Electronics</button>
   </div>
   <div class="psec" id="pSec"><div class="shd"><h2 class="stt">Matching Products</h2><span class="scnt" id="pCnt">0</span></div><div class="pgrid" id="pGrid"></div></div>
-  <div class="shd"><h2 class="stt" id="sSecTitle">Popular Stores in Baharagora</h2><a href="stores.html" class="vall-link">All Stores</a></div>
+  <div class="shd"><h2 class="stt" id="sSecTitle">Popular Stores in Baharagora</h2><a href="stores.html" class="vall-link b3d" data-sound="stores.mp3">All Stores</a></div>
   <div class="sg4" id="sGrid"></div>
   <div class="emp" id="empBox"><strong>No stores or products found</strong></div>
-
-  <section class="seo-box">
-    <h1>Baharagora Market — Online Local Shopping in Baharagora, Jharkhand</h1>
-    <p><strong>Baharagora Market (BG Market)</strong> Baharagora, East Singhbhum, Jharkhand (PIN 832101) ka apna hyperlocal online delivery platform hai. Yahan aap Main Market, Patpur Road, Station Road aur aas-paas ki local dukaanon se grocery, kirana, fresh fruits, vegetables, bakery, hotel food, beverages, medical aur daily needs online order kar sakte hain.</p>
-  </section>
+  <section class="seo-box"><h1>Baharagora Market — Online Local Shopping in Baharagora, Jharkhand</h1><p><strong>Baharagora Market (BG Market)</strong> Baharagora, East Singhbhum, Jharkhand (PIN 832101) ka apna hyperlocal online delivery platform hai. Yahan aap Main Market, Patpur Road, Station Road aur aas-paas ki local dukaanon se grocery, kirana, fresh fruits, vegetables, bakery, hotel food, beverages, medical aur daily needs online order kar sakte hain.</p></section>
 </main>
 
-<div class="ff-ov" id="iosInstallModal" onclick="this.classList.remove('open')"><div class="ff-box" onclick="event.stopPropagation()"><button type="button" class="ff-close" onclick="iosInstallModal.classList.remove('open')">×</button><div class="ff-inner"><div class="ff-body" style="text-align:center"><img src="https://iili.io/oIW0Ilj.png" style="width:62px;height:62px;border-radius:15px;margin-bottom:8px" alt="Logo"/><h3 class="ff-title">Install Baharagora Market</h3><p class="ff-desc" style="margin:0">Tap browser <strong>Menu (⋮)</strong> or <strong>Share</strong> and select <strong>"Add to Home screen"</strong>.</p></div></div></div></div>
-
-<div class="ff-ov" id="ytPopupModal"><div class="ff-box" id="ytPopupBox" style="max-width:420px;background:#0F172A;border-color:#38BDF8"><button type="button" class="ff-close" onclick="closeYtPopup()" aria-label="Close">×</button><div style="border-radius:18px;overflow:hidden;background:#000"><div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div><div style="padding:10px 14px;background:#1E293B;color:#FFF;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700"><input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#4AA6F8"/><label for="ytDontShowChk" style="cursor:pointer">Don't show for today</label></div></div></div></div>
-
-<div class="ff-ov" id="ffPopupModal" style="z-index:9998"><div class="ff-box"><button type="button" class="ff-close" onclick="closeCurrentPopup()">×</button><div class="ff-inner"><div class="ff-banner" id="ffPopBanner"></div><div class="ff-body"><div class="ff-top-tools"><span class="ff-tag" id="ffPopTag"></span><div style="display:flex;gap:5px"><button type="button" class="ff-tool-btn" id="ffPopSpeakBtn" onclick="speakCurrentPopup()">सुनें</button><button type="button" class="ff-tool-btn" id="ffPopLangBtn" onclick="togglePopupLang()">English</button></div></div><h3 class="ff-title" id="ffPopTitle"></h3><p class="ff-desc" id="ffPopDesc"></p><div class="ff-btns" id="ffPopBtns"></div></div><div class="ff-foot"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ffDontShowChk"/><span id="ffDontShowTxt">आज फिर न दिखाएं</span></label><span id="ffPopCounter">1 / 1</span></div></div></div></div>
+<div class="ff-ov" id="iosInstallModal" style="z-index:9520"><div class="ff-box"><button type="button" class="ff-close" id="iosCloseBtn" data-sound="close.mp3" aria-label="Close">×</button><div class="ff-inner"><div class="ff-body" style="text-align:center"><img src="https://iili.io/oIW0Ilj.png" style="width:62px;height:62px;border-radius:15px;margin-bottom:8px" alt="Logo"/><h3 class="ff-title">Install Baharagora Market</h3><p class="ff-desc" style="margin:0">Tap browser <strong>Menu (⋮)</strong> or <strong>Share</strong> and select <strong>"Add to Home screen"</strong>.</p></div></div></div></div>
+<div class="ff-ov" id="ytPopupModal" style="z-index:9510"><div class="ff-box" id="ytPopupBox" style="max-width:420px;background:#1A040A"><button type="button" class="ff-close" id="ytCloseBtn" data-sound="close.mp3" aria-label="Close">×</button><div class="ff-inner" style="background:#000"><div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div><div style="padding:10px 14px;background:var(--prd);color:var(--bj);display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700"><input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#EDE8D0"/><label for="ytDontShowChk" style="cursor:pointer">Don't show for today</label></div></div></div></div>
+<div class="ff-ov" id="ffPopupModal" style="z-index:9500"><div class="ff-box"><button type="button" class="ff-close" id="ffCloseBtn" data-sound="close.mp3" aria-label="Close">×</button><div class="ff-inner"><div class="ff-banner" id="ffPopBanner"></div><div class="ff-body"><div class="ff-top-tools"><span class="ff-tag" id="ffPopTag"></span><div style="display:flex;gap:6px"><button type="button" class="ff-tool-btn b3d" id="ffPopSpeakBtn" data-no-sound>सुनें</button><button type="button" class="ff-tool-btn b3d" id="ffPopLangBtn" data-sound="language.mp3">English</button></div></div><h3 class="ff-title" id="ffPopTitle"></h3><p class="ff-desc" id="ffPopDesc"></p><div class="ff-btns" id="ffPopBtns"></div></div><div class="ff-foot"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ffDontShowChk" style="accent-color:#6B0926"/><span id="ffDontShowTxt">आज फिर न दिखाएं</span></label><span id="ffPopCounter">1 / 1</span></div></div></div></div>
 
 <div class="toast" id="toast"></div>
 <nav class="bnav"><div class="bni">
-  <a class="nbtn a" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
-  <a class="nbtn" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
-  <a class="nbtn" href="orders.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Orders</span></a>
-  <a class="nbtn" href="cart.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
-  <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+  <a class="nbtn b3d a" href="index.html" data-sound="home.mp3"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
+  <a class="nbtn b3d" href="stores.html" data-sound="stores.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
+  <a class="nbtn b3d" href="orders.html" data-sound="orders.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Orders</span></a>
+  <a class="nbtn b3d" href="cart.html" data-sound="cart.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
+  <a class="nbtn b3d" href="profile.html" data-sound="profile.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
 
+<script>window.BHM_SOUND_LIST=["home.mp3","play.mp3","button.mp3","stores.mp3","orders.mp3","cart.mp3","profile.mp3","add.mp3","plus.mp3","minus.mp3","close.mp3","login.mp3","store.mp3","install.mp3","banner.mp3","prev.mp3","next.mp3","listen.mp3","language.mp3","popup.mp3","clear.mp3","logo.mp3"];</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="sound.js?v=1"></script>
 <script src="main.js?v=10"></script>
 <script>
-const HOME_CFG_TTL = 10 * 60 * 1000;
-const waitAfterLoader = () => (window.BHM && BHM.getRemainingLoaderMs) ? (BHM.getRemainingLoaderMs() + 80) : 1080;
-
-let deferredPrompt=null;
-const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-if(!isStandalone&&sessionStorage.getItem("bhm_inst_dismissed")!=="1")installBanner.classList.add("v");
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;if(!isStandalone)installBanner.classList.add("v");});
-async function triggerPwaInstall(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else iosInstallModal.classList.add("open");}
-
-function getYouTubeVideoId(url){
-  if(!url)return"";
-  const m=String(url).trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-  return m?m[1]:(/^[a-zA-Z0-9_-]{11}$/.test(url.trim())?url.trim():"");
-}
-
-let cat="All",q="",sl=0,slideCount=0,bannerTimer=null,popLang=localStorage.getItem("bhm_pop_lang")||"hi",ytPopupShown=false;
-let adminHomeCfg={banners:[],popularStoreIds:[],popups:[],ytVideoUrl:"",ytVideoRatio:"16/9"};
-try{const c=localStorage.getItem("bhm_home_cfg");if(c)adminHomeCfg={...adminHomeCfg,...JSON.parse(c)};}catch(e){}
-
+(()=>{
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+const HOME_CFG_TTL=6e5,INST_DAYS_MS=15*24*60*60*1000,INST_KEY="bhm_inst_next_ts",MAX_SEARCH=60,PH="Search stores or products in Baharagora...",t0=Date.now();
+const CL={All:"Popular Stores in Baharagora",Grocery:"Grocery Stores in Baharagora",Restaurant:"Hotels & Restaurants in Baharagora",Bakery:"Bakery Stores in Baharagora",Beverages:"Water & Drinks in Baharagora",Pharmacy:"Medical Stores in Baharagora",Fresh:"Fresh Stores in Baharagora",Electronics:"Electronics Stores in Baharagora"};
+const $=id=>document.getElementById(id),lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const linkify=t=>esc(t).replace(/(https?:\/\/[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)+\.onrender\.com[^\s<]*)/gi,m=>`<a href="${m.startsWith("http")?m:"https://"+m}" target="_blank" rel="noopener">${m}</a>`);
-const todayKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
-const getHiddenMap=()=>{try{return JSON.parse(localStorage.getItem("bhm_hidden_popups")||"{}");}catch(e){return{};}};
+const tKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const toast=m=>{if(window.BHM&&BHM.toast)return BHM.toast(m);const t=$("toast");t.textContent=m;t.classList.add("s");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("s"),2200)};
+const safeUrl=(r,fb="")=>{const s=String(r||"").trim();if(!s||/^(javascript|data|vbscript):/i.test(s))return fb;if(/^(https?:\/\/|tel:|mailto:|\/|\.{1,2}\/|#)/i.test(s)||/^[a-z0-9_-]+\.html?(\?.*|#.*)?$/i.test(s))return s;return/^[a-z0-9-]+(\.[a-z0-9-]+)+(?:[/?#][^\s<]*)?$/i.test(s)?"https://"+s:fb};
+const isExt=u=>/^https?:\/\//i.test(u)&&!u.startsWith(location.origin);
+const linkify=t=>{const r=/(https?:\/\/[^\s<]+|(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\.(?:com|in|org|net|co\.in|io|app|me|shop|store)(?:[/?#][^\s<]*)?)/gi,s=String(t||"");let o="",l=0,m;while((m=r.exec(s))){o+=esc(s.slice(l,m.index));let c=m[0],tr="",tm=c.match(/[.,;:!?)]+$/);if(tm){tr=tm[0];c=c.slice(0,-tr.length)}const h=safeUrl(c);o+=h?`<a href="${esc(h)}"${isExt(h)?' target="_blank" rel="noopener noreferrer"':""}>${esc(c)}</a>${esc(tr)}`:esc(m[0]);l=r.lastIndex}return o+esc(s.slice(l))};
+const stripUrl=t=>String(t||"").replace(/https?:\/\/\S+/gi,"").replace(/(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\.(?:com|in|org|net|co\.in|io|app|me|shop|store)(?:[/?#]\S*)?/gi,"").replace(/\s{2,}/g," ").trim();
+const getYtId=u=>{if(!u)return"";const s=String(u).trim(),m=s.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:(/^[a-zA-Z0-9_-]{11}$/.test(s)?s:"")};
+const popKey=(p,i)=>{if(p&&p.id!=null&&String(p.id).trim()!=="")return String(p.id).trim();const s=`${(p&&(p.title||p.titleHi))||""}|${(p&&(p.image||p.body||p.bodyHi))||""}|${i}`;let h=0;for(let k=0;k<s.length;k++)h=((h<<5)-h+s.charCodeAt(k))|0;return"auto_"+Math.abs(h).toString(36)};
+const hidMap=()=>{const tk=tKey();let r={};try{r=JSON.parse(lG("bhm_hidden_popups","{}")||"{}")}catch{}const c={};let d=false;for(const[k,v]of Object.entries(r||{}))v===tk?c[k]=v:d=true;if(d)lS("bhm_hidden_popups",JSON.stringify(c));return c};
+const afterAnim=(el,fn,ms=270)=>{
+  if(!el){fn&&fn();return}if(el.dataset.alock==="1")return;
+  el.dataset.alock="1";el.classList.remove("btn-press");void el.offsetWidth;el.classList.add("btn-press");
+  let d=false;const r=()=>{if(d)return;d=true;el.classList.remove("btn-press");delete el.dataset.alock;fn&&fn()};
+  el.addEventListener("animationend",r,{once:true});setTimeout(r,ms);
+};
+const sndObj=()=>window.BHMSound||window.BHM_SND||window.BGSound||null;
+const stopAllSnd=()=>{const s=sndObj();if(s&&typeof s.stopAll==="function")try{s.stopAll()}catch{}if("speechSynthesis"in window)try{speechSynthesis.cancel()}catch{}$("ffPopSpeakBtn").classList.remove("speaking");$("ffPopSpeakBtn").textContent=popLang==="hi"?"सुनें":"Listen"};
+
+/* Smooth Loader (same as vendor portal) */
+const ldr=$("bgLoader");let ldDone=false,ldCbs=[];
+const afterLd=fn=>ldDone?fn():ldCbs.push(fn);
+setTimeout(()=>{ldDone=true;ldr.classList.add("hide");ldCbs.splice(0).forEach(fn=>fn())},Math.max(450,820-(Date.now()-t0)));
+
+/* Animation-first internal link navigation */
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]");if(!a)return;
+  const h=a.getAttribute("href")||"";if(!h||h==="#"||a.target==="_blank"||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;
+  e.preventDefault();
+  afterAnim(a,()=>{
+    try{const tu=new URL(a.href,location.href);if(tu.origin===location.origin&&lG("bhm_sound_off")!=="1"&&a.dataset.sound)sessionStorage.setItem("bhm_pending_snd",a.dataset.sound)}catch{}
+    location.href=a.href;
+  });
+});
+
+/* 15-Day LocalStorage Install Banner Logic */
+const ib=$("installBanner"),ios=$("iosInstallModal");let defP=null;
+const isSt=(window.matchMedia&&matchMedia("(display-mode:standalone)").matches)||navigator.standalone===true;
+const canShowInst=()=>!isSt&&Date.now()>=Number(lG(INST_KEY,"0")||0);
+const snoozeInst15d=()=>{lS(INST_KEY,String(Date.now()+INST_DAYS_MS));ib.classList.remove("v")};
+if(canShowInst())ib.classList.add("v");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();defP=e;if(canShowInst())ib.classList.add("v")});
+addEventListener("appinstalled",()=>{defP=null;snoozeInst15d()});
+$("instActionBtn").onclick=()=>afterAnim($("instActionBtn"),async()=>{
+  if(defP){
+    defP.prompt();
+    try{const ch=await defP.userChoice;if(ch&&ch.outcome==="accepted")snoozeInst15d()}catch{}
+    defP=null;
+  }else{snoozeInst15d();ios.classList.add("open")}
+});
+$("instCloseBtn").onclick=()=>afterAnim($("instCloseBtn"),snoozeInst15d);
+$("iosCloseBtn").onclick=()=>afterAnim($("iosCloseBtn"),()=>ios.classList.remove("open"));
+ios.onclick=e=>{if(e.target===ios)ios.classList.remove("open")};
+
+/* Voice Search Mic (stops any active sound/TTS + voice search) */
+const qi=$("qInp"),cb=$("clrBtn"),mb=$("micBtn"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recOn=false;
+const stopRec=()=>{if(rec&&recOn)try{rec.stop()}catch{}recOn=false;mb.classList.remove("rec");qi.placeholder=PH};
+mb.onclick=()=>afterAnim(mb,()=>{
+  stopAllSnd();if(!SR)return toast("Voice search supported nahi hai");if(recOn)return stopRec();
+  try{if(!rec){rec=new SR();rec.lang="hi-IN";rec.interimResults=false;rec.maxAlternatives=1;rec.onstart=()=>{recOn=true;mb.classList.add("rec");qi.placeholder="Listening..."};rec.onresult=ev=>{const tx=((ev.results[0]&&ev.results[0][0]&&ev.results[0][0].transcript)||"").replace(/[.,!?।]+$/g,"").trim();if(tx){q=qi.value=tx;cb.classList.add("v");window.onPageRender()}};rec.onerror=ev=>toast(ev.error==="not-allowed"?"Mic permission allow karein":"Awaaz samajh nahi aayi");rec.onend=stopRec}rec.start()}catch{stopRec();toast("Mic start nahi hua")}
+});
+
+/* State & Elements */
+const bw=$("bannerWrap"),bt=$("bTrk"),bp=$("bPrev"),bn=$("bNext"),bd=$("bDots"),catB=$("catBar"),ps=$("pSec"),pc=$("pCnt"),pg=$("pGrid"),st=$("sSecTitle"),sg=$("sGrid"),eb=$("empBox"),ym=$("ytPopupModal"),yb=$("ytPopupBox"),yf=$("ytFrameBox"),yc=$("ytDontShowChk"),fm=$("ffPopupModal"),fb=$("ffPopBanner"),ft=$("ffPopTag"),fs=$("ffPopSpeakBtn"),fl=$("ffPopLangBtn"),fh=$("ffPopTitle"),fd=$("ffPopDesc"),fbt=$("ffPopBtns"),fc=$("ffDontShowChk"),ftx=$("ffDontShowTxt"),fct=$("ffPopCounter");
+let cat="All",q="",sl=0,slCnt=0,bTm=null,popLang=lG("bhm_pop_lang","hi")||"hi",cfg={banners:[],popularStoreIds:[],popups:[],ytVideoUrl:"",ytVideoRatio:"16/9"},pq=[],pi=0,pAct=false,ytOn=false,ytShown=false,lastAv="__i",popQueued=false;
+const seen=new Set();try{const c=lG("bhm_home_cfg");if(c)cfg={...cfg,...JSON.parse(c)}}catch{}
+
+$("logoBtn").onclick=e=>afterAnim($("logoBtn"),()=>window.BHM&&BHM.openLogo(e));
 
 function applyAvatar(u){
-  const bu=(window.BHM&&BHM.user)||null;
-  const p=(u&&u.photoURL)||(bu&&bu.photo)||"";
-  const ok=Boolean(u||(bu&&bu.uid));
-  const nm=((bu&&bu.name)||(u&&u.displayName)||"").trim();
-  const first=nm?nm.split(" ")[0]:"Account";
-  if(mAuth&&mAuthTxt){
-    mAuth.classList.toggle("in",ok);
-    mAuth.href=ok?"profile.html":"login.html";
-    mAuthTxt.textContent=ok?first:"Login";
-  }
-  if(dAuth&&dAuthTxt){
-    dAuth.classList.toggle("in",ok);
-    dAuth.href=ok?"profile.html":"login.html";
-    dAuthTxt.textContent=ok?(first+" • Account"):"Login to Purchase";
-  }
-  [mAuth,dAuth].forEach(el=>{
-    if(!el)return;
-    const o=el.querySelector(".uavt");
-    if(o)o.remove();
-    if(ok&&p){
-      el.classList.add("in");
-      const i=document.createElement("img");
-      i.className="uavt";
-      i.src=p;
-      i.referrerPolicy="no-referrer";
-      i.onerror=function(){this.remove();};
-      el.insertBefore(i,el.firstChild);
-    }
-  });
+  const bu=(window.BHM&&BHM.user)||null,p=String((u&&u.photoURL)||(bu&&bu.photo)||"").trim(),ok=Boolean(u||(bu&&bu.uid)),nm=String((bu&&bu.name)||(u&&u.displayName)||"").trim(),f=nm?nm.split(/\s+/)[0]:"Account",ma=$("mAuth"),mt=$("mAuthTxt"),da=$("dAuth"),dt=$("dAuthTxt");
+  if(ma&&mt){ma.classList.toggle("in",ok);ma.href=ok?"profile.html":"login.html";ma.dataset.sound=ok?"profile.mp3":"login.mp3";mt.textContent=ok?f:"Login"}
+  if(da&&dt){da.classList.toggle("in",ok);da.href=ok?"profile.html":"login.html";da.dataset.sound=ok?"profile.mp3":"login.mp3";dt.textContent=ok?f+" • Account":"Login to Purchase"}
+  const ds=ok?p:"";if(ds===lastAv)return;lastAv=ds;
+  [ma,da].forEach(el=>{if(!el)return;const o=el.querySelector(".uavt");if(o)o.remove();if(ok&&p){const im=new Image();im.className="uavt";im.src=p;im.alt=f;im.referrerPolicy="no-referrer";im.onerror=function(){this.remove()};el.insertBefore(im,el.firstChild)}});
 }
-applyAvatar(null);
-if(firebase.auth)firebase.auth().onAuthStateChanged(u=>applyAvatar(u));
+applyAvatar(null);if(typeof firebase!=="undefined"&&firebase.auth)firebase.auth().onAuthStateChanged(applyAvatar);
 
-function resetBannerTimer(){
-  if(bannerTimer){clearInterval(bannerTimer);bannerTimer=null;}
-  if(slideCount>1)bannerTimer=setInterval(()=>goSl(sl+1,false),5000);
-}
-function goSl(i,manual=true){
-  if(!slideCount)return;
-  sl=(i+slideCount)%slideCount;
-  bTrk.style.transform=`translateX(-${sl*100}%)`;
-  document.querySelectorAll(".dot").forEach((d,x)=>d.classList.toggle("a",x===sl));
-  if(manual)resetBannerTimer();
+/* Banner Slider (arrows + dots + touch swipe) */
+const anyPop=()=>pAct||ytOn||ios.classList.contains("open"),stopBT=()=>{if(bTm){clearInterval(bTm);bTm=null}},rstBT=()=>{stopBT();if(slCnt>1&&!document.hidden&&!anyPop())bTm=setInterval(()=>goSl(sl+1,false),5e3)};
+function goSl(i,m=true){if(!slCnt)return;sl=((i%slCnt)+slCnt)%slCnt;bt.style.transform=`translateX(-${sl*100}%)`;bd.querySelectorAll(".dot").forEach((d,x)=>d.classList.toggle("a",x===sl));if(m)rstBT()}
+bp.onclick=e=>{e.preventDefault();e.stopPropagation();afterAnim(bp,()=>goSl(sl-1))};
+bn.onclick=e=>{e.preventDefault();e.stopPropagation();afterAnim(bn,()=>goSl(sl+1))};
+bd.onclick=e=>{const d=e.target.closest(".dot");if(d){e.preventDefault();e.stopPropagation();goSl(+d.dataset.i||0)}};
+let tx=0,ty=0;bw.addEventListener("touchstart",e=>{if(slCnt>1&&e.touches[0]){tx=e.touches[0].clientX;ty=e.touches[0].clientY;stopBT()}},{passive:true});
+bw.addEventListener("touchend",e=>{if(slCnt>1&&e.changedTouches[0]){const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)?goSl(dx<0?sl+1:sl-1):rstBT()}},{passive:true});
+function renderBan(){
+  const l=(cfg.banners||[]).filter(b=>b&&b.image);if(!l.length){bw.classList.remove("v");bp.classList.remove("v");bn.classList.remove("v");slCnt=0;return stopBT()}
+  bw.classList.add("v");slCnt=l.length;if(sl>=slCnt)sl=0;
+  bt.innerHTML=l.map(b=>{const h=safeUrl(b.link,"stores.html"),ov=(b.tag||b.title||b.sub)?`<div class="bsl-ov">${b.tag?`<span class="btag">${esc(b.tag)}</span>`:""}${b.title?`<h2 class="btt">${esc(b.title)}</h2>`:""}${b.sub?`<p class="bdsc">${esc(b.sub)}</p>`:""}</div>`:"";return`<a class="bsl" data-sound="banner.mp3" href="${esc(h)}"${isExt(h)?' target="_blank" rel="noopener noreferrer"':""}><img class="bg-img" src="${esc(b.image)}" alt="${esc(b.title||"Banner")}" onerror="this.style.display='none'"/>${ov}</a>`}).join("");
+  bt.style.transform=`translateX(-${sl*100}%)`;bd.innerHTML=l.length>1?l.map((_,i)=>`<button type="button" class="dot ${i===sl?"a":""}" data-i="${i}" data-sound="button.mp3" aria-label="Banner ${i+1}"></button>`).join(""):"";
+  bp.classList.toggle("v",l.length>1);bn.classList.toggle("v",l.length>1);rstBT();
 }
 
-function renderBanners(){
-  const list=(adminHomeCfg.banners||[]).filter(b=>b&&b.image);
-  if(!list.length){
-    bannerWrap.classList.remove("v");
-    bPrev.classList.remove("v");
-    bNext.classList.remove("v");
-    slideCount=0;
-    resetBannerTimer();
-    return;
-  }
-  bannerWrap.classList.add("v");
-  slideCount=list.length;
-  if(sl>=slideCount)sl=0;
-  bTrk.innerHTML=list.map(b=>`<a class="bsl" href="${esc(b.link||"stores.html")}"><img class="bg-img" src="${esc(b.image)}" alt=""/>${(b.tag||b.title||b.sub)?`<div class="bsl-ov">${b.tag?`<span class="btag">${esc(b.tag)}</span>`:""}${b.title?`<h2 class="btt">${esc(b.title)}</h2>`:""}${b.sub?`<p class="bdsc">${esc(b.sub)}</p>`:""}</div>`:""}</a>`).join("");
-  bTrk.style.transform=`translateX(-${sl*100}%)`;
-  bDots.innerHTML=list.length>1?list.map((_,i)=>`<button type="button" class="dot ${i===sl?"a":""}" onclick="goSl(${i})"></button>`).join(""):"";
-  bPrev.classList.toggle("v",list.length>1);
-  bNext.classList.toggle("v",list.length>1);
-  resetBannerTimer();
+/* Popups & TTS (sequential: notices first, then YouTube) */
+const stopSpeech=()=>{if("speechSynthesis"in window)try{speechSynthesis.cancel()}catch{}fs.classList.remove("speaking");fs.textContent=popLang==="hi"?"सुनें":"Listen"};
+function speakPop(){
+  if(!("speechSynthesis"in window))return;if(speechSynthesis.speaking)return stopSpeech();
+  const p=pq[pi];if(!p)return;const hi=popLang==="hi",tx=stripUrl([(hi?p.titleHi||p.title:p.title||p.titleHi),(hi?p.bodyHi||p.body:p.body||p.bodyHi)].filter(Boolean).join(". "));if(!tx)return;
+  stopAllSnd();const u=new SpeechSynthesisUtterance(tx);u.lang=hi?"hi-IN":"en-IN";u.rate=.95;u.onstart=()=>{fs.classList.add("speaking");fs.textContent=hi?"रोकें":"Stop"};u.onend=u.onerror=stopSpeech;speechSynthesis.speak(u);
 }
+function showYt(){
+  if(ytShown||ytOn||pAct)return;const id=getYtId(cfg.ytVideoUrl);if(!id||lG("bhm_yt_hide_"+id)===tKey())return;
+  ytShown=ytOn=true;stopBT();const sh=cfg.ytVideoRatio==="9/16";
+  yb.style.maxWidth=sh?"min(300px,calc((100dvh - 120px)*9/16))":"420px";yf.style.aspectRatio=sh?"9/16":"16/9";
+  yf.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0;display:block" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`;
+  yc.checked=false;ym.dataset.vid=id;ym.classList.add("open");
+}
+const closeYt=()=>{const id=ym.dataset.vid;if(id&&yc.checked)lS("bhm_yt_hide_"+id,tKey());yf.innerHTML="";ym.classList.remove("open");ytOn=false;rstBT()};
+function showPop(){
+  stopSpeech();if(pi>=pq.length){fm.classList.remove("open");pAct=false;rstBT();return setTimeout(showYt,260)}
+  const p=pq[pi];seen.add(p._k);const hi=popLang==="hi",tt=String((hi?p.titleHi||p.title:p.title||p.titleHi)||"").trim(),bdT=String((hi?p.bodyHi||p.body:p.body||p.bodyHi)||"").trim(),tg=String((hi?p.tagHi||p.tag:p.tag||p.tagHi)||"").trim();
+  fl.textContent=hi?"English":"हिंदी";ftx.textContent=hi?"आज फिर न दिखाएं":"Don't show for today";fb.innerHTML="";
+  const fbTxt=()=>{fb.classList.remove("has-img");fb.innerHTML=`<div style="font-size:18px;font-weight:800;padding:14px">${esc(tt||"Baharagora Market")}</div>`};
+  if(p.image){fb.classList.add("has-img");const im=new Image();im.src=p.image;im.alt=tt||"Notice";im.onerror=fbTxt;fb.appendChild(im)}else fbTxt();
+  ft.textContent=tg;ft.style.display=tg?"inline-block":"none";fh.textContent=tt;fh.style.display=tt?"block":"none";fd.innerHTML=linkify(bdT);fd.style.display=bdT?"block":"none";
+  const rb=Array.isArray(p.buttons)&&p.buttons.length?p.buttons:[...(p.btn1Url?[{text:p.btn1Text,textHi:p.btn1TextHi,url:p.btn1Url}]:[]),...(p.btn2Url?[{text:p.btn2Text,textHi:p.btn2TextHi,url:p.btn2Url}]:[])];
+  const vb=rb.map(b=>{if(!b)return null;const h=safeUrl(b.url),l=String((hi?b.textHi||b.text:b.text||b.textHi)||"").trim();return h&&l?{h,l,ex:isExt(h)}:null}).filter(Boolean);
+  fbt.style.display=vb.length?"flex":"none";fbt.innerHTML=vb.map(b=>`<a class="ff-cta b3d" data-sound="popup.mp3" href="${esc(b.h)}"${b.ex?' target="_blank" rel="noopener noreferrer"':""}>${esc(b.l)}</a>`).join("");
+  fc.checked=false;fct.textContent=`${pi+1} / ${pq.length}`;fs.style.display=stripUrl([tt,bdT].filter(Boolean).join(" "))?"inline-block":"none";stopBT();fm.classList.add("open");
+}
+const closePop=()=>{stopSpeech();const p=pq[pi];if(p&&fc.checked){const m=hidMap();m[p._k]=tKey();lS("bhm_hidden_popups",JSON.stringify(m))}pi++;showPop()};
+function runPopFlow(){
+  if(pAct||ytOn)return;const hm=hidMap(),elg=(Array.isArray(cfg.popups)?cfg.popups:[]).map((p,i)=>({...p,_k:popKey(p,i)})).filter(p=>p&&p.active!==false&&hm[p._k]!==tKey()&&!seen.has(p._k));
+  if(elg.length){pq=elg;pi=0;pAct=true;showPop()}else showYt();
+}
+const schedPop=()=>{if(popQueued||pAct||ytOn)return;popQueued=true;afterLd(()=>{popQueued=false;runPopFlow()})};
+fs.onclick=()=>afterAnim(fs,speakPop);fl.onclick=()=>afterAnim(fl,()=>{stopSpeech();popLang=popLang==="hi"?"en":"hi";lS("bhm_pop_lang",popLang);showPop()});
+$("ffCloseBtn").onclick=()=>afterAnim($("ffCloseBtn"),closePop);$("ytCloseBtn").onclick=()=>afterAnim($("ytCloseBtn"),closeYt);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")ios.classList.contains("open")?ios.classList.remove("open"):ytOn?closeYt():pAct&&closePop()});
+document.addEventListener("visibilitychange",()=>document.hidden?(stopBT(),stopAllSnd(),stopRec()):rstBT());addEventListener("pagehide",()=>{stopAllSnd();stopRec()});
 
-function maybeShowYtPopup(url,ratio){
-  if(ytPopupShown||!url)return;
-  const id=getYouTubeVideoId(url);
-  if(!id||localStorage.getItem("bhm_yt_hide_"+id)===todayKey())return;
-  ytPopupShown=true;
-  const isShort=ratio==="9/16";
-  ytPopupBox.style.maxWidth=isShort?"300px":"420px";
-  ytFrameBox.style.aspectRatio=isShort?"9/16":"16/9";
-  ytFrameBox.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  ytPopupModal.dataset.vid=id;
-  ytPopupModal.classList.add("open");
-}
-function closeYtPopup(){
-  const id=ytPopupModal.dataset.vid;
-  if(id&&ytDontShowChk.checked)localStorage.setItem("bhm_yt_hide_"+id,todayKey());
-  ytFrameBox.innerHTML="";
-  ytPopupModal.classList.remove("open");
-}
-
-let popupQueue=[],popupIndex=0,popupStarted=false;
-function stopPopSpeech(){if("speechSynthesis" in window)speechSynthesis.cancel();ffPopSpeakBtn.classList.remove("speaking");ffPopSpeakBtn.textContent=popLang==="hi"?"सुनें":"Listen";}
-function togglePopupLang(){stopPopSpeech();popLang=popLang==="hi"?"en":"hi";localStorage.setItem("bhm_pop_lang",popLang);showPopup();}
-function speakCurrentPopup(){
-  if(!("speechSynthesis" in window))return;if(speechSynthesis.speaking){stopPopSpeech();return;}
-  const p=popupQueue[popupIndex];if(!p)return;
-  const txt=((popLang==="hi"?(p.titleHi||p.title):(p.title||p.titleHi))+". "+(popLang==="hi"?(p.bodyHi||p.body):(p.body||p.bodyHi))).replace(/https?:\/\/\S+/g,"");
-  const u=new SpeechSynthesisUtterance(txt);u.lang=popLang==="hi"?"hi-IN":"en-IN";u.rate=.95;
-  u.onstart=()=>{ffPopSpeakBtn.classList.add("speaking");ffPopSpeakBtn.textContent=popLang==="hi"?"रोकें":"Stop";};u.onend=u.onerror=stopPopSpeech;speechSynthesis.speak(u);
-}
-function initPopups(){
-  const raw=Array.isArray(adminHomeCfg.popups)?adminHomeCfg.popups:[];
-  const elg=raw.filter(p=>p&&p.active!==false&&getHiddenMap()[p.id]!==todayKey());
-  if(!popupStarted&&elg.length){
-    popupStarted=true;popupQueue=elg;popupIndex=0;
-    setTimeout(showPopup,waitAfterLoader());
+const applyCfg=()=>{renderBan();schedPop();window.onPageRender&&window.onPageRender()};
+applyCfg();
+if(typeof firebase!=="undefined"&&firebase.firestore){
+  const ts=+(lG("bhm_home_cfg_ts","0")||0);
+  if(!(lG("bhm_home_cfg")!==null&&ts>0&&Date.now()-ts<HOME_CFG_TTL)){
+    firebase.firestore().collection("settings").doc("homeConfig").get().then(doc=>{
+      const d=doc.exists?(doc.data()||{}):{};
+      cfg={banners:Array.isArray(d.banners)?d.banners:[],popularStoreIds:Array.isArray(d.popularStoreIds)?d.popularStoreIds:[],popups:Array.isArray(d.popups)?d.popups:[],ytVideoUrl:d.ytVideoUrl||"",ytVideoRatio:d.ytVideoRatio||"16/9"};
+      lS("bhm_home_cfg",JSON.stringify(cfg));lS("bhm_home_cfg_ts",String(Date.now()));applyCfg();
+    }).catch(()=>{});
   }
 }
-function showPopup(){
-  stopPopSpeech();if(popupIndex>=popupQueue.length){ffPopupModal.classList.remove("open");return;}
-  const p=popupQueue[popupIndex],hi=popLang==="hi",tt=hi?(p.titleHi||p.title||""):(p.title||p.titleHi||"");
-  ffPopLangBtn.textContent=hi?"English":"हिंदी";ffDontShowTxt.textContent=hi?"आज फिर न दिखाएं":"Don't show for today";
-  ffPopBanner.innerHTML=p.image?`<img src="${esc(p.image)}" alt=""/>`:`<div style="font-size:18px;font-weight:800">${esc(tt)}</div>`;
-  ffPopTag.textContent=hi?(p.tagHi||p.tag||""):(p.tag||p.tagHi||"");ffPopTag.style.display=ffPopTag.textContent?"inline-block":"none";
-  ffPopTitle.textContent=tt;ffPopDesc.innerHTML=linkify(hi?(p.bodyHi||p.body||""):(p.body||p.bodyHi||""));
-  const btns=Array.isArray(p.buttons)&&p.buttons.length?p.buttons:[...(p.btn1Text&&p.btn1Url?[{text:p.btn1Text,textHi:p.btn1TextHi,url:p.btn1Url}]:[]),...(p.btn2Text&&p.btn2Url?[{text:p.btn2Text,textHi:p.btn2TextHi,url:p.btn2Url}]:[])];
-  ffPopBtns.innerHTML=btns.map((b,i)=>`<a class="ff-cta ${i%2?"sec":""}" href="${esc(b.url.startsWith("http")?b.url:"https://"+b.url)}" target="_blank">${esc(hi?(b.textHi||b.text):(b.text||b.textHi))}</a>`).join("");
-  ffDontShowChk.checked=false;ffPopCounter.textContent=`${popupIndex+1} / ${popupQueue.length}`;ffPopupModal.classList.add("open");
-}
-function closeCurrentPopup(){stopPopSpeech();const p=popupQueue[popupIndex];if(p&&ffDontShowChk.checked){const m=getHiddenMap();m[p.id]=todayKey();localStorage.setItem("bhm_hidden_popups",JSON.stringify(m));}popupIndex++;showPopup();}
 
-function applyHomeConfig(){
-  renderBanners();
-  initPopups();
-  if(adminHomeCfg.ytVideoUrl){
-    setTimeout(()=>maybeShowYtPopup(adminHomeCfg.ytVideoUrl,adminHomeCfg.ytVideoRatio),waitAfterLoader());
-  }
-  if(window.onPageRender)window.onPageRender();
-}
+qi.oninput=e=>{q=e.target.value;cb.classList.toggle("v",q.length>0);window.onPageRender()};
+cb.onclick=()=>afterAnim(cb,()=>{q=qi.value="";cb.classList.remove("v");qi.focus();window.onPageRender()});
+catB.onclick=e=>{const b=e.target.closest(".pill");if(!b)return;afterAnim(b,()=>{catB.querySelectorAll(".pill").forEach(x=>x.classList.remove("a"));b.classList.add("a");cat=b.dataset.c||"All";window.onPageRender()},220)};
 
-// Instant render from cached homeConfig; fetch Firestore only every 10 minutes
-applyHomeConfig();
-(function loadHomeConfigCached(){
-  let ts=0;
-  try{ts=Number(localStorage.getItem("bhm_home_cfg_ts")||0);}catch(e){}
-  const hasCache=Boolean(localStorage.getItem("bhm_home_cfg"));
-  if(hasCache && ts>0 && (Date.now()-ts)<HOME_CFG_TTL)return;
-  firebase.firestore().collection("settings").doc("homeConfig").get().then(doc=>{
-    if(!doc.exists)return;
-    const d=doc.data();
-    adminHomeCfg={
-      banners:Array.isArray(d.banners)?d.banners:[],
-      popularStoreIds:Array.isArray(d.popularStoreIds)?d.popularStoreIds:[],
-      popups:Array.isArray(d.popups)?d.popups:[],
-      ytVideoUrl:d.ytVideoUrl||"",
-      ytVideoRatio:d.ytVideoRatio||"16/9"
-    };
-    try{
-      localStorage.setItem("bhm_home_cfg",JSON.stringify(adminHomeCfg));
-      localStorage.setItem("bhm_home_cfg_ts",String(Date.now()));
-    }catch(e){}
-    applyHomeConfig();
-  }).catch(()=>{});
-})();
-
-qInp.oninput=e=>{q=e.target.value;clrBtn.classList.toggle("v",q.length>0);window.onPageRender();};
-clrBtn.onclick=()=>{q="";qInp.value="";clrBtn.classList.remove("v");window.onPageRender();};
-catBar.onclick=e=>{const b=e.target.closest(".pill");if(!b)return;document.querySelectorAll(".pill").forEach(x=>x.classList.remove("a"));b.classList.add("a");cat=b.dataset.c;window.onPageRender();};
-
-window.onPageRender=function(){
-  applyAvatar(firebase.auth?firebase.auth().currentUser:null);
-  const active=((window.BHM&&BHM.stores)||[]).filter(s=>!s.isSuspended),ql=q.trim().toLowerCase();
-  if(ql){const m=[];active.forEach(s=>(s.products||[]).forEach(p=>{if((p.name||"").toLowerCase().includes(ql)||(s.name||"").toLowerCase().includes(ql))m.push({...p,sn:s.name,sid:s.id});}));pSec.classList.toggle("v",m.length>0);pCnt.textContent=m.length+" items";pGrid.innerHTML=m.map(p=>BHM.cardHTML(p,true)).join("");}else pSec.classList.remove("v");
-  const popIds=adminHomeCfg.popularStoreIds||[];
-  let fl=(cat==="All"&&!ql&&popIds.length)?popIds.map(id=>active.find(s=>s.id===id||s.uid===id)).filter(Boolean):active.filter(s=>(cat==="All"||s.category===cat)&&(!ql||(s.name||"").toLowerCase().includes(ql)||(s.products||[]).some(p=>(p.name||"").toLowerCase().includes(ql))));
-  if(!fl.length&&cat==="All"&&!ql)fl=active;
-  empBox.classList.toggle("v",fl.length===0);
-  sGrid.innerHTML=fl.map(s=>`<a class="stile" href="store.html?id=${esc(s.id)}"><div class="spic" style="background:${esc(s.bg||"#1E7CE0")}">${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>`:""}<div style="display:${s.logo?"none":"flex"};width:100%;height:100%;align-items:center;justify-content:center">${s.svg||""}</div></div><div class="sbod"><h3 class="snm">${esc(s.name)}</h3><span class="stm">${esc(s.time||"45 mins")}</span></div></a>`).join("");
+window.onPageRender=()=>{
+  applyAvatar(typeof firebase!=="undefined"&&firebase.auth?firebase.auth().currentUser:null);
+  const act=((window.BHM&&Array.isArray(BHM.stores))?BHM.stores:[]).filter(s=>!s.isSuspended),ql=q.trim().toLowerCase();
+  if(ql){const m=[];act.forEach(s=>(s.products||[]).forEach(p=>{if([p.name,p.category,p.cat,p.unit].some(v=>String(v||"").toLowerCase().includes(ql)))m.push({...p,sn:s.name,sid:s.id})}));ps.classList.toggle("v",m.length>0);const sh=m.slice(0,MAX_SEARCH);pc.textContent=m.length>MAX_SEARCH?`${sh.length} of ${m.length} items`:`${m.length} ${m.length===1?"item":"items"}`;pg.innerHTML=sh.map(p=>BHM.cardHTML(p,true)).join("");st.textContent="Matching Stores"}else{ps.classList.remove("v");st.textContent=CL[cat]||`${cat} Stores in Baharagora`}
+  const pids=cfg.popularStoreIds||[];
+  let flt=(cat==="All"&&!ql&&pids.length)?pids.map(id=>act.find(s=>s.id===id||s.uid===id)).filter(Boolean):act.filter(s=>(cat==="All"||s.category===cat)&&(!ql||(s.name||"").toLowerCase().includes(ql)||(s.products||[]).some(p=>(p.name||"").toLowerCase().includes(ql))));
+  if(!flt.length&&cat==="All"&&!ql)flt=act;
+  eb.classList.toggle("v",!flt.length&&!ps.classList.contains("v"));
+  sg.innerHTML=flt.map(s=>`<a class="stile" data-sound="store.mp3" href="store.html?id=${encodeURIComponent(s.id)}"><div class="spic" style="background:${esc(s.bg||"#6B0926")}">${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/>`:""}<div style="display:${s.logo?"none":"flex"};width:100%;height:100%;align-items:center;justify-content:center">${s.svg||""}</div></div><div class="sbod"><h3 class="snm">${esc(s.name)}</h3><span class="stm">${esc(s.time||"45 mins")}</span></div></a>`).join("");
 };
+})();
 </script>
 </body>
 </html>
