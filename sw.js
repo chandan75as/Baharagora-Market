@@ -1,31 +1,36 @@
-const CACHE_NAME = "bhm-pwa-v1";
-const ASSETS = ["/", "/index.html", "/stores.html", "/cart.html", "/orders.html", "/profile.html"];
+const CACHE_NAME="bhm-v11";
+const ASSETS=[
+  "./",
+  "./index.html",
+  "./stores.html",
+  "./store.html",
+  "./cart.html",
+  "./orders.html",
+  "./profile.html",
+  "./login.html",
+  "./main.js?v=10",
+  "./sound.js?v=1",
+  "./manifest.json"
+];
 
-self.addEventListener("install", (e) => {
+self.addEventListener("install",e=>{
+  e.waitUntil(caches.open(CACHE_NAME).then(c=>Promise.allSettled(ASSETS.map(u=>c.add(u)))));
   self.skipWaiting();
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS).catch(() => {}))
-  );
 });
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
+self.addEventListener("activate",e=>{
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));
   self.clients.claim();
 });
 
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+self.addEventListener("fetch",e=>{
+  const r=e.request;
+  if(r.method!=="GET")return;
+  if(new URL(r.url).origin!==location.origin)return;
   e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
-        return res;
-      })
-      .catch(() => caches.match(e.request))
+    fetch(r).then(res=>{
+      if(res&&res.ok){const cp=res.clone();caches.open(CACHE_NAME).then(c=>c.put(r,cp)).catch(()=>{});}
+      return res;
+    }).catch(()=>caches.match(r).then(m=>m||caches.match("./index.html")))
   );
 });
