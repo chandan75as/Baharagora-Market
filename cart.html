@@ -1,171 +1,310 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="theme-color" content="#5B0720"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="Baharagora Market"/>
+<link rel="icon" type="image/png" href="https://iili.io/oIW0Ilj.png"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/><link rel="manifest" href="manifest.json"/>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin/><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin/><link rel="preconnect" href="https://iili.io" crossorigin/>
 <title>Cart - Baharagora Market</title>
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="noindex, follow"/>
 <style>
-:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07)}
+:root{--pr:#6B0926;--prd:#430417;--prl:#9E2236;--bg-p:#FBF4F6;--bg:#F7F3EE;--w:#FFFFFF;--txt:#2B141A;--mut:#6E5A60;--bd:#E6DBD0;--bj:#EDE8D0;--bjh:#FAF7EA;--bjd:#DFD7B6;--bjl:#B5AA82;--ok:#15803D;--okl:#ECFDF5;--warn:#B45309;--warnl:#FEF3C7;--dng:#B91C1C;--dngl:#FEF2F2;--ease:cubic-bezier(.34,1.56,.64,1);--sh:0 6px 16px rgba(67,4,23,.09)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:84px}
-a{text-decoration:none;color:inherit}
-.hd{position:sticky;top:0;z-index:120;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 15px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 8px 24px rgba(30,124,224,.22)}
-.hdi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}.btitle{font-size:20px;font-weight:800}.bsub{font-size:11.5px;color:rgba(255,255,255,.9)}
-.logo{height:48px;width:48px;border-radius:50%;background:var(--w);border:2px solid rgba(255,255,255,.85);overflow:hidden;cursor:pointer}.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.ct{max-width:1100px;margin:0 auto;padding:16px 12px 24px}.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;padding:7px 12px;background:var(--w);border:1px solid var(--bd);border-left:4px solid var(--sky1);border-radius:12px}.stt{font-size:16px;font-weight:800}.scnt{font-size:11.5px;font-weight:700;color:var(--sky1);background:var(--skyl);padding:3px 10px;border-radius:999px}
-.grid2{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:860px){.grid2{grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}}
-.box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:15px;box-shadow:var(--sh)}
-.st-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;margin-bottom:10px;cursor:pointer}.st-card.min-warn{border-color:#FCA5A5;background:var(--dngt)}.st-card:last-child{margin-bottom:0}.st-name{font-size:14.5px;font-weight:800}.st-sub{font-size:11.5px;color:var(--mut);margin-top:2px}.st-badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--skyl);color:var(--sky1);margin-top:4px}.st-badge.hotel{background:var(--goldl);color:var(--gold)}.st-min{font-size:10.5px;font-weight:800;margin-top:4px}.st-min.err{color:var(--dng)}.st-min.ok{color:var(--grnd)}.st-right{text-align:right;flex-shrink:0}.st-tot{font-size:15px;font-weight:800;color:var(--sky1)}.st-tap{font-size:10.5px;font-weight:700;color:var(--grnd);margin-top:2px}
-.pay-box{background:var(--skyl);border:1.5px solid #93C5FD;border-radius:13px;padding:12px;margin-bottom:12px}.pay-opt{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;background:var(--w);border:1.5px solid var(--bd);border-radius:10px;margin-top:7px;cursor:pointer;font-size:12.5px;font-weight:700}.pay-opt.act{border-color:var(--sky1);background:#F0F7FF}.pay-opt input{accent-color:var(--sky1);margin-right:8px}
-.brow{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);margin-bottom:7px}.brow.tot{border-top:1px solid var(--bd);padding-top:10px;font-size:16px;font-weight:800;color:var(--txt)}
-.fg{margin-bottom:10px}.fl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid var(--bd);font-size:13.5px;background:var(--bg)}.finp[readonly]{background:#F1F5F9}
-.pbtn{width:100%;background:var(--grn);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;display:block;text-align:center}.pbtn.sky{background:var(--sky1)}.pbtn:disabled{opacity:.6}.lnot{background:var(--goldl);border:1px solid #FDE68A;color:#92400E;border-radius:12px;padding:11px;font-size:12.5px;font-weight:700;margin-bottom:12px;line-height:1.45}.lnot.err{background:var(--dngt);border-color:#FECACA;color:#991B1B}.emp{text-align:center;padding:42px 20px;background:var(--w);border-radius:18px;border:1px dashed #CBD5E1}
-.sp-ov{position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(4px);z-index:450;display:none;align-items:center;justify-content:center;padding:16px}.sp-ov.open{display:flex}.sp-box{width:100%;max-width:420px;max-height:82vh;background:var(--w);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:2px solid var(--sky2)}.sp-hd{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}.sp-x{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.22);color:var(--w);font-size:18px;font-weight:800;cursor:pointer}.sp-list{flex:1;overflow-y:auto;padding:12px 15px}.sp-row{padding:10px 0;border-bottom:1px dashed var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px}.sp-row:last-child{border-bottom:none}.qtyc{display:inline-flex;align-items:center;background:var(--grnd);color:var(--w);border-radius:8px;overflow:hidden}.qtyb{background:transparent;border:none;color:var(--w);font-size:14px;font-weight:800;width:26px;height:28px;cursor:pointer}.qtyv{font-size:12px;font-weight:800;padding:0 5px}.sp-ft{padding:12px 16px;background:var(--skyl);border-top:1px solid #BFDBFE;display:flex;justify-content:space-between;font-size:15px;font-weight:800;color:var(--sky1)}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nbtn{position:relative;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:700}.nbtn.a{color:var(--sky1);background:var(--skyl)}.nbtn.a svg{stroke:var(--sky1)}.nhi{width:24px;height:24px;border-radius:50%;overflow:hidden}.nbdg{position:absolute;top:3px;right:calc(50% - 18px);background:var(--sky1);color:var(--w);font-size:9.5px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center}.nbdg.h{display:none}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E293B;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;transition:.25s;z-index:300}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+html,body{touch-action:pan-x pan-y;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+a{text-decoration:none;color:inherit}button,.abtn,.pbtn,.nbtn,.st-act,.sp-sel{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#bhmFullLoader,#bhmPopups .bhm-lbox{background:radial-gradient(circle at 18% 0%,#A32638 0%,#6B0926 44%,#430417 100%)!important}#bhmPopups .bhm-lbox{border-color:var(--bj)!important}
+#bhmPopups .bhm-x{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;font-size:21px;font-weight:800;line-height:1;background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 60%,var(--bjd) 100%)!important;color:var(--prd)!important;border:2px solid var(--pr)!important;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #2E020F,0 8px 16px rgba(0,0,0,.4)!important}#bhmPopups .bhm-x:active{transform:translateY(3px);box-shadow:0 1px 0 #2E020F!important}
+.b3d{background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 56%,var(--bjd) 100%);color:var(--prd);border:1.5px solid #C9BE96;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.92),0 4px 0 var(--bjl),0 7px 14px rgba(45,4,16,.2);transition:transform .14s var(--ease),box-shadow .14s ease,filter .14s ease;cursor:pointer}
+.b3d:active{transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 1px 0 var(--bjl),0 2px 5px rgba(45,4,16,.16)}
+.b3d:disabled{opacity:.65;cursor:not-allowed;transform:none}
+@media(hover:hover){.b3d:hover{filter:brightness(1.03);transform:translateY(-1px)}.b3d:active{transform:translateY(3px)}}
+.hd{position:sticky;top:0;z-index:120;background:radial-gradient(circle at 16% 0%,#A8293C 0%,#6E0A27 42%,#440417 100%);color:var(--w);padding:13px 15px 16px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 10px 26px rgba(67,4,23,.32),inset 0 -1px 0 rgba(255,255,255,.18)}
+.hdi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.bl{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{height:46px;width:46px;border-radius:50%;background:var(--bj);border:2px solid var(--bj);overflow:hidden;flex-shrink:0;cursor:pointer;box-shadow:inset 0 2px 3px #FFF,0 4px 0 #2E020F,0 8px 16px rgba(0,0,0,.28);transition:transform .15s var(--ease)}.logo:active{transform:translateY(3px);box-shadow:0 1px 0 #2E020F}.logo img,.nhi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.bt{font-size:19px;font-weight:800;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.25)}.bsub{font-size:11.5px;font-weight:600;color:rgba(237,232,208,.92)}
+.abtn{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:7px 13px;border-radius:999px;white-space:nowrap;max-width:150px;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #8F835D,0 8px 16px rgba(0,0,0,.26)}.abtn:active{box-shadow:inset 0 1px 0 #FFF,0 1px 0 #8F835D}.utxt{overflow:hidden;text-overflow:ellipsis}
+.ct{max-width:1100px;margin:0 auto;padding:15px 12px 26px}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:8px 12px;background:var(--w);border:1.5px solid var(--bd);border-left:4px solid var(--pr);border-radius:14px;box-shadow:0 3px 0 #E4D9CC,var(--sh)}.stt{font-size:16px;font-weight:800;color:var(--prd)}.scnt{font-size:11px;font-weight:800;color:var(--pr);background:var(--bg-p);border:1px solid #EBCFD6;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.rule-ban{display:flex;align-items:flex-start;gap:9px;background:linear-gradient(180deg,var(--bjh) 0%,#F5EFD6 100%);border:1.5px solid #D8CEAA;border-left:4px solid var(--pr);border-radius:14px;padding:11px 12px;margin-bottom:13px;font-size:12px;font-weight:700;color:var(--prd);line-height:1.45;box-shadow:0 3px 0 #DDD3B6}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:860px){.grid2{grid-template-columns:1.28fr 1fr;gap:20px;align-items:start}}
+.box{background:var(--w);border:1.5px solid var(--bd);border-radius:18px;padding:15px;box-shadow:0 4px 0 #E4D9CC,var(--sh)}.bhd{font-size:14.5px;font-weight:800;color:var(--prd);margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}.bhd small{font-size:11px;font-weight:700;color:var(--mut)}
+.st-card{padding:12px;background:var(--bg);border:1.5px solid var(--bd);border-radius:15px;margin-bottom:11px;cursor:pointer;transition:transform .14s var(--ease),border-color .15s ease,box-shadow .15s ease}.st-card:last-child{margin-bottom:0}
+.st-card.sel{background:linear-gradient(180deg,#FFFDF3 0%,#F8F3DF 100%);border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 var(--pr),0 8px 16px rgba(107,9,38,.12)}
+.st-card.min-warn{border-color:#F59E0B}.st-card.susp{border-color:#FCA5A5;background:var(--dngl)}
+.st-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.st-l{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1}
+.rad{width:20px;height:20px;border-radius:50%;border:2px solid #B5AA82;background:var(--w);margin-top:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center}.st-card.sel .rad{border-color:var(--pr);background:var(--pr)}.rad::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--bj);display:none}.st-card.sel .rad::after{display:block}
+.st-name{font-size:14.5px;font-weight:800;color:var(--prd);line-height:1.25}.st-sub{font-size:11.5px;color:var(--mut);margin-top:2px}
+.st-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.st-badge{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--bg-p);color:var(--pr);border:1px solid #EBCFD6}.st-badge.hotel{background:var(--warnl);color:var(--warn);border-color:#FCD34D}.st-badge.ok{background:var(--okl);color:var(--ok);border-color:#86EFAC}.st-badge.err{background:var(--dngl);color:var(--dng);border-color:#FCA5A5}
+.st-right{text-align:right;flex-shrink:0}.st-tot{font-size:15.5px;font-weight:800;color:var(--pr)}.st-sel-txt{font-size:10px;font-weight:800;color:var(--mut);margin-top:2px}.st-card.sel .st-sel-txt{color:var(--pr)}
+.st-acts{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px dashed #DFD4C8}.st-act{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 11px;border-radius:10px;font-size:11.5px;font-weight:800}.st-act.rm{color:var(--dng);border-color:#FCA5A5;margin-left:auto}
+.sel-pill{background:var(--bg-p);border:1px solid #EBCFD6;color:var(--prd);border-radius:12px;padding:9px 11px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800}
+.brow{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:7px}.brow span:last-child{font-weight:700;color:var(--txt)}.brow.tot{border-top:1.5px solid var(--bd);padding-top:10px;margin-top:4px;margin-bottom:10px;font-size:16px;font-weight:800;color:var(--prd)}.brow.tot span:last-child{color:var(--pr)}
+.pay-box{background:var(--bg-p);border:1.5px solid #EBCFD6;border-radius:13px;padding:11px;margin:10px 0 12px}.pay-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;background:var(--w);border:1.5px solid var(--bd);border-radius:10px;margin-top:7px;cursor:pointer;font-size:12px;font-weight:800}.pay-opt.act{border-color:var(--pr);background:var(--bjh)}.pay-opt input{accent-color:var(--pr);margin-right:7px;width:16px;height:16px}
+.fg{margin-bottom:10px}.fl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:11px 12px;border-radius:11px;border:1.5px solid var(--bd);font-size:16px;background:var(--bg);color:var(--txt);outline:none}.finp:focus{border-color:var(--pr);background:var(--w)}.finp[readonly]{background:#EFEAE3;color:var(--mut)}
+.pbtn{width:100%;padding:13px 14px;border-radius:13px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 5px 0 var(--pr),0 9px 18px rgba(107,9,38,.2)}.pbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pr)}
+.lnot{background:var(--warnl);border:1px solid #FCD34D;color:#92400E;border-radius:12px;padding:10px 11px;font-size:12px;font-weight:700;margin-bottom:11px;line-height:1.45}.lnot.err{background:var(--dngl);border-color:#FCA5A5;color:var(--dng)}
+.emp{text-align:center;padding:40px 20px;background:var(--w);border-radius:18px;border:1.5px dashed var(--bjl);box-shadow:0 4px 0 #E4D9CC,var(--sh);color:var(--mut)}.emp strong{color:var(--prd);font-size:15.5px}
+.qtyc{display:inline-flex;align-items:center;background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 56%,var(--bjd) 100%);color:var(--prd);border:1.5px solid #C9BE96;border-radius:10px;overflow:hidden;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 3px 0 var(--bjl)}.qtyb{background:transparent;border:none;color:var(--prd);font-size:16px;font-weight:800;width:29px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center}.qtyb:active{background:rgba(107,9,38,.12)}.qtyv{font-size:12.5px;font-weight:800;padding:0 6px;min-width:18px;text-align:center}
+.sp-ov{position:fixed;inset:0;background:rgba(36,3,13,.84);backdrop-filter:blur(5px);z-index:9500;display:none;align-items:center;justify-content:center;padding:24px 16px}.sp-ov.open{display:flex}
+.sp-box{position:relative;width:100%;max-width:420px;max-height:82dvh;background:var(--w);border-radius:22px;overflow:visible;display:flex;flex-direction:column;border:2px solid var(--bj);box-shadow:0 10px 0 rgba(42,2,14,.42),0 24px 50px rgba(0,0,0,.5)}
+.sp-in{border-radius:20px;overflow:hidden;display:flex;flex-direction:column;max-height:82dvh}
+.sp-hd{background:radial-gradient(circle at 16% 0%,#A8293C 0%,#6E0A27 55%,#440417 100%);color:var(--w);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.sp-x{width:34px;height:34px;border-radius:50%;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sp-list{flex:1;overflow-y:auto;padding:12px 15px}.sp-row{padding:10px 0;border-bottom:1px dashed var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px}.sp-row:last-child{border-bottom:none}
+.sp-ft{padding:12px 15px;background:var(--bg-p);border-top:1px solid #EBCFD6;display:flex;flex-direction:column;gap:9px}.sp-ft-row{display:flex;justify-content:space-between;font-size:15px;font-weight:800;color:var(--prd)}.sp-sel{width:100%;padding:10px;border-radius:11px;font-size:13px;font-weight:800;border:2px solid var(--pr)}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:radial-gradient(circle at 50% 0%,#8E1D33 0%,#5C0720 65%,#430417 100%);border-top:1px solid rgba(237,232,208,.28);box-shadow:0 -6px 22px rgba(67,4,23,.26);padding:7px 8px calc(8px + env(safe-area-inset-bottom))}.bni{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nbtn{position:relative;border-radius:13px;padding:6px 3px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:var(--prd);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 3px 0 #8F835D,0 5px 10px rgba(0,0,0,.22)}.nbtn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #FFF,0 1px 0 #8F835D}
+.nbtn.a{background:linear-gradient(180deg,#FFFDF3 0%,var(--bj) 70%,#E0D8B6 100%);border:2px solid #FFF;box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 #A8293C,0 0 12px rgba(237,232,208,.45)}.nbtn svg{stroke:var(--prd)}.nhi{width:23px;height:23px;border-radius:50%;overflow:hidden;border:1px solid rgba(107,9,38,.3)}
+.nbdg{position:absolute;top:-4px;right:4px;background:var(--pr);color:var(--bj);font-size:9.5px;font-weight:800;min-width:18px;height:18px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--bj)}.nbdg.h{display:none}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--prd);color:var(--bj);border:1px solid var(--bj);padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:400;box-shadow:0 8px 20px rgba(0,0,0,.3)}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body data-page="cart">
-<header class="hd"><div class="hdi"><a href="index.html"><div class="btitle">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a><div class="logo" onclick="BHM.openLogo(event)"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div></div></header>
-<main class="ct"><div class="shd"><h2 class="stt">Shopping Cart</h2><span class="scnt" id="cCnt">0 Items</span></div><div id="cWrap"></div></main>
-<div class="sp-ov" id="storeCartModal" onclick="this.classList.remove('open')"><div class="sp-box" onclick="event.stopPropagation()"><div class="sp-hd"><div><div id="scmTitle" style="font-size:16px;font-weight:800">Store Items</div><div id="scmSub" style="font-size:11px;opacity:.9"></div></div><button type="button" class="sp-x" onclick="storeCartModal.classList.remove('open')">×</button></div><div class="sp-list" id="scmList"></div><div class="sp-ft"><span>Store Subtotal</span><span id="scmTotal">Rs. 0</span></div></div></div>
+<header class="hd"><div class="hdi">
+  <div class="bl">
+    <div class="logo" data-sound="logo.mp3" onclick="window.BHM&&BHM.openLogo(event)" role="button" tabindex="0" aria-label="View Logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo"/></div>
+    <a href="index.html" data-sound="home.mp3"><div class="bt">Baharagora Market</div><div class="bsub">BG Market is now online live</div></a>
+  </div>
+  <a class="abtn b3d" id="mAuth" href="login.html?next=cart.html" data-sound="login.mp3"><span class="utxt" id="mAuthTxt">Login</span></a>
+</div></header>
+
+<main class="ct">
+  <div class="shd"><h1 class="stt">Shopping Cart</h1><span class="scnt" id="cCnt">0 Items</span></div>
+  <div id="cWrap"></div>
+</main>
+
+<div class="sp-ov" id="storeCartModal"><div class="sp-box"><div class="sp-in">
+  <div class="sp-hd"><div style="min-width:0"><div id="scmTitle" style="font-size:15.5px;font-weight:800">Store Items</div><div id="scmSub" style="font-size:11px;color:rgba(237,232,208,.9)"></div></div><button type="button" class="sp-x b3d" id="scmClose" data-sound="close.mp3" aria-label="Close">×</button></div>
+  <div class="sp-list" id="scmList"></div>
+  <div class="sp-ft"><div class="sp-ft-row"><span>Store Subtotal</span><span id="scmTotal">Rs. 0</span></div><button type="button" class="sp-sel b3d" id="scmSelectBtn" data-sound="button.mp3" style="display:none">Order From This Store</button></div>
+</div></div></div>
+
 <div class="toast" id="toast"></div>
 <nav class="bnav"><div class="bni">
-  <a class="nbtn" href="index.html"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
-  <a class="nbtn" href="stores.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
-  <a class="nbtn" href="orders.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Orders</span></a>
-  <a class="nbtn a" href="cart.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
-  <a class="nbtn" href="profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+  <a class="nbtn b3d" href="index.html" data-sound="home.mp3"><span class="nhi"><img src="https://iili.io/oIW0Ilj.png" alt="Home"/></span><span>Home</span></a>
+  <a class="nbtn b3d" href="stores.html" data-sound="stores.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Stores</span></a>
+  <a class="nbtn b3d" href="orders.html" data-sound="orders.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Orders</span></a>
+  <a class="nbtn b3d a" href="cart.html" data-sound="cart.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="nbdg h" id="cBdg">0</span><span>Cart</span></a>
+  <a class="nbtn b3d" href="profile.html" data-sound="profile.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
 </div></nav>
+
+<script>window.BHM_SOUND_LIST=["cart.mp3","home.mp3","stores.mp3","orders.mp3","profile.mp3","login.mp3","logo.mp3","store.mp3","plus.mp3","minus.mp3","close.mp3","button.mp3","order.mp3","delete.mp3"];</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="sound.js?v=1"></script>
 <script src="main.js?v=10"></script>
 <script>
-const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-let groupedStores={},activeModalStoreId="",restaurantPayMode="advance25";
+(()=>{
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+const $=id=>document.getElementById(id),esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const validCoord=(la,ln)=>la!=null&&ln!=null&&la!==""&&ln!==""&&Number.isFinite(+la)&&Number.isFinite(+ln)&&Math.abs(+la)<=90&&Math.abs(+ln)<=180&&(+la!==0||+ln!==0);
 
-function openStoreItemsPopup(sid){
-  const g=groupedStores[sid];if(!g){storeCartModal.classList.remove("open");return;}
-  activeModalStoreId=sid;scmTitle.textContent=g.storeName;scmSub.textContent=`${g.items.length} product(s) • ${g.isHotel?"Hotel / Restaurant":"Local Store"}`+(g.minOrder>0?` • Min Rs. ${g.minOrder}`:"");
-  scmList.innerHTML=g.items.map(it=>`<div class="sp-row"><div style="min-width:0;flex:1"><div style="font-size:13.5px;font-weight:800">${esc(it.name)}</div><div style="font-size:11.5px;color:var(--mut);margin-top:2px">${esc(it.unit)} • Qty: ${it.qty} × Rs. ${it.rate}</div></div><div style="text-align:right;flex-shrink:0"><div style="font-size:13.5px;font-weight:800;margin-bottom:4px">Rs. ${it.line}</div>${BHM.qtyBtn(it.id)}</div></div>`).join("");
-  scmTotal.textContent=`Rs. ${g.subtotal}`;storeCartModal.classList.add("open");
+const cCnt=$("cCnt"),cWrap=$("cWrap"),mAuth=$("mAuth"),scm=$("storeCartModal"),scmTitle=$("scmTitle"),scmSub=$("scmSub"),scmList=$("scmList"),scmTotal=$("scmTotal"),scmSel=$("scmSelectBtn");
+let groups={},selectedSid="",modalSid="",restMode="advance25",submitting=false,draftNm="",draftAd="",dirtyNm=false,dirtyAd=false;
+
+const infoSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+const closeModal=()=>{modalSid="";scm.classList.remove("open")};
+$("scmClose").onclick=closeModal;scm.onclick=e=>{if(e.target===scm)closeModal()};
+scmSel.onclick=()=>{if(modalSid&&groups[modalSid]){selectedSid=modalSid;closeModal();window.onPageRender()}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&scm.classList.contains("open"))closeModal()});
+
+function openPopup(sid){
+  const g=groups[sid];if(!g)return closeModal();
+  modalSid=sid;scmTitle.textContent=g.storeName;
+  scmSub.textContent=`${g.items.length} product(s) • ${g.isHotel?"Hotel / Restaurant":"Local Store"}`+(g.minOrder>0?` • Min Rs. ${g.minOrder}`:"");
+  scmList.innerHTML=g.items.map(it=>`<div class="sp-row"><div style="min-width:0;flex:1"><div style="font-size:13.5px;font-weight:800;color:var(--prd)">${esc(it.name)}</div><div style="font-size:11.5px;color:var(--mut);margin-top:2px">${esc(it.unit)} • Qty: ${it.qty} × Rs. ${it.rate}</div></div><div style="text-align:right;flex-shrink:0"><div style="font-size:13.5px;font-weight:800;color:var(--pr);margin-bottom:4px">Rs. ${it.line}</div>${BHM.qtyBtn(it.id)}</div></div>`).join("");
+  scmTotal.textContent=`Rs. ${g.subtotal}`;
+  scmSel.style.display=(Object.keys(groups).length>1&&selectedSid!==sid)?"block":"none";
+  scm.classList.add("open");
 }
 
-function setRestPayMode(m){restaurantPayMode=m;window.onPageRender();}
+function removeStoreItems(sid){
+  const g=groups[sid];if(!g||!window.BHM)return;
+  if(!confirm(`Remove all ${g.qtyCount} item(s) from ${g.storeName}?`))return;
+  g.items.forEach(it=>{delete BHM.cart[it.id]});
+  if(modalSid===sid)closeModal();
+  if(selectedSid===sid)selectedSid="";
+  BHM.saveCart();
+  BHM.toast&&BHM.toast(`Removed ${g.storeName} items`);
+}
 
-window.onPageRender=function(){
-  const cfg=BHM.settings||{deliveryFee:20,lateNightFee:15,platformFee:0,minGroceryOrder:99,restaurantAdvancePct:25};
-  let cnt=0,sub=0,hasHotel=false,unrestrictedGrocerySub=0;
-  groupedStores={};
-  for(const [id,q] of Object.entries(BHM.cart||{})){
-    const p=BHM.findProduct(id);if(!p||q<=0)continue;
-    const rate=BHM.getUnitPrice(p,q),line=rate*q;cnt+=q;sub+=line;
-    const isHotel=BHM.isRestaurantCategory(p.storeCategory);if(isHotel)hasHotel=true;
-    const sMin=Math.max(0,Number(p.storeMinOrder||0));
-    if(!groupedStores[p.storeId])groupedStores[p.storeId]={storeId:p.storeId,storeName:p.storeName,category:p.storeCategory,isHotel,minOrder:sMin,subtotal:0,qtyCount:0,items:[]};
-    groupedStores[p.storeId].subtotal+=line;
-    groupedStores[p.storeId].qtyCount+=q;
-    groupedStores[p.storeId].items.push({id,name:p.name,unit:p.unit||"",qty:q,rate,line});
+function getFees(sub){
+  const cfg=(window.BHM&&BHM.settings)||{deliveryFee:20,lateNightFee:15,platformFee:0,minGroceryOrder:99,restaurantAdvancePct:25};
+  const del=Math.max(0,num(cfg.deliveryFee??20)),plat=Math.max(0,num(cfg.platformFee??0));
+  const hr=new Date().getHours(),ln=(hr>=22||hr<6)?Math.max(0,num(cfg.lateNightFee??15)):0;
+  const tot=sub+del+plat+ln,minG=Math.max(0,num(cfg.minGroceryOrder??99)),advPct=Math.max(0,Math.min(100,num(cfg.restaurantAdvancePct??25)));
+  const advAmt=Math.ceil((tot*advPct)/100),remCod=Math.max(0,tot-advAmt);
+  return{del,plat,ln,tot,minG,advPct,advAmt,remCod};
+}
+
+cWrap.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-act]");
+  if(btn){
+    e.stopPropagation();
+    const a=btn.dataset.act,sid=btn.dataset.sid;
+    if(a==="view")openPopup(sid);
+    if(a==="rm")removeStoreItems(sid);
+    return;
+  }
+  const card=e.target.closest(".st-card[data-sid]");
+  if(card&&card.dataset.sid!==selectedSid){
+    selectedSid=card.dataset.sid;
+    window.onPageRender();
+  }
+});
+cWrap.addEventListener("change",e=>{
+  if(e.target.name==="rpm"){restMode=e.target.value;window.onPageRender()}
+});
+cWrap.addEventListener("input",e=>{
+  if(e.target.id==="cNm"){draftNm=e.target.value;dirtyNm=true}
+  if(e.target.id==="cAd"){draftAd=e.target.value;dirtyAd=true}
+});
+cWrap.addEventListener("submit",e=>{if(e.target.id==="checkoutForm")submitOrder(e)});
+
+window.onPageRender=()=>{
+  if(!window.BHM)return;
+  const u=BHM.user;if(mAuth)mAuth.dataset.sound=(u&&u.uid)?"profile.mp3":"login.mp3";
+  const liveNm=$("cNm"),liveAd=$("cAd");if(liveNm&&dirtyNm)draftNm=liveNm.value;if(liveAd&&dirtyAd)draftAd=liveAd.value;
+
+  const storeMap=new Map(((Array.isArray(BHM.stores))?BHM.stores:[]).map(s=>[s.id,s]));
+  groups={};let totalQty=0;
+  for(const [id,rawQ] of Object.entries(BHM.cart||{})){
+    const q=num(rawQ),p=BHM.findProduct(id);if(!p||q<=0)continue;
+    const rate=num(BHM.getUnitPrice(p,q)),line=rate*q;totalQty+=q;
+    const sObj=storeMap.get(p.storeId)||null,susp=Boolean(sObj&&(sObj.isSuspended||sObj.isApproved===false||sObj.status==="pending"));
+    if(!groups[p.storeId])groups[p.storeId]={storeId:p.storeId,storeName:p.storeName,category:p.storeCategory,isHotel:BHM.isRestaurantCategory(p.storeCategory),minOrder:Math.max(0,num(p.storeMinOrder||0)),suspended:susp,subtotal:0,qtyCount:0,items:[]};
+    groups[p.storeId].subtotal+=line;groups[p.storeId].qtyCount+=q;
+    groups[p.storeId].items.push({id,name:p.name,unit:p.unit||"",qty:q,rate,line});
   }
 
-  Object.values(groupedStores).forEach(g=>{
-    if(!g.isHotel&&g.minOrder===0)unrestrictedGrocerySub+=g.subtotal;
-  });
+  const sKeys=Object.keys(groups);
+  cCnt.textContent=totalQty+(totalQty===1?" Item":" Items");
+  if(!sKeys.length){selectedSid="";closeModal();cWrap.innerHTML='<div class="emp"><strong>Cart is empty</strong><div style="font-size:12.5px;margin-top:4px">Baharagora ki local dukaanon se saman chunein.</div><a class="pbtn b3d" style="max-width:220px;margin:14px auto 0" href="stores.html" data-sound="stores.mp3">Browse Stores</a></div>';return}
 
-  if(activeModalStoreId&&storeCartModal.classList.contains("open"))openStoreItemsPopup(activeModalStoreId);
-  cCnt.textContent=cnt+(cnt===1?" Item":" Items");
-  if(!cnt){cWrap.innerHTML='<div class="emp"><div style="font-size:15px;font-weight:800">Cart is empty</div><a class="pbtn sky" style="max-width:200px;margin:14px auto 0" href="stores.html">Browse Stores</a></div>';return;}
+  if(!selectedSid||!groups[selectedSid])selectedSid=(sKeys.find(k=>!groups[k].suspended)||sKeys[0]);
+  if(modalSid&&scm.classList.contains("open"))openPopup(modalSid);
 
-  const del=Number(cfg.deliveryFee??20),plat=Number(cfg.platformFee??0),hr=new Date().getHours(),ln=(hr>=22||hr<6)?Number(cfg.lateNightFee??15):0,tot=sub+del+plat+ln;
-  const minGrocery=Number(cfg.minGroceryOrder??99),advPct=Number(cfg.restaurantAdvancePct??25),advAmount=Math.ceil((tot*advPct)/100),remCod=tot-advAmount;
+  const g=groups[selectedSid],f=getFees(g.subtotal),multi=sKeys.length>1;
+  const reqMin=g.minOrder>0?g.minOrder:(!g.isHotel?f.minG:0);
+  const shortAmt=reqMin>0&&g.subtotal<reqMin?Math.ceil(reqMin-g.subtotal):0;
+  const pv=Boolean(u&&u.phoneVerified===true&&u.phone);
 
-  const storeViolations=Object.values(groupedStores).filter(g=>g.minOrder>0&&g.subtotal<g.minOrder);
-  const belowGroceryMin=(unrestrictedGrocerySub>0&&unrestrictedGrocerySub<minGrocery);
-  const hasMinError=storeViolations.length>0||belowGroceryMin;
+  const ruleBanner=multi?`<div class="rule-ban">${infoSvg}<span><strong>1 Order = 1 Store:</strong> Alag-alag dukaan ki doori ki wajah se har dukaan ka order alag hota hai. Neeche kisi <strong>ek dukaan ko chunein</strong> — baaki dukaan ka saman cart me surakshit rahega.</span></div>`:"";
 
-  let minAlertHTML="";
-  if(storeViolations.length>0){
-    minAlertHTML+=storeViolations.map(g=>{
-      const more=Math.ceil(g.minOrder-g.subtotal);
-      return `<div class="lnot err"><strong>${esc(g.storeName)}</strong> ka minimum order <strong>Rs. ${g.minOrder}</strong> hai. Order karne ke liye <strong>Rs. ${more}</strong> ka saman aur jodein.</div>`;
-    }).join("");
-  }
-  if(belowGroceryMin){
-    minAlertHTML+=`<div class="lnot">Minimum order for grocery/general items is <strong>Rs. ${minGrocery}</strong>. Add <strong>Rs. ${Math.ceil(minGrocery-unrestrictedGrocerySub)}</strong> more to confirm.</div>`;
-  }
-
-  const u=BHM.user,pv=Boolean(u&&u.phoneVerified===true&&u.phone);
-  const storeCardsHTML=Object.values(groupedStores).map(g=>{
-    const isShort=g.minOrder>0&&g.subtotal<g.minOrder;
-    const minLine=g.minOrder>0
-      ?(isShort
-        ?`<div class="st-min err">Min Rs. ${g.minOrder} • Add Rs. ${Math.ceil(g.minOrder-g.subtotal)} more</div>`
-        :`<div class="st-min ok">Min Rs. ${g.minOrder} met</div>`)
-      :"";
-    return `<div class="st-card ${isShort?"min-warn":""}" onclick="openStoreItemsPopup('${esc(g.storeId)}')"><div style="min-width:0"><div class="st-name">${esc(g.storeName)}</div><div class="st-sub">${g.qtyCount} item(s) • ${g.items.length} product(s)</div><span class="st-badge ${g.isHotel?"hotel":""}">${g.isHotel?"Hotel / Restaurant":"Grocery / Store"}</span>${minLine}</div><div class="st-right"><div class="st-tot">Rs. ${g.subtotal}</div><div class="st-tap">View Products →</div></div></div>`;
+  const cardsHTML=sKeys.map(sid=>{
+    const x=groups[sid],sel=sid===selectedSid,xMin=x.minOrder>0?x.minOrder:(!x.isHotel?f.minG:0),xShort=xMin>0&&x.subtotal<xMin?Math.ceil(xMin-x.subtotal):0;
+    return`<div class="st-card ${sel?"sel":""} ${x.suspended?"susp":(xShort>0?"min-warn":"")}" data-sid="${esc(sid)}" data-sound="button.mp3">
+      <div class="st-top">
+        <div class="st-l">
+          <div class="rad" aria-hidden="true"></div>
+          <div style="min-width:0">
+            <div class="st-name">${esc(x.storeName)}</div>
+            <div class="st-sub">${x.qtyCount} item(s) • ${x.items.length} product(s)</div>
+            <div class="st-tags">
+              <span class="st-badge ${x.isHotel?"hotel":""}">${x.isHotel?"Hotel / Restaurant":"Local Store"}</span>
+              ${x.suspended?'<span class="st-badge err">Unavailable</span>':(xMin>0?(xShort>0?`<span class="st-badge err">Min Rs. ${xMin} • Add Rs. ${xShort}</span>`:`<span class="st-badge ok">Min Rs. ${xMin} Met</span>`):"")}
+            </div>
+          </div>
+        </div>
+        <div class="st-right"><div class="st-tot">Rs. ${x.subtotal}</div><div class="st-sel-txt">${sel?"Selected":"Tap to Select"}</div></div>
+      </div>
+      <div class="st-acts">
+        <button type="button" class="st-act b3d" data-act="view" data-sid="${esc(sid)}" data-sound="button.mp3">View / Edit Items</button>
+        <button type="button" class="st-act b3d rm" data-act="rm" data-sid="${esc(sid)}" data-sound="delete.mp3">Remove</button>
+      </div>
+    </div>`;
   }).join("");
 
-  const hotelPaymentHTML=hasHotel?`<div class="pay-box"><div style="font-size:12.5px;font-weight:800;color:var(--sky1)">Hotel / Restaurant Order Payment</div><label class="pay-opt ${restaurantPayMode==="advance25"?"act":""}" onclick="setRestPayMode('advance25')"><span><input type="radio" name="rpm" ${restaurantPayMode==="advance25"?"checked":""}/> ${advPct}% Advance + ${100-advPct}% COD</span><span style="color:var(--sky1)">Pay Rs. ${advAmount}</span></label><label class="pay-opt ${restaurantPayMode==="full"?"act":""}" onclick="setRestPayMode('full')"><span><input type="radio" name="rpm" ${restaurantPayMode==="full"?"checked":""}/> Full Payment (100% Online)</span><span style="color:var(--grnd)">Pay Rs. ${tot}</span></label></div>`:"";
+  const hotelHTML=g.isHotel?`<div class="pay-box"><div style="font-size:12px;font-weight:800;color:var(--pr)">Hotel / Restaurant Order Payment</div><label class="pay-opt ${restMode==="advance25"?"act":""}"><span><input type="radio" name="rpm" value="advance25" ${restMode==="advance25"?"checked":""}/> ${f.advPct}% Advance + ${100-f.advPct}% COD</span><span style="color:var(--pr)">Rs. ${f.advAmt}</span></label><label class="pay-opt ${restMode==="full"?"act":""}"><span><input type="radio" name="rpm" value="full" ${restMode==="full"?"checked":""}/> Full Payment (100% Online)</span><span style="color:var(--ok)">Rs. ${f.tot}</span></label></div>`:"";
 
-  cWrap.innerHTML=`<div class="grid2"><div class="box"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px">Selected Stores (Tap Store to View Items)</h3>${storeCardsHTML}</div><div class="box"><h3 style="font-size:15px;font-weight:800;margin-bottom:10px">Bill Summary</h3><div class="brow"><span>Items Subtotal</span><span>Rs. ${sub}</span></div><div class="brow"><span>Delivery Fee</span><span>Rs. ${del}</span></div>${plat>0?`<div class="brow"><span>Platform Fee</span><span>Rs. ${plat}</span></div>`:""}${ln>0?`<div class="brow"><span>Late-Night Fee (10 PM - 6 AM)</span><span>Rs. ${ln}</span></div>`:""}<div class="brow tot"><span>Grand Total</span><span>Rs. ${tot}</span></div>${hasHotel?`<div class="brow" style="color:var(--sky1);font-weight:800"><span>Pay Now</span><span>Rs. ${restaurantPayMode==="advance25"?advAmount:tot}</span></div>${restaurantPayMode==="advance25"?`<div class="brow"><span>Remaining COD</span><span>Rs. ${remCod}</span></div>`:""}`:""}${hasMinError?`${minAlertHTML}<a class="pbtn sky" href="stores.html">Add More Items</a>`:(!u||!u.uid?`<div class="lnot">Login &amp; mobile OTP verification required.</div><a class="pbtn sky" href="login.html?next=cart.html">Login to Purchase</a>`:(!pv?`<div class="lnot">Verify your mobile number with 4-digit OTP on Profile page first.</div><a class="pbtn sky" href="profile.html">Verify Mobile OTP</a>`:`${hotelPaymentHTML}<form onsubmit="submitOrder(event,${tot},${hasHotel},${advAmount},${remCod})"><div class="fg"><label class="fl">Full Name</label><input id="cNm" class="finp" value="${esc(u.name)}" required/></div><div class="fg"><label class="fl"><span>Mobile (Verified)</span><span style="color:var(--grnd)">OTP Verified</span></label><input id="cPh" class="finp" value="${esc(u.phone)}" readonly required/></div><div class="fg"><label class="fl">Delivery Address</label><input id="cAd" class="finp" value="${esc(u.address)}" required/></div><button type="submit" class="pbtn" id="ordBtn">${hasHotel?(restaurantPayMode==="advance25"?`Confirm &amp; Pay Advance Rs. ${advAmount}`:`Confirm &amp; Pay Full Rs. ${tot}`):`Place Order • Rs. ${tot}`}</button></form>`))}</div></div>`;
+  let actionHTML="";
+  if(g.suspended){
+    actionHTML=`<div class="lnot err"><strong>${esc(g.storeName)}</strong> abhi unavailable hai. Kripya is store ke items remove karein${multi?" ya doosri dukaan chunein":""}.</div><button type="button" class="pbtn b3d" data-act="rm" data-sid="${esc(g.storeId)}" data-sound="delete.mp3">Remove This Store</button>`;
+  }else if(shortAmt>0){
+    actionHTML=`<div class="lnot ${g.minOrder>0?"err":""}"><strong>${esc(g.storeName)}</strong> ka minimum order <strong>Rs. ${reqMin}</strong> hai. Order confirm karne ke liye <strong>Rs. ${shortAmt}</strong> ka saman aur jodein.</div><a class="pbtn b3d" href="store.html?id=${encodeURIComponent(g.storeId)}" data-sound="store.mp3">Add Items from Store</a>`;
+  }else if(!u||!u.uid){
+    actionHTML=`<div class="lnot">Order karne ke liye Google Login aur mobile OTP verification zaroori hai.</div><a class="pbtn b3d" href="login.html?next=cart.html" data-sound="login.mp3">Login to Purchase</a>`;
+  }else if(!pv){
+    actionHTML=`<div class="lnot">Profile page par apna mobile number 4-digit OTP se verify karein.</div><a class="pbtn b3d" href="profile.html" data-sound="profile.mp3">Verify Mobile OTP</a>`;
+  }else{
+    const nmVal=dirtyNm?draftNm:(u.name||""),adVal=dirtyAd?draftAd:(u.address||"");
+    const btnTxt=g.isHotel?(restMode==="advance25"?`Confirm &amp; Pay Advance Rs. ${f.advAmt}`:`Confirm &amp; Pay Full Rs. ${f.tot}`):`Place Order • Rs. ${f.tot}`;
+    actionHTML=`${hotelHTML}<form id="checkoutForm"><div class="fg"><label class="fl" for="cNm">Full Name</label><input id="cNm" class="finp" value="${esc(nmVal)}" required/></div><div class="fg"><label class="fl" for="cPh"><span>Mobile</span><span style="color:var(--ok)">OTP Verified</span></label><input id="cPh" class="finp" value="${esc(u.phone)}" readonly required/></div><div class="fg"><label class="fl" for="cAd">Delivery Address</label><input id="cAd" class="finp" value="${esc(adVal)}" required/></div><button type="submit" class="pbtn b3d" id="ordBtn" data-sound="order.mp3" ${submitting?"disabled":""}>${submitting?"Checking &amp; Placing Order...":btnTxt}</button></form>`;
+  }
+
+  cWrap.innerHTML=`${ruleBanner}<div class="grid2"><div class="box"><div class="bhd"><span>${multi?"Select 1 Store to Order":"Selected Store"}</span><small>${sKeys.length} ${sKeys.length===1?"Store":"Stores"}</small></div>${cardsHTML}</div><div class="box"><div class="bhd"><span>Bill Summary</span><small>Single Store</small></div><div class="sel-pill"><span>${esc(g.storeName)}</span><span>${g.qtyCount} item(s)</span></div><div class="brow"><span>Items Subtotal</span><span>Rs. ${g.subtotal}</span></div><div class="brow"><span>Delivery Fee</span><span>Rs. ${f.del}</span></div>${f.plat>0?`<div class="brow"><span>Platform Fee</span><span>Rs. ${f.plat}</span></div>`:""}${f.ln>0?`<div class="brow"><span>Late-Night Fee (10 PM - 6 AM)</span><span>Rs. ${f.ln}</span></div>`:""}<div class="brow tot"><span>Grand Total</span><span>Rs. ${f.tot}</span></div>${g.isHotel?`<div class="brow" style="color:var(--pr);font-weight:800"><span>Pay Now</span><span style="color:var(--pr)">Rs. ${restMode==="advance25"?f.advAmt:f.tot}</span></div>${restMode==="advance25"?`<div class="brow"><span>Remaining COD</span><span>Rs. ${f.remCod}</span></div>`:""}`:""}${actionHTML}</div></div>`;
 };
 
-async function submitOrder(e,tot,hasHotel,advAmt,remCod){
-  e.preventDefault();
+async function submitOrder(e){
+  e.preventDefault();if(submitting)return;
+  if(typeof auth==="undefined"||typeof db==="undefined"||!window.BHM)return alert("Network error. Please refresh.");
   const fbUser=auth.currentUser;if(!fbUser)return location.href="login.html?next=cart.html";
-  const ordBtn=document.getElementById("ordBtn");
-  ordBtn.disabled=true;ordBtn.textContent="Checking & Placing Order...";
+  const sid=selectedSid;if(!sid||!groups[sid])return alert("Please select a store to order.");
+  const name=$("cNm").value.trim(),address=$("cAd").value.trim();
+  if(!name||!address)return alert("Please enter your full name and delivery address.");
+
+  submitting=true;const btn=$("ordBtn");if(btn){btn.disabled=true;btn.textContent="Checking & Placing Order..."}
   try{
-    const us=await db.collection("users").doc(fbUser.uid).get(),ud=us.exists?us.data():{};
-    if(ud.phoneVerified!==true||!ud.phone){alert("Please verify your mobile OTP on Profile page first.");return location.href="profile.html";}
+    const [us,sDoc]=await Promise.all([db.collection("users").doc(fbUser.uid).get(),db.collection("stores").doc(sid).get()]);
+    const ud=us.exists?(us.data()||{}):{};
+    if(ud.phoneVerified!==true||!ud.phone){alert("Please verify your mobile OTP on Profile page first.");return location.href="profile.html"}
+    if(!sDoc.exists){alert("This store is no longer available.");throw new Error("STORE_MISSING")}
+    const sd=sDoc.data()||{};
+    if(sd.isSuspended||sd.isApproved===false||sd.status==="pending"){alert(`${sd.name||groups[sid].storeName} is temporarily unavailable. Please select another store.`);throw new Error("STORE_OFF")}
 
-    const liveGroups={};
-    const ids=new Set(),itemsDetailed=[],items=[];
-    for(const [id,q] of Object.entries(BHM.cart)){
-      const p=BHM.findProduct(id);
-      if(p&&q>0){
-        const r=BHM.getUnitPrice(p,q),line=r*q;
-        if(p.storeId){
-          ids.add(p.storeId);
-          if(!liveGroups[p.storeId])liveGroups[p.storeId]={name:p.storeName,subtotal:0,minOrder:Number(p.storeMinOrder||0)};
-          liveGroups[p.storeId].subtotal+=line;
-        }
+    const orderedIds=[],items=[],itemsDetailed=[];let liveSub=0;
+    for(const [id,rawQ] of Object.entries(BHM.cart||{})){
+      const q=num(rawQ),p=BHM.findProduct(id);
+      if(p&&q>0&&p.storeId===sid){
+        const r=num(BHM.getUnitPrice(p,q)),line=r*q;liveSub+=line;orderedIds.push(id);
         items.push(`${p.name} (${p.storeName}) x${q}`);
-        itemsDetailed.push({productId:p.id,name:p.name,unit:p.unit||"",storeId:p.storeId||"",storeName:p.storeName||"",qty:q,unitPrice:r,lineTotal:line});
+        itemsDetailed.push({productId:p.id,name:p.name,unit:p.unit||"",storeId:sid,storeName:sd.name||p.storeName||"",qty:q,unitPrice:r,lineTotal:line});
       }
     }
-    const sIds=Array.from(ids);
-    const storeDocs=await Promise.all(sIds.map(sid=>db.collection("stores").doc(sid).get().catch(()=>null)));
-    for(let i=0;i<sIds.length;i++){
-      const sid=sIds[i],sDoc=storeDocs[i];
-      const liveMin=(sDoc&&sDoc.exists)?Math.max(0,Number(sDoc.data().minOrder||0)):liveGroups[sid].minOrder;
-      if(liveMin>0&&liveGroups[sid].subtotal<liveMin){
-        const more=Math.ceil(liveMin-liveGroups[sid].subtotal);
-        alert(`${liveGroups[sid].name} ka minimum order Rs. ${liveMin} hai. Order karne ke liye Rs. ${more} ka saman aur jodein.`);
-        ordBtn.disabled=false;ordBtn.textContent="Place Order";
-        window.onPageRender();
-        return;
-      }
-    }
+    if(!orderedIds.length){alert("No items found for the selected store.");throw new Error("EMPTY")}
 
-    const name=cNm.value.trim(),address=cAd.value.trim(),phone=ud.phone;
+    const isHotel=BHM.isRestaurantCategory(sd.category||groups[sid].category);
+    const liveStoreMin=Math.max(0,num(sd.minOrder||0)),f=getFees(liveSub);
+    const liveReqMin=liveStoreMin>0?liveStoreMin:(!isHotel?f.minG:0);
+    if(liveReqMin>0&&liveSub<liveReqMin){alert(`${sd.name||groups[sid].storeName} ka minimum order Rs. ${liveReqMin} hai. Order karne ke liye Rs. ${Math.ceil(liveReqMin-liveSub)} ka saman aur jodein.`);throw new Error("MIN_ORD")}
+
     const orderId="BHM-"+Math.floor(100000+Math.random()*900000);
-    const paymentPlan=hasHotel?(restaurantPayMode==="advance25"?`${BHM.settings.restaurantAdvancePct||25}% Advance (Rs. ${advAmt}) + COD (Rs. ${remCod})`:`Full Payment (Rs. ${tot})`):"COD / UPI on Delivery";
-    const data={id:orderId,uid:fbUser.uid,storeId:sIds[0]||"",storeIds:sIds,customer:name,email:fbUser.email||"",phone,address,items,itemsDetailed,total:tot,paymentPlan,advanceDue:hasHotel?(restaurantPayMode==="advance25"?advAmt:tot):0,codRemaining:hasHotel?(restaurantPayMode==="advance25"?remCod:0):tot,status:"Confirmed • Out in 45 mins",ts:Date.now(),date:new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-    await db.collection("users").doc(fbUser.uid).set({name,address,kycDone:true},{merge:true});
-    await db.collection("orders").doc(orderId).set(data);
-    if(BHM.user){
-      BHM.user={...BHM.user,name,address,kycDone:true};
-      try{
-        localStorage.setItem("bhm_user",JSON.stringify(BHM.user));
-        localStorage.setItem("bhm_user_ts",String(Date.now()));
-        localStorage.setItem("bhm_kyc_"+fbUser.uid,"1");
-      }catch(err){}
+    const paymentPlan=isHotel?(restMode==="advance25"?`${f.advPct}% Advance (Rs. ${f.advAmt}) + COD (Rs. ${f.remCod})`:`Full Payment (Rs. ${f.tot})`):"COD / UPI on Delivery";
+    const data={
+      id:orderId,uid:fbUser.uid,storeId:sid,storeIds:[sid],storeName:sd.name||groups[sid].storeName||"",
+      customer:name,email:fbUser.email||"",phone:ud.phone,address,items,itemsDetailed,
+      subtotal:liveSub,deliveryFee:f.del,platformFee:f.plat,lateNightFee:f.ln,total:f.tot,
+      paymentPlan,advanceDue:isHotel?(restMode==="advance25"?f.advAmt:f.tot):0,codRemaining:isHotel?(restMode==="advance25"?f.remCod:0):f.tot,
+      status:"Confirmed • Out in 45 mins",ts:Date.now(),
+      date:new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}),
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    };
+    if(validCoord(sd.lat,sd.lng)){data.pickupStoreLat=+sd.lat;data.pickupStoreLng=+sd.lng}
+
+    if(ud.name!==name||ud.address!==address||ud.kycDone!==true){
+      await db.collection("users").doc(fbUser.uid).set({name,address,kycDone:true},{merge:true});
+      if(BHM.user){
+        BHM.user={...BHM.user,name,address,kycDone:true};
+        try{localStorage.setItem("bhm_user",JSON.stringify(BHM.user));localStorage.setItem("bhm_user_ts",String(Date.now()));localStorage.setItem("bhm_kyc_"+fbUser.uid,"1")}catch{}
+      }
     }
-    BHM.cart={};BHM.saveCart();location.href="orders.html";
-  }catch(err){ordBtn.disabled=false;ordBtn.textContent="Place Order";alert(err.message);}
+    await db.collection("orders").doc(orderId).set(data);
+    orderedIds.forEach(id=>{delete BHM.cart[id]});
+    BHM.saveCart();
+    try{if(localStorage.getItem("bhm_sound_off")!=="1")sessionStorage.setItem("bhm_pending_snd","orders.mp3")}catch{}
+    location.href="orders.html";
+  }catch(err){
+    submitting=false;
+    if(err&&!["STORE_MISSING","STORE_OFF","EMPTY","MIN_ORD"].includes(err.message))alert(err.message||"Order failed. Please retry.");
+    window.onPageRender();
+  }
 }
+
+window.onPageRender();
+})();
 </script>
 </body>
 </html>
