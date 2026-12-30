@@ -3,8 +3,9 @@ const SND_VER="1",SND_DIR="",DB_NAME="bhm_audio_db",STORE="clips";
 const isVendor=Boolean(window.BG_SOUND_LIST&&!window.BHM_SOUND_LIST);
 const MUTE_KEY=isVendor?"bg_sound_off":"bhm_sound_off";
 const PEND_KEY="bhm_pending_snd",ENJOY_KEY="bhm_enjoy_ts",ENJOY_CD=10*60*1000;
-const BASE_LIST=window.BHM_SOUND_LIST||window.BG_SOUND_LIST||["button.mp3","home.mp3","stores.mp3","store.mp3","orders.mp3","cart.mp3","profile.mp3","login.mp3","logout.mp3","close.mp3","save.mp3"];
-const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3"]));
+const WELCOME_KEY="bhm_welcome_ts",WELCOME_CD=2*60*60*1000;
+const BASE_LIST=window.BHM_SOUND_LIST||window.BG_SOUND_LIST||["button.mp3","home.mp3","stores.mp3","store.mp3","orders.mp3","cart.mp3","profile.mp3","login.mp3","logout.mp3","close.mp3","save.mp3","delete.mp3"];
+const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","delete.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3"]));
 
 const lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}};
 const lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -67,6 +68,11 @@ const stopAll=()=>{
 const isMuted=()=>lG(MUTE_KEY)==="1"||(!isVendor&&lG("bhm_sound_off")==="1");
 const toggleMute=()=>{const next=!isMuted();lS(MUTE_KEY,next?"1":"0");if(next){blockedClip=null;stopAll()}return next};
 
+const isLoggedIn=()=>{
+  if(window.BHM&&BHM.user&&BHM.user.uid)return true;
+  try{const u=JSON.parse(lG("bhm_user","null")||"null");return Boolean(u&&u.uid)}catch{return false}
+};
+
 const getCartQty=()=>{
   let c=(window.BHM&&BHM.cart&&typeof BHM.cart==="object")?BHM.cart:null;
   if(!c){try{c=JSON.parse(lG("bhm_cart","{}")||"{}")}catch{c={}}}
@@ -116,7 +122,7 @@ const tryUnlockBlocked=()=>{
 };
 ["touchstart","pointerdown"].forEach(ev=>document.addEventListener(ev,()=>{tryUnlockBlocked()},{passive:true}));
 
-// Auto click sound with cart-empty check, cart.html button.mp3 lock, and store.html spam/enjoy rule
+// Auto click sound with cart-empty check, cart.html rules, and store.html spam/enjoy rule
 document.addEventListener("click",e=>{
   if(tryUnlockBlocked())return;
   const el=e.target.closest("[data-sound]");
@@ -134,7 +140,8 @@ document.addEventListener("click",e=>{
       lS(ENJOY_KEY,String(now));tapTimes=[];f="enjoy.mp3";
     }else f="button.mp3";
   }else if(page==="cart"){
-    if(act==="view"||act==="rm"||act==="qty"||act==="del-item"||el.id==="clrAllBtn"||el.id==="cfYes"||el.id==="cfNo"||el.id==="scmClose"||el.id==="scmSelectBtn"){
+    if(el.id==="clrAllBtn")f="delete.mp3";
+    else if(act==="view"||act==="rm"||act==="qty"||act==="del-item"||el.id==="cfYes"||el.id==="cfNo"||el.id==="scmClose"||el.id==="scmSelectBtn"){
       f="button.mp3";
     }
   }
@@ -164,13 +171,17 @@ const runPending=()=>{
   if(ldr&&!ldr.classList.contains("hide"))setTimeout(fire,900);else setTimeout(fire,120);
 };
 
-// Auto welcome.mp3 after redirect from login.html
+// Auto welcome.mp3 on login redirect OR every 2 hours when a logged-in user opens the app
 if(page==="login"){
   addEventListener("pagehide",()=>{try{sessionStorage.setItem("bhm_from_login","1")}catch{}});
 }else if(page==="home"){
-  if(/login\.html/i.test(document.referrer||"")||sG("bhm_from_login")==="1"){
+  const fromLogin=/login\.html/i.test(document.referrer||"")||sG("bhm_from_login")==="1";
+  const now=Date.now(),lastW=Number(lG(WELCOME_KEY,"0")||0);
+  const dueForWelcome=isLoggedIn()&&(now-lastW>=WELCOME_CD);
+  if(fromLogin||dueForWelcome){
     sR("bhm_from_login");
     if(!isMuted()){
+      lS(WELCOME_KEY,String(now));
       const playWelcome=()=>play("welcome.mp3",null,true),ldr=document.getElementById("bgLoader");
       if(ldr&&!ldr.classList.contains("hide"))setTimeout(playWelcome,950);else setTimeout(playWelcome,150);
     }
