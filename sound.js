@@ -1,11 +1,11 @@
 (()=>{
-const SND_VER="1",SND_DIR="",DB_NAME="bhm_audio_db",STORE="clips";
+const SND_VER="2",SND_DIR="",DB_NAME="bhm_audio_db",STORE="clips";
 const isVendor=Boolean(window.BG_SOUND_LIST&&!window.BHM_SOUND_LIST);
 const MUTE_KEY=isVendor?"bg_sound_off":"bhm_sound_off";
 const PEND_KEY="bhm_pending_snd",ENJOY_KEY="bhm_enjoy_ts",ENJOY_CD=10*60*1000;
 const WELCOME_KEY="bhm_welcome_ts",WELCOME_CD=6*60*60*1000;
 const BASE_LIST=window.BHM_SOUND_LIST||window.BG_SOUND_LIST||["button.mp3","home.mp3","stores.mp3","store.mp3","orders.mp3","order.mp3","order-confirm.mp3","cart.mp3","profile.mp3","login.mp3","logout.mp3","close.mp3","save.mp3","delete.mp3"];
-const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","delete.mp3","order.mp3","order-confirm.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3"]));
+const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","delete.mp3","order.mp3","order-confirm.mp3","orders.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3"]));
 
 const lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}};
 const lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -54,7 +54,7 @@ const fetchBlob=async f=>{
   const k=cacheKey(f);if(mem.has(k))return mem.get(k);
   const cached=await idbGet(k);if(cached){mem.set(k,cached);return cached}
   try{
-    const r=await fetch(fileUrl(f));if(!r.ok)return null;
+    const r=await fetch(fileUrl(f),{cache:"no-cache"});if(!r.ok)return null;
     const b=await r.blob();if(!b||!b.size)return null;
     mem.set(k,b);idbPut(k,b);return b;
   }catch{return null}
@@ -81,41 +81,48 @@ const getCartQty=()=>{
   return t;
 };
 
+const playHtmlFallback=(file,blob,onEnd,isAuto)=>{
+  const done=()=>{if(typeof onEnd==="function"){const f=onEnd;onEnd=null;f()}};
+  try{
+    const url=blob?URL.createObjectURL(blob):fileUrl(file);
+    const a=new Audio(url);
+    a.preload="auto";activeAudio=a;
+    const clean=()=>{if(blob)try{URL.revokeObjectURL(url)}catch{}if(activeAudio===a)activeAudio=null;done()};
+    a.onended=clean;a.onerror=clean;
+    const p=a.play();
+    if(p&&p.catch)p.catch(()=>{clean();if(isAuto)blockedClip=file});
+  }catch{done();if(isAuto)blockedClip=file}
+};
+
 const play=async(file,onEnd,isAuto=false)=>{
   const done=()=>{if(typeof onEnd==="function"){const f=onEnd;onEnd=null;f()}};
   if(!file||isMuted())return done();
   stopAll();
   try{
-    const blob=await fetchBlob(file);if(!blob)return done();
+    const blob=await fetchBlob(file);
+    if(!blob){playHtmlFallback(file,null,done,isAuto);return}
     const ctx=getCtx();
-    if(isAuto&&ctx&&ctx.state==="suspended"){blockedClip=file;return done()}
-    if(ctx&&blob.arrayBuffer){
+    if(ctx&&ctx.state==="running"&&blob.arrayBuffer){
       try{
         const ab=await blob.arrayBuffer(),buf=await ctx.decodeAudioData(ab.slice(0));
-        if(isAuto&&ctx.state==="suspended"){blockedClip=file;return done()}
         const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);
         activeSrc=src;src.onended=()=>{if(activeSrc===src)activeSrc=null;done()};src.start(0);return;
       }catch{}
     }
-    const url=URL.createObjectURL(blob),a=new Audio(url);
-    a.preload="auto";activeAudio=a;
-    const clean=()=>{URL.revokeObjectURL(url);if(activeAudio===a)activeAudio=null;done()};
-    a.onended=clean;a.onerror=clean;
-    const p=a.play();
-    if(p&&p.catch)p.catch(()=>{clean();if(isAuto)blockedClip=file});
-  }catch{done()}
+    playHtmlFallback(file,blob,done,isAuto);
+  }catch{playHtmlFallback(file,null,done,isAuto)}
 };
 
 const preload=list=>{(Array.isArray(list)?list:DEFAULT_LIST).forEach(f=>{if(f)fetchBlob(f).catch(()=>{})})};
 
 const page=document.body&&document.body.dataset.page;
 
-// Unlock blocked autoplay clip on first touch on new page
+// Unlock blocked autoplay clip on first touch/click on new page
 const tryUnlockBlocked=()=>{
   getCtx();
   if(blockedClip&&!isMuted()){
     const f=blockedClip;blockedClip=null;
-    setTimeout(()=>play(f),30);
+    setTimeout(()=>play(f,null,false),20);
     return true;
   }
   return false;
