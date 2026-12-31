@@ -3,9 +3,9 @@ const SND_VER="1",SND_DIR="",DB_NAME="bhm_audio_db",STORE="clips";
 const isVendor=Boolean(window.BG_SOUND_LIST&&!window.BHM_SOUND_LIST);
 const MUTE_KEY=isVendor?"bg_sound_off":"bhm_sound_off";
 const PEND_KEY="bhm_pending_snd",ENJOY_KEY="bhm_enjoy_ts",ENJOY_CD=10*60*1000;
-const WELCOME_KEY="bhm_welcome_ts",WELCOME_CD=2*60*60*1000;
-const BASE_LIST=window.BHM_SOUND_LIST||window.BG_SOUND_LIST||["button.mp3","home.mp3","stores.mp3","store.mp3","orders.mp3","cart.mp3","profile.mp3","login.mp3","logout.mp3","close.mp3","save.mp3","delete.mp3"];
-const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","delete.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3"]));
+const WELCOME_KEY="bhm_welcome_ts",WELCOME_CD=6*60*60*1000;
+const BASE_LIST=window.BHM_SOUND_LIST||window.BG_SOUND_LIST||["button.mp3","home.mp3","stores.mp3","store.mp3","orders.mp3","order.mp3","order-confirm.mp3","cart.mp3","profile.mp3","login.mp3","logout.mp3","close.mp3","save.mp3","delete.mp3"];
+const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","delete.mp3","order.mp3","order-confirm.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3"]));
 
 const lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}};
 const lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -171,7 +171,7 @@ const runPending=()=>{
   if(ldr&&!ldr.classList.contains("hide"))setTimeout(fire,900);else setTimeout(fire,120);
 };
 
-// Auto welcome.mp3 on login redirect OR every 2 hours when a logged-in user opens the app
+// Auto welcome.mp3 on login redirect OR every 6 hours when a logged-in user opens the app
 if(page==="login"){
   addEventListener("pagehide",()=>{try{sessionStorage.setItem("bhm_from_login","1")}catch{}});
 }else if(page==="home"){
