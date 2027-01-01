@@ -4,7 +4,7 @@ const isVendor=Boolean(window.BG_SOUND_LIST&&!window.BHM_SOUND_LIST);
 const MUTE_KEY=isVendor?"bg_sound_off":"bhm_sound_off";
 const PEND_KEY="bhm_pending_snd",ENJOY_KEY="bhm_enjoy_ts",ENJOY_CD=10*60*1000;
 const WELCOME_KEY="bhm_welcome_ts",WELCOME_CD=6*60*60*1000;
-const STAY_KEY="bhm_session_start_ts",INFO_DONE_KEY="bhm_info_done",REG_PLAYED_KEY="bhm_reg_played";
+const STAY_KEY="bhm_session_start_ts",INFO_DONE_KEY="bhm_info_done";
 const INFO_GAP_MS=5000;
 const INFO_SCHEDULE=[
   {file:"information.mp3",ms:2*60*1000},
@@ -82,12 +82,10 @@ const stopAll=()=>{
 const isMuted=()=>lG(MUTE_KEY)==="1"||(!isVendor&&lG("bhm_sound_off")==="1");
 const toggleMute=()=>{const next=!isMuted();lS(MUTE_KEY,next?"1":"0");if(next){blockedClip=null;stopAll()}return next};
 
-const getStoredUser=()=>{
-  if(window.BHM&&BHM.user&&BHM.user.uid)return BHM.user;
-  try{const u=JSON.parse(lG("bhm_user","null")||"null");return u&&u.uid?u:null}catch{return null}
+const isLoggedIn=()=>{
+  if(window.BHM&&BHM.user&&BHM.user.uid)return true;
+  try{const u=JSON.parse(lG("bhm_user","null")||"null");return Boolean(u&&u.uid)}catch{return false}
 };
-
-const isLoggedIn=()=>Boolean(getStoredUser());
 
 const getCartQty=()=>{
   let c=(window.BHM&&BHM.cart&&typeof BHM.cart==="object")?BHM.cart:null;
@@ -134,7 +132,7 @@ const preload=list=>{(Array.isArray(list)?list:DEFAULT_LIST).forEach(f=>{if(f)fe
 
 const page=document.body&&document.body.dataset.page;
 
-// Unlock blocked autoplay clip on first touch on new page
+// Unlock blocked autoplay clip on first touch/click on new page
 const tryUnlockBlocked=()=>{
   getCtx();
   if(blockedClip&&!isMuted()){
@@ -203,7 +201,7 @@ if(page==="login"){
   const now=Date.now(),lastW=Number(lG(WELCOME_KEY,"0")||0);
   const dueForWelcome=isLoggedIn()&&(now-lastW>=WELCOME_CD);
   if(fromLogin){
-    sR(PEND_KEY); // prevent login.mp3 / welcome.mp3 overlap
+    sR(PEND_KEY);
     sR("bhm_from_login");
   }
   if(fromLogin||dueForWelcome){
@@ -214,18 +212,6 @@ if(page==="login"){
     }
   }
 }
-
-// Auto register.mp3 once when a first-time user opens registration/KYC form
-const checkRegisterSound=()=>{
-  if(isVendor||page==="login"||isMuted()||sG(REG_PLAYED_KEY)==="1")return;
-  const u=getStoredUser();
-  const hasKycForm=Boolean(document.querySelector("#kycForm,[data-register-form],#regForm"));
-  const needsKyc=u&&(u.kycDone!==true||!u.phoneVerified)&&lG("bhm_kyc_"+u.uid)!=="1";
-  if(hasKycForm||((page==="profile"||page==="register")&&needsKyc)){
-    sS(REG_PLAYED_KEY,"1");
-    setTimeout(()=>play("register.mp3",null,true),650);
-  }
-};
 
 // Session stay timer for information.mp3 (2m), information1.mp3 (4m), information2.mp3 (6m) with 5s gap
 const getInfoDone=()=>{
@@ -259,13 +245,12 @@ const bootPreload=()=>{if(preloaded)return;preloaded=true;preload(DEFAULT_LIST)}
 ["touchstart","pointerdown","click"].forEach(ev=>document.addEventListener(ev,()=>{getCtx();bootPreload()},{once:true,passive:true}));
 setTimeout(bootPreload,1800);
 
-const onReady=()=>{runPending();setTimeout(checkRegisterSound,450)};
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",onReady);
-else onReady();
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",runPending);
+else runPending();
 
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAll()});
 addEventListener("pagehide",stopAll);
 
-const api={play,stopAll,isMuted,toggleMute,preload,playRegister:()=>play("register.mp3"),version:SND_VER};
+const api={play,stopAll,isMuted,toggleMute,preload,version:SND_VER};
 window.BHMSound=api;window.BHM_SND=api;window.BGSound=api;
 })();
