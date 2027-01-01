@@ -1,18 +1,27 @@
 (()=>{
-const SND_VER="2",SND_DIR="",DB_NAME="bhm_audio_db",STORE="clips";
+const SND_VER="3",SND_DIR="",DB_NAME="bhm_audio_db",STORE="clips";
 const isVendor=Boolean(window.BG_SOUND_LIST&&!window.BHM_SOUND_LIST);
 const MUTE_KEY=isVendor?"bg_sound_off":"bhm_sound_off";
 const PEND_KEY="bhm_pending_snd",ENJOY_KEY="bhm_enjoy_ts",ENJOY_CD=10*60*1000;
 const WELCOME_KEY="bhm_welcome_ts",WELCOME_CD=6*60*60*1000;
+const STAY_KEY="bhm_session_start_ts",INFO_DONE_KEY="bhm_info_done",REG_PLAYED_KEY="bhm_reg_played";
+const INFO_GAP_MS=5000;
+const INFO_SCHEDULE=[
+  {file:"information.mp3",ms:2*60*1000},
+  {file:"information1.mp3",ms:4*60*1000},
+  {file:"information2.mp3",ms:6*60*1000}
+];
 const BASE_LIST=window.BHM_SOUND_LIST||window.BG_SOUND_LIST||["button.mp3","home.mp3","stores.mp3","store.mp3","orders.mp3","order.mp3","order-confirm.mp3","cart.mp3","profile.mp3","login.mp3","logout.mp3","close.mp3","save.mp3","delete.mp3"];
-const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","delete.mp3","order.mp3","order-confirm.mp3","orders.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3"]));
+const DEFAULT_LIST=Array.from(new Set([...BASE_LIST,"button.mp3","delete.mp3","order.mp3","order-confirm.mp3","orders.mp3","cart.mp3","cart-empty.mp3","enjoy.mp3","welcome.mp3","register.mp3","information.mp3","information1.mp3","information2.mp3"]));
 
 const lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}};
 const lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const sG=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
+const sS=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}};
 const sR=k=>{try{sessionStorage.removeItem(k)}catch{}};
 
 let dbP=null,activeAudio=null,activeSrc=null,actx=null,tapTimes=[],blockedClip=null;
+let isPlaying=false,lastSoundEndTs=Date.now();
 const mem=new Map();
 
 const openDB=()=>{
@@ -60,18 +69,25 @@ const fetchBlob=async f=>{
   }catch{return null}
 };
 
+const markEnded=()=>{
+  if(isPlaying){isPlaying=false;lastSoundEndTs=Date.now()}
+};
+
 const stopAll=()=>{
   if(activeSrc){try{activeSrc.stop()}catch{}activeSrc=null}
   if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0}catch{}activeAudio=null}
+  markEnded();
 };
 
 const isMuted=()=>lG(MUTE_KEY)==="1"||(!isVendor&&lG("bhm_sound_off")==="1");
 const toggleMute=()=>{const next=!isMuted();lS(MUTE_KEY,next?"1":"0");if(next){blockedClip=null;stopAll()}return next};
 
-const isLoggedIn=()=>{
-  if(window.BHM&&BHM.user&&BHM.user.uid)return true;
-  try{const u=JSON.parse(lG("bhm_user","null")||"null");return Boolean(u&&u.uid)}catch{return false}
+const getStoredUser=()=>{
+  if(window.BHM&&BHM.user&&BHM.user.uid)return BHM.user;
+  try{const u=JSON.parse(lG("bhm_user","null")||"null");return u&&u.uid?u:null}catch{return null}
 };
+
+const isLoggedIn=()=>Boolean(getStoredUser());
 
 const getCartQty=()=>{
   let c=(window.BHM&&BHM.cart&&typeof BHM.cart==="object")?BHM.cart:null;
@@ -82,11 +98,11 @@ const getCartQty=()=>{
 };
 
 const playHtmlFallback=(file,blob,onEnd,isAuto)=>{
-  const done=()=>{if(typeof onEnd==="function"){const f=onEnd;onEnd=null;f()}};
+  const done=()=>{markEnded();if(typeof onEnd==="function"){const f=onEnd;onEnd=null;f()}};
   try{
     const url=blob?URL.createObjectURL(blob):fileUrl(file);
     const a=new Audio(url);
-    a.preload="auto";activeAudio=a;
+    a.preload="auto";activeAudio=a;isPlaying=true;
     const clean=()=>{if(blob)try{URL.revokeObjectURL(url)}catch{}if(activeAudio===a)activeAudio=null;done()};
     a.onended=clean;a.onerror=clean;
     const p=a.play();
@@ -95,9 +111,10 @@ const playHtmlFallback=(file,blob,onEnd,isAuto)=>{
 };
 
 const play=async(file,onEnd,isAuto=false)=>{
-  const done=()=>{if(typeof onEnd==="function"){const f=onEnd;onEnd=null;f()}};
+  const done=()=>{markEnded();if(typeof onEnd==="function"){const f=onEnd;onEnd=null;f()}};
   if(!file||isMuted())return done();
   stopAll();
+  isPlaying=true;
   try{
     const blob=await fetchBlob(file);
     if(!blob){playHtmlFallback(file,null,done,isAuto);return}
@@ -117,7 +134,7 @@ const preload=list=>{(Array.isArray(list)?list:DEFAULT_LIST).forEach(f=>{if(f)fe
 
 const page=document.body&&document.body.dataset.page;
 
-// Unlock blocked autoplay clip on first touch/click on new page
+// Unlock blocked autoplay clip on first touch on new page
 const tryUnlockBlocked=()=>{
   getCtx();
   if(blockedClip&&!isMuted()){
@@ -161,7 +178,7 @@ document.addEventListener("click",e=>{
   if(a){
     const h=a.getAttribute("href")||"";
     if(h&&h!=="#"&&a.target!=="_blank"){
-      try{if(new URL(a.href,location.href).origin===location.origin){if(!isMuted())sessionStorage.setItem(PEND_KEY,f);return}}catch{}
+      try{if(new URL(a.href,location.href).origin===location.origin){if(!isMuted())sS(PEND_KEY,f);return}}catch{}
     }
   }
   play(f);
@@ -178,15 +195,18 @@ const runPending=()=>{
   if(ldr&&!ldr.classList.contains("hide"))setTimeout(fire,900);else setTimeout(fire,120);
 };
 
-// Auto welcome.mp3 on login redirect OR every 6 hours when a logged-in user opens the app
+// Auto welcome.mp3 on login redirect (clears PEND_KEY to stop overlap!) OR every 6 hours
 if(page==="login"){
-  addEventListener("pagehide",()=>{try{sessionStorage.setItem("bhm_from_login","1")}catch{}});
+  addEventListener("pagehide",()=>{sS("bhm_from_login","1")});
 }else if(page==="home"){
   const fromLogin=/login\.html/i.test(document.referrer||"")||sG("bhm_from_login")==="1";
   const now=Date.now(),lastW=Number(lG(WELCOME_KEY,"0")||0);
   const dueForWelcome=isLoggedIn()&&(now-lastW>=WELCOME_CD);
-  if(fromLogin||dueForWelcome){
+  if(fromLogin){
+    sR(PEND_KEY); // prevent login.mp3 / welcome.mp3 overlap
     sR("bhm_from_login");
+  }
+  if(fromLogin||dueForWelcome){
     if(!isMuted()){
       lS(WELCOME_KEY,String(now));
       const playWelcome=()=>play("welcome.mp3",null,true),ldr=document.getElementById("bgLoader");
@@ -195,17 +215,57 @@ if(page==="login"){
   }
 }
 
+// Auto register.mp3 once when a first-time user opens registration/KYC form
+const checkRegisterSound=()=>{
+  if(isVendor||page==="login"||isMuted()||sG(REG_PLAYED_KEY)==="1")return;
+  const u=getStoredUser();
+  const hasKycForm=Boolean(document.querySelector("#kycForm,[data-register-form],#regForm"));
+  const needsKyc=u&&(u.kycDone!==true||!u.phoneVerified)&&lG("bhm_kyc_"+u.uid)!=="1";
+  if(hasKycForm||((page==="profile"||page==="register")&&needsKyc)){
+    sS(REG_PLAYED_KEY,"1");
+    setTimeout(()=>play("register.mp3",null,true),650);
+  }
+};
+
+// Session stay timer for information.mp3 (2m), information1.mp3 (4m), information2.mp3 (6m) with 5s gap
+const getInfoDone=()=>{
+  try{const arr=JSON.parse(sG(INFO_DONE_KEY)||"[]");return Array.isArray(arr)?arr:[]}catch{return[]}
+};
+const markInfoDone=f=>{
+  const arr=getInfoDone();
+  if(!arr.includes(f)){arr.push(f);sS(INFO_DONE_KEY,JSON.stringify(arr))}
+};
+
+if(!isVendor){
+  if(!sG(STAY_KEY))sS(STAY_KEY,String(Date.now()));
+  setInterval(()=>{
+    if(isMuted()||document.hidden||page==="login")return;
+    if(isPlaying)return;
+    const now=Date.now();
+    if(now-lastSoundEndTs<INFO_GAP_MS)return;
+    const stayStart=Number(sG(STAY_KEY)||now);
+    const elapsed=now-stayStart;
+    const done=getInfoDone();
+    const due=INFO_SCHEDULE.find(x=>elapsed>=x.ms&&!done.includes(x.file));
+    if(due){
+      markInfoDone(due.file);
+      play(due.file,null,true);
+    }
+  },2000);
+}
+
 let preloaded=false;
 const bootPreload=()=>{if(preloaded)return;preloaded=true;preload(DEFAULT_LIST)};
 ["touchstart","pointerdown","click"].forEach(ev=>document.addEventListener(ev,()=>{getCtx();bootPreload()},{once:true,passive:true}));
 setTimeout(bootPreload,1800);
 
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",runPending);
-else runPending();
+const onReady=()=>{runPending();setTimeout(checkRegisterSound,450)};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",onReady);
+else onReady();
 
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAll()});
 addEventListener("pagehide",stopAll);
 
-const api={play,stopAll,isMuted,toggleMute,preload,version:SND_VER};
+const api={play,stopAll,isMuted,toggleMute,preload,playRegister:()=>play("register.mp3"),version:SND_VER};
 window.BHMSound=api;window.BHM_SND=api;window.BGSound=api;
 })();
